@@ -26,7 +26,7 @@ A file naming convention is a systematic method to naming files, folders, packag
     - _`sba-`{platform-name_ _(ob, fdx, cdr, etc..)_}-{artifact-name} for specific platform.
 
 ### Github repositories names
-    - The repositories should be start with the prefix `sba-` following the same convention defined in [Maven](#Maven) section
+- The repositories should be start with the prefix `sba-` following the same convention defined in [Maven](#Maven) section
 
 ```xml
 <name>ForgeRock Secure Banking Accelerator Toolkit Implementation</name>
