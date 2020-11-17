@@ -1,2 +1,5 @@
 * [Home](.)
-  * [The team](The-team)
+* **Planification**
+  * [Project implementation plan](Project-Implementation-Plan)
+* **Develop conventions**
+  * [Code Naming conventions](code-naming-conventions)
