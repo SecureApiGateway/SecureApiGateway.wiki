@@ -6,9 +6,9 @@ A file naming convention is a systematic method to naming files, folders, packag
 
 ## Adopted code conventions
 
-[![java](https://img.shields.io/badge/java-java_naming_conventions-007396?logo=Java&style=for-the-badge&logoColor=007396&labelColor=white)](https://www.oracle.com/java/technologies/javase/codeconventions-namingconventions.html)
+[![java](https://img.shields.io/badge/java-java_naming_conventions-007396?logo=Java&style=for-the-badge&logoColor=007396&labelColor=lightgrey)](https://www.oracle.com/java/technologies/javase/codeconventions-namingconventions.html)
 
-[![Maven](https://img.shields.io/badge/Maven-java_naming_conventions-C71A36?logo=apache&style=for-the-badge&logoColor=C71A36&labelColor=white)](https://maven.apache.org/guides/mini/guide-naming-conventions.html)
+[![Maven](https://img.shields.io/badge/Maven-java_naming_conventions-C71A36?logo=apache&style=for-the-badge&logoColor=C71A36&labelColor=lightgrey)](https://maven.apache.org/guides/mini/guide-naming-conventions.html)
 
 ### Specific Code naming Conventions
 - Use the acronym `SBA`/`sba` to refer to _`S`ecure `B`anking `A`ccelerator_ whenever possible
