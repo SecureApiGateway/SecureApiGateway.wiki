@@ -11,27 +11,26 @@ A file naming convention is a systematic method to naming files, folders, packag
 [![Maven](https://img.shields.io/badge/Maven-java_naming_conventions-C71A36?logo=apache&style=for-the-badge&logoColor=C71A36&labelColor=d1d5da)](https://maven.apache.org/guides/mini/guide-naming-conventions.html)
 
 ### Specific Code naming Conventions
-- Use the acronym `SBA`/`sba` to refer to _`S`ecure `B`anking `A`ccelerator_ whenever possible
 - Use _capital letters rule_ to delimit words, not spaces or underscores.
     - Underscores and spaces may make it harder to find a file and increase the length of name.
 
 ### Package naming:
-- All packages must be start with the naming _`com.forgerock.sba.`_
+- All packages must be start with the naming _`com.forgerock.securebanking.`_
 
 ### Maven
 - **name**: must be contain a descriptive name.
-- **groupId**: should follow the pattern _`com.forgerock.sba`.{group}_
+- **groupId**: should follow the pattern _`com.forgerock.securebanking`.{group}_
 - **artifactId**: the name of the artifact without version following the pattern:
-    - _`sba-`{artifact-name}_ for generics.
-    - _`sba-`{platform-name_ _(ob, fdx, cdr, etc..)_}-{artifact-name} for specific platform.
+    - _`securebanking-`{artifact-name}_ for generics.
+    - _`securebanking-`{platform-name_ _(openbanking, fdx, cdr, etc..)_}-{artifact-name} for specific platform.
 
 ### Github repositories names
-- The repositories should be start with the prefix `sba-` following the same convention defined in [Maven](#Maven) section
+- The repositories should be start with the prefix `securebanking-` following the same convention defined in [Maven](#Maven) section
 
 ```xml
 <name>ForgeRock Secure Banking Accelerator Toolkit Implementation</name>
-<groupId>com.forgerock.sba</groupId>
-<artifactId>sba-implementation</artifactId>
+<groupId>com.forgerock.securebanking</groupId>
+<artifactId>securebanking-implementation</artifactId>
 ```
 
 ### Usage Exceptions
