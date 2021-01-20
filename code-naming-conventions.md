@@ -39,7 +39,7 @@ A file naming convention is a systematic method to naming files, folders, packag
 # Layout of Repositories
 We will adopt an OSGi style of layout where interfaces and all datatypes passed across an internface are packaged seperately from implementations. As and example;
 
-
-`<b>securebanking-openbanking-uk-rs</b> <- git repository has same name as top level package`
-  `+- securebanking-ob-uk-rs-api        <- Maven module containing spring boot interface and all datatypes required to call the interface`
-  
+```
+<b>securebanking-openbanking-uk-rs</b> <- git repository has same name as top level package
+  +- securebanking-ob-uk-rs-api        <- Maven module containing spring boot interface and all datatypes required to call the interface
+```  
