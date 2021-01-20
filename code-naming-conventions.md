@@ -43,13 +43,14 @@ We will manage the different `Secure Banking` specs such as domains, it means th
 - _Domain_ `FDX` for those specific components of `FDX specs` like as datamodel, errors, apis, etc.
 - _Domain_ `XYZ` ....
 
-We will adopt an OSGi style of layout where interfaces and all datatypes passed across an internface are packaged seperately from implementations. 
+We will adopt the principle where interfaces and all datatypes passed across an interface are packaged seperately from implementations.
 
 In terms of implementation source each _domain_ will have a set of repositories separated by component type, or application and at the same time these repositories will have different modules to build the artifacts.
 
 Let's see a domain example:
 
 **openbanking domain**
+> The repository and package names can be changed, this is only a example to represent a domain concept on `Secure Banking Accelerator` context.
 ```
 [securebanking-openbanking-uk-rs]      <- git repository has same name as top level package
   +-+ securebanking-ob-uk-rs-api       <- Maven module containing spring boot interface and all datatypes required to call the interface
@@ -87,4 +88,4 @@ Let's see a domain example:
   | + com.forgerock.securebanking.openbanking.uk.common.validations <- Implementation of *.common.interface.validations
   | + ...
   |
-```  
+```
