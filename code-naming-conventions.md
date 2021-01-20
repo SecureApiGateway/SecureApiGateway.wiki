@@ -65,18 +65,18 @@ Let's see a domain example:
   | + com.forgerock.securebanking.openbanking.uk.rs.simulator.admin.api.interface
   | + com.forgerock.securebanking.openbanking.uk.rs.simulator.admin.api.dto
   |
-  +-+ securebanking-ob-uk-rs-simulator
+  +-+ securebanking-openbanking-uk-rs-simulator
   | + com.forgerock.securebanking.openbanking.uk.rs.simulator.application <- spring boot application
   | + com.forgerock.securebanking.openbanking.uk.rs.simulator.controllers <- Implementation of *.rs.api.interfaces
   | + ...
 ```
 ```
 [securebanking-openbanking-uk-rcs]      <- git repository has same name as top level package
-  +-+ securebanking-ob-uk-rcs-api       <- Maven module containing spring boot interface and all datatypes required to call the interface
+  +-+ securebanking-openbanking-uk-rcs-api       <- Maven module containing spring boot interface and all datatypes required to call the interface
   | + com.forgerock.securebanking.openbanking.uk.rcs.api.interface
   | + com.forgerock.securebanking.openbanking.uk.rcs.api.dto
   |
-  +-+ securebanking-ob-uk-rcs
+  +-+ securebanking-openbanking-uk-rcs
   | + com.forgerock.securebanking.openbanking.uk.rcs.application <- spring boot application
   | + com.forgerock.securebanking.openbanking.uk.rcs.controllers <- Implementation of *.rcs.api.interfaces
   | + ...
