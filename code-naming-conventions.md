@@ -35,3 +35,10 @@ A file naming convention is a systematic method to naming files, folders, packag
 
 ### Usage Exceptions
 - It's permited skip the _capital letter rule_ when for some reason is mandatory use other _naming convention_, such as github templates folder or other cases.
+
+# Layout of Repositories
+We will adopt an OSGi style of layout where interfaces and all datatypes passed across an internface are packaged seperately from implementations. As and example;
+
+<b>securebanking-openbanking-uk-rs</b> <- git repository has same name as top level package
+  +- securebanking-ob-uk-rs-api        <- Maven module containing spring boot interface and all datatypes required to call the interface
+   
