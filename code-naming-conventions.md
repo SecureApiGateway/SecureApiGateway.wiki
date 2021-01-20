@@ -37,17 +37,54 @@ A file naming convention is a systematic method to naming files, folders, packag
 - It's permited skip the _capital letter rule_ when for some reason is mandatory use other _naming convention_, such as github templates folder or other cases.
 
 # Layout of Repositories
-We will adopt an OSGi style of layout where interfaces and all datatypes passed across an internface are packaged seperately from implementations. As and example;
+We will manage the different `Secure Banking` specs such as domains, it means that we will have a few domains and each domain will represent different parts of the `Secure Banking Accelerator`, like as example we can have:
+- _Domain_ `Secure banking Accelerator` for those generic components that will be common through the `accelerator toolkit` and for the `Secure Banking platform`.
+- _Domain_ `OpenBanking` for those specific components of `OpenBanking specs` like as datamodel, errors, apis, etc.
+- _Domain_ `FDX` for those specific components of `FDX specs` like as datamodel, errors, apis, etc.
+- _Domain_ `XYZ` ....
 
+We will adopt an OSGi style of layout where interfaces and all datatypes passed across an internface are packaged seperately from implementations. 
+
+In terms of implementation source each _domain_ will have a set of repositories separated by component type, or application and at the same time these repositories will have different modules to build the artifacts.
+
+Let's see a domain example:
+
+**openbanking domain**
 ```
-securebanking-openbanking-uk-rs        <- git repository has same name as top level package
-  +-+ securebanking-ob-uk-rs-api        <- Maven module containing spring boot interface and all datatypes required to call the interface
+[securebanking-openbanking-uk-rs]      <- git repository has same name as top level package
+  +-+ securebanking-ob-uk-rs-api       <- Maven module containing spring boot interface and all datatypes required to call the interface
   | + com.forgerock.securebanking.openbanking.uk.rs.api.interface
   | + com.forgerock.securebanking.openbanking.uk.rs.api.dto
   |
   +-+ securebanking-ob-uk-rs-simulator
-  | + com.forgerock.securebanking.openbanking.uk.rs.simulator.application
-  | + com.forgerock.securebanking.openbanking.uk.rs.simulator.controllers
+  | + com.forgerock.securebanking.openbanking.uk.rs.simulator.application <- spring boot application
+  | + com.forgerock.securebanking.openbanking.uk.rs.simulator.controllers <- Implementation of *.rs.api.interfaces
+  | + ...
+  |
+```
+```
+[securebanking-openbanking-uk-rcs]      <- git repository has same name as top level package
+  +-+ securebanking-ob-uk-rcs-api       <- Maven module containing spring boot interface and all datatypes required to call the interface
+  | + com.forgerock.securebanking.openbanking.uk.rcs.api.interface
+  | + com.forgerock.securebanking.openbanking.uk.rcs.api.dto
+  |
+  +-+ securebanking-ob-uk-rcs
+  | + com.forgerock.securebanking.openbanking.uk.rcs.application <- spring boot application
+  | + com.forgerock.securebanking.openbanking.uk.rcs.controllers <- Implementation of *.rcs.api.interfaces
+  | + ...
+  |
+```
+```
+[securebanking-openbanking-uk-common]    <- git repository has same name as top level package
+  +-+ securebanking-ob-uk-common         <- Maven module containing spring boot interface and all datatypes required to call the interface
+  | + com.forgerock.securebanking.openbanking.uk.common.interface.errors
+  | + com.forgerock.securebanking.openbanking.uk.common.interface.validations
+  |
+  +-+ securebanking-ob-uk-common-errors
+  | + com.forgerock.securebanking.openbanking.uk.common.errors <- Implementation of *.common.interface.errors
+  |
+  +-+ securebanking-ob-uk-common-validations
+  | + com.forgerock.securebanking.openbanking.uk.common.validations <- Implementation of *.common.interface.validations
   | + ...
   |
 ```  
