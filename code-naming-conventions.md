@@ -19,7 +19,7 @@ A file naming convention is a systematic method to naming files, folders, packag
 
 ### Maven
 - **name**: must be contain a descriptive name.
-- **groupId**: should follow the pattern _`com.forgerock.securebanking`.{group}_
+- **groupId**: should follow the pattern _`com.forgerock.securebanking`.{group}_Does that annoy youW
 - **artifactId**: the name of the artifact without version following the pattern:
     - _`securebanking-`{artifact-name}_ for generics.
     - _`securebanking-`{platform-name_ _(openbanking, fdx, cdr, etc..)_}-{artifact-name} for specific platform.
@@ -53,15 +53,22 @@ Let's see a domain example:
 > The repository and package names can be changed, this is only a example to represent a domain concept on `Secure Banking Accelerator` context.
 ```
 [securebanking-openbanking-uk-rs]      <- git repository has same name as top level package
-  +-+ securebanking-ob-uk-rs-api       <- Maven module containing spring boot interface and all datatypes required to call the interface
-  | + com.forgerock.securebanking.openbanking.uk.rs.api.interface
-  | + com.forgerock.securebanking.openbanking.uk.rs.api.dto
+  +-+ securebanking-openbanking-uk-rs-obie-api       <- Maven module containing spring boot interface and all datatypes required to call the interface
+  | + com.forgerock.securebanking.openbanking.uk.rs.obie.api.interface
+  | + com.forgerock.securebanking.openbanking.uk.rs.obie.api.dto
+  |
+  +-+ securebanking-openbanking-uk-rs-<something>-api
+  | + com.forgerock.securebanking.openbanking.uk.rs.<something>.interface      <- Used by rcs/idm etc. Returns FR data objects etc.
+  | + com.forgerock.securebanking.openbanking.uk.rs.<something>.dto
+  |
+  |-+ securebanking-openbanking-uk-rs-simulator-admin-api                      <- Admin api for simulator - add data etc.
+  | + com.forgerock.securebanking.openbanking.uk.rs.simulator.admin.api.interface
+  | + com.forgerock.securebanking.openbanking.uk.rs.simulator.admin.api.dto
   |
   +-+ securebanking-ob-uk-rs-simulator
   | + com.forgerock.securebanking.openbanking.uk.rs.simulator.application <- spring boot application
   | + com.forgerock.securebanking.openbanking.uk.rs.simulator.controllers <- Implementation of *.rs.api.interfaces
   | + ...
-  |
 ```
 ```
 [securebanking-openbanking-uk-rcs]      <- git repository has same name as top level package
@@ -76,16 +83,19 @@ Let's see a domain example:
   |
 ```
 ```
-[securebanking-openbanking-uk-common]    <- git repository has same name as top level package
-  +-+ securebanking-ob-uk-common         <- Maven module containing spring boot interface and all datatypes required to call the interface
-  | + com.forgerock.securebanking.openbanking.uk.common.interface.errors
-  | + com.forgerock.securebanking.openbanking.uk.common.interface.validations
+[securebanking-openbanking-uk]              <- git repository has same name as top level package
+  +-+ securebanking-openbanking-uk-common                <- common classes used across multiple modules i.e. rs, rcs
+  | + com.forgerock.securebanking.openbanking.uk.common.errors
+  | + com.forgerock.securebanking.openbanking.uk.common.validations
+  | + com.forgerock.securebanking.openbanking.uk.common.apimeta
+  | +-+ OBVersion.java
+  | +-+ OBGroup.java
   |
-  +-+ securebanking-ob-uk-common-errors
-  | + com.forgerock.securebanking.openbanking.uk.common.errors <- Implementation of *.common.interface.errors
+  +-+ securebanking-openbanking-uk-obie-datamodel                    <- OpenBanking generated classes/datatypes
+  | + org.openbanking.uk                                  
   |
-  +-+ securebanking-ob-uk-common-validations
-  | + com.forgerock.securebanking.openbanking.uk.common.validations <- Implementation of *.common.interface.validations
+  +-+ securebanking-openbanking-uk-forgerock-datamodel               <- Forgerock representation of OBIE data types.
+  | + com.forgerock.securebanking.openbanking.uk.forgerock.datamodel <- FR datatypes used in 'internal' apis and mongo. Banking domain 
   | + ...
   |
 ```
