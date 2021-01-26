@@ -5,9 +5,10 @@
 ResponseEntity details(String consentRequestJwt, String ssoToken)
 ```
 
-#### Intention
+### Intention
 To retrieve a `DomesticPaymentConsentDetails` response containing the amount, accounts, username, logo, merchant name etc. Also to update the consent with the paymentId. Generates account data if it is not present.
 
+### Steps
 1. Gets claims from the signed consent request JWT (received by AM)
 1. Gets the intent ID and client ID from the JWT's claims
 1. Gets the profile from the `userProfileService`, using the ssoToken (cookie containing the user session)
@@ -42,9 +43,10 @@ accounts = accountsService.getAccountWithBalances(username);
 ResponseEntity<RedirectionAction> decisionAccountSharing(String consentDecisionSerialised, String ssoToken)
 ```
 
-#### Intention
+### Intention
 To authorise or reject a consent and redirect the user to the original "oauth2/openId" request with a consent response JWT. Generates and sends the RCS response to AM.
 
+### Steps
 1. The provided `consentDecisionSerialised` gets deserialised into a `ConsentDecision`, containing a signed JWT and a String value of "allow" or "deny".
 1. The following items are extracted from the JWT's claims:
         - Intent ID ("openbanking_intent_id")
@@ -75,9 +77,10 @@ To authorise or reject a consent and redirect the user to the original "oauth2/o
 ResponseEntity<RedirectionAction> autoAccept(String consentRequestJwt, String ssoToken)
 ```
 
-#### Intention
+### Intention
 Similar to `RCSConsentDecisionApiController`, but with the intention of authorising/declining a consent automatically, without the validation checks. Uses the first account in the list from the call to rsStore.
 
+### Steps
 1. Gets INTENT_ID ("openbanking_intent_id"), CLIENT_ID, CSRF, SCOPES and CONSENT_APPROVAL_REDIRECT_URI from JWK claims
 1. Gets the user profile using the ssoToken header (URL from `amOpenBankingConfiguration.endpointUserProfile`)
 1. Gets the username from the user profile using `amOpenBankingConfiguration.userProfileId`
