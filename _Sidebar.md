@@ -6,3 +6,4 @@
   * [Glossary](glossary)
 * **Open Banking Toolkit Analysis**
   * [Existing RS API](Existing-RS-API-within-OB-Toolkit)
+  * [Existing RCS API](Existing-RCS-within-OB-Toolkit)
