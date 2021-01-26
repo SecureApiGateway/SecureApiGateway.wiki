@@ -32,15 +32,14 @@ accounts = accountsService.getAccountWithBalances(username);
 1. Returns `DomesticPaymentConsentDetails`, containing the `instructedAmount` and the list of accounts (`AccountWithBalance`) objects.
 
 
-## RCSConsentDecisionApi - decisions endpoint
+## RCSConsentDecisionApiController - decisions endpoint
 
 `/api/rcs/consent/decision/* (POST)`
 ```
 ResponseEntity<RedirectionAction> decisionAccountSharing(String consentDecisionSerialised, String ssoToken)
 ```
 
-#### RCSConsentDecisionApiController:
-1. Provided `consentDecisionSerialised` gets deserialised into a `ConsentDecision`, containing a signed JWT and a String value of "allow" or "deny"
+1. The provided `consentDecisionSerialised` gets deserialised into a `ConsentDecision`, containing a signed JWT and a String value of "allow" or "deny".
 1. The following items are extracted from the JWT's claims:
         - Intent ID ("openbanking_intent_id")
         - crsf
@@ -53,38 +52,36 @@ ResponseEntity<RedirectionAction> decisionAccountSharing(String consentDecisionS
 	- Checks the TPP is retrieved ok and its ID matches the clientId in the JWT claims.
 	- Gets the user profile using the provided `ssoToken` and ensures its username matches the user of the consent.
 	- Calls `consentDecisionDelegate.consentDecision()`, which calls `paymentConsentDecisionUpdater.applyUpdate()`.
-
-#### `PaymentConsentDecisionUpdater.applyUpdate()`:
-	- retrieves the payment's account from the RS Store - `/api/accounts/search/findByUserId`
+1. `PaymentConsentDecisionUpdater.applyUpdate()`:
+	- Retrieves the payment's account from the RS Store - `/api/accounts/search/findByUserId`
 	- Sets the status of the consent to `AUTHORISED` or `REJECTED`
 	- If `AUTHORISED`, it also sets the accountId on the consent (which is updated via the "paymentService")
 1. Finally the `RCSConsentDecisionApiController` redirects the resource owner to the original `oauth2/openid` request but with a consent response JWT:
-	- generates a consent response JWT (`RcsService` uses the `cryptoApiClient` - i.e. jwkms).
+	- Generates a consent response JWT (`RcsService` uses the `cryptoApiClient` - i.e. jwkms).
 	- Calls `RcsService.sendRCSResponseToAM()` which generates a 302 (FOUND) response (I've skipped over the complexity here).
 	- Redirects the user to the location header from the response from `sendRCSResponseToAM`.
 
 
-## AutodecisionsApi
+## AutodecisionsApiController
 
 `/api/rcs/consent/auto-accept/* (POST)`
 ```
 ResponseEntity<RedirectionAction> autoAccept(String consentRequestJwt, String ssoToken)
 ```
 
-AutoDecisionApiController:
 1. Gets INTENT_ID ("openbanking_intent_id"), CLIENT_ID, CSRF, SCOPES and CONSENT_APPROVAL_REDIRECT_URI from JWK claims
 1. Gets the user profile using the ssoToken header (URL from `amOpenBankingConfiguration.endpointUserProfile`)
 1. Gets the username from the user profile using `amOpenBankingConfiguration.userProfileId`
-1. Calls getAccountOrGenerateData, which calls "/api/fake-data/generate" if no data is returned from the first call to "/api/accounts/search/findByUserId"
-1. Depending on the intent id prefix, it uses the relevant factory to create the required ConsentDecisionDelegate (e.g. DomesticPaymentConsentDecisionDelegate)
-1. The consent (retrieved via the "paymentService") is provided to the DomesticPaymentConsentDecisionDelegate.
-1. DomesticPaymentConsentDecisionDelegate.autoaccept is called, which in turns calls PaymentConsentDecisionUpdater.applyUpdate (with the first account id)
+1. Calls `getAccountOrGenerateData()`, which calls `"/api/fake-data/generate"` if no data is returned from the first call to `"/api/accounts/search/findByUserId"`.
+1. Depending on the intent id prefix, it uses the relevant factory to create the required `ConsentDecisionDelegate` (e.g. `DomesticPaymentConsentDecisionDelegate`)
+1. The consent (retrieved via the "paymentService") is provided to the `DomesticPaymentConsentDecisionDelegate`.
+1. `DomesticPaymentConsentDecisionDelegate.autoaccept()` is called, which in turns calls `PaymentConsentDecisionUpdater.applyUpdate()` (with the first account id)
 1. PaymentConsentDecisionUpdater.applyUpdate():
-	- retrieves the payment's account from the RS Store - `/api/accounts/search/findByUserId`.
-	- Sets the status of the consent to AUTHORISED or REJECTED.
-	- If AUTHORISED, it also sets the accountId on the consent (which is updated via the "paymentService").
+	- Retrieves the payment's account from the RS Store - `/api/accounts/search/findByUserId`.
+	- Sets the status of the consent to `AUTHORISED` or `REJECTED`.
+	- If `AUTHORISED`, it also sets the accountId on the consent (which is updated via the "paymentService").
 1. As above the RCSConsentDecisionApiController redirects the resource owner to the original `oauth2/openid` request but with a consent response JWT.
-	- generates a consent response JWT (RcsService uses the cryptoApiClient - i.e. jwkms).
+	- Generates a consent response JWT (RcsService uses the cryptoApiClient - i.e. jwkms).
 	- Calls RcsService.sendRCSResponseToAM() which generates a 302 (FOUND) response (I've skipped over the complexity here).
 	- Redirects the user to the location header from the response from sendRCSResponseToAM.
 
