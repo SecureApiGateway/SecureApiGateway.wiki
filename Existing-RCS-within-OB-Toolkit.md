@@ -10,29 +10,31 @@ details(String consentRequestJwt, String ssoToken)
 1. Gets the profile from the userProfileService, using the ssoToken (cookie containing the user session)
 1. Gets the username from the profile using the key set in value ${am.userprofile.id}
 1. Calls internal method getAccountOrGenerateData()
-1. Finally calls intentTypeService.consentDetails(intentId, consentRequestJwt, accounts, username, clientId), (which calls rcsDomesticPaymentDetailsApi.consentDetails() for PAYMENT_DOMESTIC_CONSENT)
+1. Finally calls `intentTypeService.consentDetails(intentId, consentRequestJwt, accounts, username, clientId)`, (which calls `rcsDomesticPaymentDetailsApi.consentDetails()` for `PAYMENT_DOMESTIC_CONSENT`)
 
-#### getAccountOrGenerateData
+#### RCSDetailsGatewayApiController.getAccountOrGenerateData()
 
-1. Calls accountsService.getAccountWithBalances (which calls rsStoreRoot + "/api/accounts/search/findByUserId?userId=123&withBalance=true")
-2. Then if accounts is empty:
-    psuCounterEntryKPIService.pushPsuCounterEntry(PsuCounterEntry.builder().count(1l).day(DateTime.now()).build());
-    userDataService.generateUserData(username);
-    accounts = accountsService.getAccountWithBalances(username);
+1. Calls `accountsService.getAccountWithBalances()` (which calls `rsStoreRoot + "/api/accounts/search/findByUserId?userId=123&withBalance=true"`)
+2. If accounts is empty:
+```
+psuCounterEntryKPIService.pushPsuCounterEntry(PsuCounterEntry.builder().count(1l).day(DateTime.now()).build());
+userDataService.generateUserData(username);
+accounts = accountsService.getAccountWithBalances(username);
+```
 
+#### RCSDomesticPaymentDetailsApi.consentDetails()
 
-#### RCSDomesticPaymentDetailsApi.consentDetails
-
-1. Gets the FRDomesticConsent from the "payment" service (though it's really the payment consent service): domesticConsent = paymentService.getPayment(consentId);
+1. Gets the `FRDomesticConsent` from the "payment" service (though it's really the payment consent service): `domesticConsent = paymentService.getPayment(consentId);`
 1. If the consent request includes a debit account, then it finds the matching one in the supplied list of accounts (throws error if not found).
-1. Gets the TPP from the RS store (rsStoreRoot + "/tpps/"), using the PISP ID within the consent.
+1. Gets the TPP from the RS store (`rsStoreRoot + "/tpps/"`), using the PISP ID within the consent.
 1. Verifies the TPP created the consent.
 1. Updates the consent with the userId:
-
-	//Associate the payment to this user
-	domesticConsent.setUserId(username);
-	paymentService.updatePayment(domesticConsent);
-1. Returns DomesticPaymentConsentDetails, containing the "instructedAmount" and the list of accounts (AccountWithBalance) objects.
+```
+//Associate the payment to this user
+domesticConsent.setUserId(username);
+paymentService.updatePayment(domesticConsent);
+```
+1. Returns `DomesticPaymentConsentDetails`, containing the `instructedAmount` and the list of accounts (`AccountWithBalance`) objects.
 
 
 ## RCSConsentDecisionApi - decisions endpoint
@@ -42,27 +44,27 @@ details(String consentRequestJwt, String ssoToken)
 ResponseEntity<RedirectionAction> decisionAccountSharing(String consentDecisionSerialised, String ssoToken)
 ```
 
-RCSConsentDecisionApiController:
-1. Provided consentDecisionSerialised gets deserialised into consentDecisionSerialised, containing a signed JWT and a String value of "allow" or "deny"
+#### RCSConsentDecisionApiController:
+1. Provided `consentDecisionSerialised` gets deserialised into a `ConsentDecision, containing a signed JWT and a String value of "allow" or "deny"
 1. The following items are extracted from the JWT's claims:
 	- Intent ID ("openbanking_intent_id")
 	- crsf
 	- clientId
 	- scopes
 	- consentApprovalRedirectUri
-1. Depending on the intent id prefix, it uses the relevant factory to create the required ConsentDecisionDelegate (e.g. DomesticPaymentConsentDecisionDelegate)
-1. The consent (retrieved via the "paymentService") is provided to the DomesticPaymentConsentDecisionDelegate, which:
+1. Depending on the intent id prefix, it uses the relevant factory to create the required `ConsentDecisionDelegate` (e.g. `DomesticPaymentConsentDecisionDelegate`)
+1. The consent (retrieved via the "paymentService") is provided to the `DomesticPaymentConsentDecisionDelegate`, which:
 	- Gets the TPP and checks it matches the clientId in the JWT claims.
 	- Gets the user profile using the provided ssoToken and ensures its username matches the user of the consent.
-	- consentDecision() calls paymentConsentDecisionUpdater.applyUpdate().
-1. PaymentConsentDecisionUpdater.applyUpdate():
-	- retrieves the payment's account from the RS Store - /api/accounts/search/findByUserId
-	- Sets the status of the consent to AUTHORISED or REJECTED
-	- If AUTHORISED, it also sets the accountId on the consent (which is updated via the "paymentService")
-1. Finally the RCSConsentDecisionApiController redirects the resource owner to the original oauth2/openid request but with a consent response JWT:
-	- generates a consent response JWT (RcsService uses the cryptoApiClient - i.e. jwkms).
-	- Calls RcsService.sendRCSResponseToAM() which generates a 302 (FOUND) response (I've skipped over the complexity here).
-	- Redirects the user to the location header from the response from sendRCSResponseToAM.
+	- `consentDecision()` calls `paymentConsentDecisionUpdater.applyUpdate()`.
+1. `PaymentConsentDecisionUpdater.applyUpdate()`:
+	- retrieves the payment's account from the RS Store - `/api/accounts/search/findByUserId`
+	- Sets the status of the consent to `AUTHORISED` or `REJECTED`
+	- If `AUTHORISED`, it also sets the accountId on the consent (which is updated via the "paymentService")
+1. Finally the `RCSConsentDecisionApiController` redirects the resource owner to the original `oauth2/openid` request but with a consent response JWT:
+	- generates a consent response JWT (`RcsService` uses the `cryptoApiClient` - i.e. jwkms).
+	- Calls `RcsService.sendRCSResponseToAM()` which generates a 302 (FOUND) response (I've skipped over the complexity here).
+	- Redirects the user to the location header from the response from `sendRCSResponseToAM`.
 
 
 ## AutodecisionsApi
