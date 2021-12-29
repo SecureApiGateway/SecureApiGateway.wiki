@@ -1,6 +1,11 @@
-Welcome to the SecureBankingAcceleratorToolkit wiki!
-# Useful links
-
-* [Project implementation plan](Project-Implementation-Plan)
-* [Code Naming conventions](code-naming-conventions)
-* [Glossary](glossary)
+Welcome to the Secure Banking Access Toolkit wiki!
+# Contents
+- [Overview](overview/Home.md)
+- [Standards](standards/Home.md)
+- [Supported use cases](usecases/Home.md)
+- [Architecture](architecture/Home.md)
+- [Components](components/Home.md)
+- [Setup and configuration](setup/Home.md)
+- [Open Banking sequence diagrams](sequence/Home.md)
+- [Testing](testing/Home.md)
+- [Troubleshooting](troubleshooting/Home.md)
