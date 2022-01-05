@@ -6,6 +6,6 @@ Welcome to the Secure Banking Access Toolkit wiki!
 - [Architecture](architecture/Home.md)
 - [Components](components/Home.md)
 - [Setup and configuration](setup/Home.md)
-- [Open Banking sequence diagrams](sequence/Home)
+- [Open Banking sequence diagrams](sequence/Home.md)
 - [Testing](testing/Home.md)
 - [Troubleshooting](troubleshooting/Home.md)
