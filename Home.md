@@ -1,8 +1,8 @@
 Welcome to the Secure Banking Access Toolkit wiki!
 # Contents
 - [Overview](Overview)
-- [Standards](standards/Home.md)
-- [Supported use cases](usecases/Home.md)
+- [Standards](Standards)
+- [Supported use cases](Use-Cases)
 - [Architecture](architecture/Home.md)
 - [Components](components/Home.md)
 - [Setup and configuration](setup/Home.md)
