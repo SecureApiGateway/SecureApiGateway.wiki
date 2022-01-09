@@ -1,5 +1,5 @@
 The sequence of events for TPP onboarding is as follows
 
-![Dynamic Client Registration](/images/dcr.png)
+![Dynamic Client Registration](images/dcr.png)
 
 [Source](https://sequencediagram.org/index.html#initialData=C4S2BsFMAIBEE8B2BDAtiAxtAwuElFhoAlSAcxAGdgAnZUAe0QChmAHZG0DEDw6ACoAFIe07deyfgEkA4mK6ZJ-AIIBlBRL5FpsALKal26CoPChAWgB8cgFwB6GuSrBINAPwY3wALwB5ACEAdWQMW0pKZGY5azsAN2Q8ABN6SFIARwBXSGoACi8uABpoCOQASmjZa1NbXHxCWEhgZBBwSgcnCmo3aGZTWNlbaD9dbAQpNExSLtp6ECZSSjYmSkhK2P1bDCdU81zgNjZYenL1m03tyFS1NRVc0uPmipircyGnJZXIXJHYMaRJhhpi46IxEItlohVtALCUQGREJAktAAO5gAAWwwCaiu4HcFVYzCAA)
