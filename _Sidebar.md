@@ -1,4 +1,4 @@
-* [Home][.]
+* [Home](.)
 * [Overview](Overview)
 * [Standards](Standards)
 * [Supported use cases](Use-Cases)
