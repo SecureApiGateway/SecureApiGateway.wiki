@@ -1,6 +1,6 @@
 Welcome to the Secure Banking Access Toolkit wiki!
 # Contents
-- [Overview](overview.md)
+- [Overview](Overview.md)
 - [Standards](standards/Home.md)
 - [Supported use cases](usecases/Home.md)
 - [Architecture](architecture/Home.md)
