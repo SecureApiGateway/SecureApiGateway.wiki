@@ -17,4 +17,4 @@
     * [Account access](Open-Banking-sequence-diagrams-—-Account-access)
     * [Domestic payment](Open-Banking-sequence-diagrams-—-Domestic-payment)
 * [Testing](Testing)
-* [Troubleshooting](Troubleshooting/Home.md)
+* [Troubleshooting](Troubleshooting)
