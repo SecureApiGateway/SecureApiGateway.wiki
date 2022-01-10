@@ -3,7 +3,14 @@
 * [Standards](Standards)
 * [Supported use cases](Use-Cases)
 * [Architecture](Architecture)
-* [Components](Components)
+* Components
+    * [IAM Platform](IAM-Platform)
+    * [Platform configurators](Platform-configurators)
+    * [Identity Gateway](Identity-Gateway)
+    * [Remote consent UI and backend](Remote-consent-UI-and-backend)
+    * [Mock resource server](Mock-resource-server)
+    * [Configuration service](Configuration-service)
+    * [Deployment framework](Deployment-framework)
 * [Setup and configuration](Setup-and-configuration)
 * Open Banking sequence diagrams
     * [Onboarding](Open-Banking-sequence-diagrams-—-Onboarding)
