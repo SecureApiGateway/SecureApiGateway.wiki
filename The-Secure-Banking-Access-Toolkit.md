@@ -12,6 +12,7 @@ The Secure Banking Access Toolkit (SBAT) is an Open Source project initiated by 
 - Onboarding. This is the process where by a client wishing to use the API can use the API itself to register in order to be able to use the API.
 - Mutual Authentication TLS (MATLS) - This is the process by which both the client and the provider of the APIs use certificates to identify themselves to the other party and to assure secure communication when using the APIs
 - An API gateway - An enforcement point that uses the Identity Cloud to perform authorization for each request. 
+- Consent Management - Resource owners must give their consent for the API provider to share information with the API client. The toolkit handles consent management.
 - A Remote Consent Server - provides a UI via which a resource owner can give consent to the API provider to share specific resources with the API client.
 - A Resource Server - A 'mock bank' that can be deployed in order to provied a 'sandbox' environment that allows API clients to develop against the protected APIs in a safe environment, i.e. no need to have real acccounts with a bank with real balances!
 
