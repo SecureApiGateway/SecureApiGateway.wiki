@@ -4,7 +4,7 @@
 * [Supported use cases](Use-Cases)
 * [Architecture](Architecture)
 * Links
-  * [Link](Links.md)
+  * [Links](Links)
 * Components
     * [IAM Platform](IAM-Platform)
     * [Platform configurators](Platform-configurators)
