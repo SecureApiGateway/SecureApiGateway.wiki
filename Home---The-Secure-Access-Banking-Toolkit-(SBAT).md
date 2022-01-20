@@ -6,14 +6,8 @@ Our aim is to provide a toolkit that customers of the [ForgeRock Identity Cloud 
 The Secure Banking specifications have been created by the [Open Banking Implementation Entity](https://www.openbanking.org.uk/) and are UK specific. In time we aim to develop the toolkit in such a way that they provide a core set of tools that can be used to protect any API using the security profiles adopted by the Open Banking specifications. This will allow the toolkit to be used to protect many flavours of Banking and other industry data access APIs such as the Berlin Group specifications, the Consumer Data Right (CDR) apis etc. 
 
 
-# What is the Secure Banking Access Toolkit?
-The Secure Banking Access Toolkit (SBAT) is an Open Source project initiated by [ForgeRock](https://forgerock.com). It is currently in development. It comprises of a set of deployable components that that will use a subscription to the ForgeRock Identity Cloud to protect access to an API. The components will handle;
+## What is the Secure Banking Access Toolkit?
+The Secure Banking Access Toolkit (SBAT) is an Open Source project initiated by [ForgeRock](https://forgerock.com). It is currently in development. It comprises of a set of deployable components that that will use a subscription to the ForgeRock Identity Cloud to protect access to an API. It is intended for Financial Institutions wishing to develop either a production Open Banking API or a Test Facility API, and comes with everything required to very quickly deploy artificacts into a kubernetes environment and start using the API as a test facility. To build a produciton system, the provided 'mock bank' component should not be deployed, but a component that implements the same API as the mock bank must be developed (we will call this the bank proxy) that interacts securely with your back end systems to obtain account data, innitiate payments etc. 
 
-- Onboarding. This is the process where by a client wishing to use the API can use the API itself to register in order to be able to use the API.
-- Mutual Authentication TLS (MATLS) - This is the process by which both the client and the provider of the APIs use certificates to identify themselves to the other party and to assure secure communication when using the APIs
-- An API gateway - An enforcement point that uses the Identity Cloud to perform authorization for each request. 
-- Consent Management - Resource owners must give their consent for the API provider to share information with the API client. The toolkit handles consent management.
-- A Remote Consent Server - provides a UI via which a resource owner can give consent to the API provider to share specific resources with the API client.
-- A Resource Server - A 'mock bank' that can be deployed in order to provied a 'sandbox' environment that allows API clients to develop against the protected APIs in a safe environment, i.e. no need to have real acccounts with a bank with real balances!
-
-
+## Benefits
+The Toolkit handles the API security that is specified by the Open Banking standard, meaning the API that you will need to implement can simply focus on obtaining the data being requested. All the consent management, OAuth2 access token issuing and validation has been done by the toolkit and the API needed to be implemented might just involve returning a JSON document containing account data for a specific account. This dramatically reduces the time it will take to develop a working Open Banking system. 
