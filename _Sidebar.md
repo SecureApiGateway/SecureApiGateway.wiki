@@ -1,4 +1,4 @@
-* [Home](.)
+* [Home - The Secure Banking Access Toolkit](.)
 * [Overview](Overview)
 * [Standards](Standards)
 * [Supported use cases](Use-Cases)
