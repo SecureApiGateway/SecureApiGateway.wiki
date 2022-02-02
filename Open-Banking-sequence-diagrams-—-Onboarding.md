@@ -1,4 +1,4 @@
-[All Sequence Diagrams](Open Banking sequence diagrams)
+[All Sequence Diagrams](Open-Banking-sequence-diagrams)
 
 The sequence of events for TPP onboarding is as follows
 
