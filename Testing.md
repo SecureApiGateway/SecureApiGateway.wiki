@@ -1,1 +1,15 @@
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+## Open Banking Certificates
+The toolkit provides support for certificates issued by the Open Banking directory, and by an inbuilt test CA with no external dependencies. Details on how to use the test CA are [here](Using-The-Test_CAs.md).
+ end to end testing of Open Banking flows, including the following collections:
+## Resource server provisioning API
+## Postman Collection
+A Postman collection is provided for the following Open Banking flows.
+- OIDC dynamic client registration
+- Account access
+- Domestic payment
+
+Two versions of the collection are provided: one is for use with certificates issued by the Open Banking Implementation Entity, and one is for certificates issued by the internal test Certificate Authority.
+
+### OIDC dynamic client registration
+### Account access
+### Domestic payment
