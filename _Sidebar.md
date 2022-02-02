@@ -2,8 +2,7 @@
 * [Standards](Standards)
 * [Supported use cases](Use-Cases)
 * [Architecture](Architecture)
-* Links
-  * [Links](Links)
+* [Links](Links)
 * [Components](Components)
     * [IAM Platform](IAM-Platform)
     * [Platform configurators](Platform-configurators)
