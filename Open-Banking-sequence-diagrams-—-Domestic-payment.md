@@ -1,3 +1,5 @@
+[All sequence diagrams](Open-Banking-sequence-diagrams)
+
 The following describes the sequence of events for the Open Banking Domestic Payment flow.
 
 ![Domestic payment initiation](images/dpi.png)
