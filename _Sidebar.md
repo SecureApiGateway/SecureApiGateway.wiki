@@ -4,7 +4,7 @@
 * [Architecture](Architecture)
 * Links
   * [Links](Links)
-* Components
+* [Components](Components)
     * [IAM Platform](IAM-Platform)
     * [Platform configurators](Platform-configurators)
     * [Identity Gateway](Identity-Gateway)
