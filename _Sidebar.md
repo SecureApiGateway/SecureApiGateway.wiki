@@ -12,7 +12,7 @@
     * [Configuration service](Configuration-service)
     * [Deployment framework](Deployment-framework)
 * [Setup and configuration](Setup-and-configuration)
-* Open Banking sequence diagrams
+* [Open Banking sequence diagrams](Open-Banking-sequence-diagrams)
     * [Onboarding](Open-Banking-sequence-diagrams-—-Onboarding)
     * [Account access](Open-Banking-sequence-diagrams-—-Account-access)
     * [Domestic payment](Open-Banking-sequence-diagrams-—-Domestic-payment)
