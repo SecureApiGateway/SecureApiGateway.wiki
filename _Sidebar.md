@@ -7,6 +7,8 @@
     * [IAM Platform](IAM-Platform)
     * [Platform configurators](Platform-configurators)
     * [Identity Gateway](Identity-Gateway)
+        * [Routes](Routes)
+        * [Filters](Filters)
     * [Remote consent UI and backend](Remote-consent-UI-and-backend)
     * [Mock resource server](Mock-resource-server)
     * [Configuration service](Configuration-service)
