@@ -1,3 +1,16 @@
+# Discovery routes
+
+## 01 - Open Banking RS Metadata
+ToDo
+
+## 02 - Open Banking AS Metadata
+ToDo
+
+# Dinamic registration
+
+## 03 - Open Banking Register TPP
+ToDo
+
 # Accounts Access Flow
 + Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbankinguk.github.io/read-write-api-site3/v3.1.8/resources-and-data-models/aisp/Accounts.html)
 
@@ -66,3 +79,44 @@
 | TranslateAccountsResource   | Scriptable           | Request     | Check permissions and accounts in authz response from AM                                                                                     |
 | Prepare consent audit trail | Scriptable           | Request     | Prepares the consent audit trail in JSON format                                                                                              |
 | HeaderFilter                | OOTB                 | Request     | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7/reference/HeaderFilter.html#HeaderFilter)                                           |
+
+# Payments
+
+## 30 - Open Banking RS Payment Consent
+ToDo
+
+## 31 - Open Banking Domestic Payment Submission
+ToDo
+
+# Token endpoint
+
+## 54 - Open Banking OAuth2 token endpoint
+ToDo
+
+# Internal repo
+
+## 60 - Internal Repo Route for Remote Consent Service
+ToDo
+
+# JWKMS routes
+
+## 70 - OB JWKMS
+ToDo
+
+## 71 - API Client Onboarding - Create Certs
+ToDo
+
+## 72 - API client onboarding - generate test SSA
+ToDo
+
+## 73 - Test TPP signing service
+ToDo
+
+## 74 - API Client Onboarding - Extract TLS Cert
+ToDo
+
+## 75 - JWK set service for test JWT issuer
+ToDo
+
+## 80 - Open Banking JWKS Proxy
+ToDo
