@@ -25,4 +25,17 @@ Ensures that the client certificate includes the required AISP or PISP role for 
     * If the configured role doesn't match the ones from the client certificate, a forbidden error is thrown
 
 # TranslateAccountsResource
+Checks permissions and accounts in authorization response from AM.
+* Filter source: securebanking-openbanking-demo/config/7.0/obdemo-bank/ig/scripts/groovy/TranslateAccountsResource.groovy
+* Process type: **REQUEST**
+* Filter processing - As a prerequisite a successful policy validation must pass in order to have the policyDecision context populated:
+    * Reads the list of granted accounts from the policyDecision context.
+    * Reads the list of granted permissions from the policyDecision context.
+    * If granted accounts or granted permissions are not found, an internal server error is thrown
+    * If granted accounts and permissions are found, the filter creates two lists:
+        * grantedAccounts - all the accounts separated by comma
+        * grantedPermissions - all the permissions separated by comma
+    * The two resulting lists are added as headers on the configured header names in the filter config. By default the accounts are added on the header x-ob-account-ids and the permissions on the header x-ob-permissions
+
+
 # Prepare consent audit trail
