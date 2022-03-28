@@ -7,3 +7,5 @@ It can be seen from the architecture that much of the Open Banking system is alr
 
 
 
+
+
