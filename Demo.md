@@ -92,8 +92,8 @@ fQMs601+V4OOGTLh4RdL70UCNwZOplW3jIQ5DekvvfLi+Fg8MVWyzA==
 -----END RSA PRIVATE KEY-----
 ```
 With the response obtained from the request, create the below files:
-- demoCertificate.pem: content from `-----BEGIN CERTIFICATE-----` to `-----END CERTIFICATE-----` header and footer included
-- demoKey.key: content from `-----BEGIN RSA PRIVATE KEY-----` to `-----END RSA PRIVATE KEY-----` header and footer included
+- **demoCertificate.pem**: content from `-----BEGIN CERTIFICATE-----` to `-----END CERTIFICATE-----` header and footer included
+- **demoKey.key**: content from `-----BEGIN RSA PRIVATE KEY-----` to `-----END RSA PRIVATE KEY-----` header and footer included
 - Add the certificate and the key to postman
   - In the postman settings select certificates tab and `add certificate` in the top.
   ![cert settings-1](images/demo/demo-7.png)
