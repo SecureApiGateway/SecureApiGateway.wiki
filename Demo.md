@@ -64,13 +64,13 @@ On the folder `Auth & Consent` run the below request:
     - Login in with the user `psu4test` and the password `0penBanking!` and accept the consent.
     - After accept the consent the platform redirects to your redirect url set in your register.
     like as `https://myredirecturl.com#code=*****************************&tokenId=*******`
-    - Copy the value of the parameter `code` and save for the next step.
+    - Copy the value of the parameter `code` and save it for the next step.
 
 **Step 7: token Exchange**
 
 On the folder `Token Exchange`:
 - Request: `Generate client credential JWT`: generate the client credentials
-- Request: `Exchange code`, paste the value of the property `code` copied en the latest step and run the request to obtain the access token.
+- Request: `Exchange code`, paste the value of the property `code` copied en the latest step (step 6) and run the request to obtain the access token.
 ![exchange code](images/demo/demo-5.png)
 
 **Step 8: accessing the account bank user (psu) resources**
