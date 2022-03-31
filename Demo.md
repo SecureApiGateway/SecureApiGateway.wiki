@@ -30,8 +30,81 @@ On the request folder `Setup environment` run the below request to initialize th
 On the request folder `Test Directory Provisioning` run the below request to prepare the onboarding properties.
   - Request: `Issue Certificate`: Get a JSON object that represents a set of JWKs. (JWK is a JSON object that represents a cryptographic key. The members of the object represent properties of the key)
   - Request: `Get TSL cert from JWKs`: Get the tls certificate for demo purposes from the previous JWKs
-  - Request: `Generate SSA`: Obtain the Software Statement Assertion
-  - Request: `Generate registration JWT`: Retrieve the JWT for onboarding.
+```shell
+-----BEGIN CERTIFICATE-----
+MIIFfzCCA2egAwIBAgIQTM402fMe1ip47mh4jtErXjANBgkqhkiG9w0BAQsFADAm
+MSQwIgYDVQQDDBtUZXN0IFNlY3VyZSBCYW5raW5nIFJvb3QgQ0EwHhcNMjIwMzMw
+MTAzODMyWhcNMjMwMzMwMTAzODMyWjBEMRUwEwYDVQQDDAxBY21lIEZpbnRlY2gx
+KzApBgNVBGEMIlBTREdCLUZGQS01ZjU2M2U4OTc0MmIyODAwMTQ1YzdkYTEwggEi
+MA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC9BdMFEn6k/Kri/wg7IqVGOZV6
+/b7G1gpyzqX/hZKww9Z6n9+Nm9v6b3/axF703TXG7JFEiqx50UDAY07P3yVw3J6g
+bFbkeWWVI+xwMHOWZaUd0+giouGQRZSejXebiQ6CmXbHcIEj4znBCLHp+fvmo7PI
+1Y5Wn/ufEP5Dv7fdDrfQ8R5/ChUytYRAeeAkByD7CsmJhAeeGJ3QzguOYKT6VnJo
++3pHQJ3SDr2a5anWE2w32FKOHg2mWj2XxJIEF1FLPfLya0fY1E6eKkqXqC9FV35K
+bvhrMx3Vf/cnJn4ZbWKTLydP0H2Qa3VZqdvYKpXTubQoX7tGJ0XJTewkc8wnAgMB
+AAGjggGJMIIBhTAMBgNVHRMBAf8EAjAAMFYGA1UdIwRPME2AFGAtnQoPDZDO/Lsf
+e6WGHY6l4LVUoSqkKDAmMSQwIgYDVQQDDBtUZXN0IFNlY3VyZSBCYW5raW5nIFJv
+b3QgQ0GCCQDzZXhgPta6gDAdBgNVHQ4EFgQUp2dXF1Ni3429BGWSDqYNfu4OGxYw
+CwYDVR0PBAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMCMIHbBggrBgEFBQcBAwSB
+zjCByzAIBgYEAI5GAQEwEwYGBACORgEGMAkGBwQAjkYBBgMwCQYHBACL7EkBAjCB
+ngYGBACBmCcCMIGTMGowKQYHBACBmCcBBAweQ2FyZCBCYXNlZCBQYXltZW50IElu
+c3RydW1lbnRzMB4GBwQAgZgnAQMME0FjY291bnQgSW5mb3JtYXRpb24wHQYHBACB
+mCcBAgwSUGF5bWVudCBJbml0aWF0aW9uDB1Gb3JnZVJvY2sgRmluYW5jaWFsIEF1
+dGhvcml0eQwGR0ItRkZBMA0GCSqGSIb3DQEBCwUAA4ICAQA3HEi+GeV510G2+ln5
+XhpULCg4iSFcvhwzefwESHsPvSmklJjSjuE3/jwrcMYgWwt1/s2DT/Pda1IkFIEL
+Wu4WuaSxG1dCrpRd2nyUTb5GhsojLM/D/M1T2Vx8ADSwhPjGv4NsF1G91NkvcM+U
+YS7NgaV0qMWfeXU/kW8DbYTk8Gsa4ycDfXvl6L5mF4/NBjoBHnBZVEStMLIWlfnk
+tD3BgCC3ORcHXom/fO1pX8EOLCH5SDpQBrxgInTijnQYwY8/M0CIEpPt+MuXXAcN
+kaj24CnNUK4qiN/kE9sKKVCUSW9E2VEzZTi9l3UwQCGBg3s21oTOWVM61IFD6OBn
+MxCCZo0IO5Ehe7HSgxJ2AMQk7+e+jOJ6PcqIY+WO8mkhehtyq78Dg9mYnNnKuGbf
+ga1XphpfA96TsHBLbZjjJKjbh95x8B5oJD1aRluRApNG+aWVavMKXBU/d2pzl0IJ
+GCRuf/Yz4VVoEVlg5b+J2U32H9P65OMu+zrd5n8mzUtylg//5Xpx/8azMsimhprP
+VKILjQGDa0SH8Cl4wA5hQgvI3si7Jm3lUcY6oa8orWNLPO2Ug332zVutuhbwPBuS
+5UG8D0RdFxIYXyo4FipYOsOASwreJek02VY9IeJoj+2XL6iuujUIJkJRlhLgI2V4
+5+emZVB5f0XDSlRdgMCknHiivQ==
+-----END CERTIFICATE-----
+-----BEGIN RSA PRIVATE KEY-----
+MIIEpAIBAAKCAQEAvQXTBRJ+pPyq4v8IOyKlRjmVev2+xtYKcs6l/4WSsMPWep/f
+jZvb+m9/2sRe9N01xuyRRIqsedFAwGNOz98lcNyeoGxW5HlllSPscDBzlmWlHdPo
+IqLhkEWUno13m4kOgpl2x3CBI+M5wQix6fn75qOzyNWOVp/7nxD+Q7+33Q630PEe
+fwoVMrWEQHngJAcg+wrJiYQHnhid0M4LjmCk+lZyaPt6R0Cd0g69muWp1hNsN9hS
+jh4Nplo9l8SSBBdRSz3y8mtH2NROnipKl6gvRVd+Sm74azMd1X/3JyZ+GW1iky8n
+T9B9kGt1Wanb2CqV07m0KF+7RidFyU3sJHPMJwIDAQABAoIBACKVqTl5W9CmJkIo
+NYJUYXcK3C3HtZs92GWPJ9Irx14uRtTi4Y1QYhxdQEBvw4v72XYPHLk0wj/7qGRL
+B0WDZ59Rzng9ulxNVefGzeDtDIkNCfv+JLAJq0mxYXLtIWBE4HHG0HPHQumlDpEi
+HSNZSNy3QRLS+BsjZG+DNXKB5os8cDRc+8qiFEhaF37Oz4SbmCCgsfUMVFx6p9MB
+CY7F6kuotKL7OFQDG5d+q8IyNlMHfWV76tqi6BVSVhq/kQ7h+h1HPlzfobwlbv9C
+nR6hm338JrJZ1ng3RHMV8iBScp/muW3Y6/AB8AMfISgKcAi2EtD8FhaYUICNy0Wo
+x3zEZtECgYEA9I+hFQB2IcaQexjsc/m9Za3ywtIwZjqoNQiFgSQGjqjAOlFPzhqR
+IhIQ42nO+j8yS9RAGJDt1hYJxEic7DuijVuB7EAAmHTR1HzJ2sD3bCzosl/O7lrp
+1Fb8e48A5LJYghFUWYD2Ut1mYneMDuPF2vDa9GwjrET3geeM/UxzmGkCgYEAxd0u
+IYq/9COc6mRpsrdBXkx1CGh/r82m1/odndN3SqewTTwo4T57RXeRq3X7y8PuNF9h
+0jgpDLXxvNtSAkJA3Xx2MzqrGr1qyXMhtFJ1XZaHlwYBRJ+skZVZVawTLQajnJUw
+kaAvahAZlaT1jjSsjy7P0v/L83z2uTKPUGCTLg8CgYBgcNNg6NGs+BS5tlZoVa+u
+jS4STbjwV2lFoJqlFoPPdhR36uDBshBRkzY9t9f7LziyVn0AMwbXSdGIKepX7hxo
+ChHuDD8v38FvPdaMAVSQwBTzYnzD2e4j4jmmr/n2Na5ZfGP697QrcUuSwPnmVUQM
+1rZBdPOMV5YTEDC1IpTjIQKBgQCGP4W3OF75FNi4qByXJ4NwqcuWQuCvtYcIbyl9
+FieQPap/HNxXx374KSJrBYgsPun2GulSKsyfVSuJif1gjvdXz8SbCaliYTZ9LGKn
+6HK9Zw7kRyzBFN2PgZe1ayUvnZuQ+CCWDetduULCp8P8En0qQQa9ENWehSEZktZu
+ILh7vQKBgQDaDVbhs8w4TgCWQTofD4AazXkh3QFhDLX7yEDAeek3EEz79PSmEgmx
+m4QEClWE4xW2o2lT5/+OBiz7mfxcq2yrtGsYs/CoWca5lYJnnWBewPfWXDdujD0N
+fQMs601+V4OOGTLh4RdL70UCNwZOplW3jIQ5DekvvfLi+Fg8MVWyzA==
+-----END RSA PRIVATE KEY-----
+```
+With the response obtained from the request, create the below files:
+- demoCertificate.pem: content from `-----BEGIN CERTIFICATE-----` to `-----END CERTIFICATE-----` header and footer included
+- demoKey.key: content from `-----BEGIN RSA PRIVATE KEY-----` to `-----END RSA PRIVATE KEY-----` header and footer included
+- Add the certificate and the key to postman
+  - In the postman settings select certificates tab and `add certificate` in the top.
+  ![cert settings-1](images/demo/demo-7.png)
+  - Host: `https://*.nightly.forgerock.financial`
+  - CRT File: add the .pem file created
+  - KEY file: add the .key file created
+  - Click `Add` button
+
+_Carry on with the next request_
+- Request: `Generate SSA`: Obtain the Software Statement Assertion
+- Request: `Generate registration JWT`: Retrieve the JWT for onboarding.
 
 **Step 4: Onboarding**
 
