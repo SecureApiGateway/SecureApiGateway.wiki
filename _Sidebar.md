@@ -20,4 +20,5 @@
     * [Domestic payment](Open-Banking-sequence-diagrams-—-Domestic-payment)
 * [Testing](Testing)
 * [Demo: How to](Demo)
+* [Developers guideline](Developers-guideline)
 * [Troubleshooting](Troubleshooting)
