@@ -17,15 +17,17 @@ The project is run according to agile scrum principals as outlined in the [scrum
 ## Team Roles & Responsibilities
 ### Product Owner (Jamie Bowen)
 
-**Why?**
-The Product Owner is accountable for maximizing the value of the product resulting from the work of the Scrum Team. 
-**How?**
+**Why?**  
+The Product Owner is accountable for maximizing the value of the product resulting from the work of the Scrum Team.   
+
+**How?**  
 The Product Owner is accountable for effective Product Backlog management, which includes:
 * Developing and explicitly communicating the Product Goal;
 * Creating and clearly communicating Product Backlog items;
 * Ordering Product Backlog items; and,
-* Ensuring that the Product Backlog is transparent, visible and understood.
-** What?**
+* Ensuring that the Product Backlog is transparent, visible and understood.  
+
+**What?**  
 By monitoring the channels via which backlog items can arise. These will include (but not be limited to);
 * Discussions with customers
 * New releases of specifications from Open Banking for example, or a new version of the FAPI specification
@@ -40,12 +42,12 @@ Those wanting to change the Product Backlog can do so by trying to convince the 
 
 ### Scrum Master (Jorge Sanchez-Perez)
 
-**Why?**
+**Why?**  
 The Scrum Master is accountable for establishing Scrum as defined in the Scrum Guide. They do this by helping everyone understand Scrum theory and practice, both within the Scrum Team and the organization.
 
 The Scrum Master is accountable for the Scrum Team’s effectiveness. They do this by enabling the Scrum Team to improve its practices, within the Scrum framework.
 
-**How?**
+**How?**  
 Scrum Masters are true leaders who serve the Scrum Team and the larger organization.
 
 The Scrum Master serves the Scrum Team in several ways, including:
@@ -66,8 +68,8 @@ The Scrum Master serves the organization in several ways, including:
 * Helping employees and stakeholders understand and enact an empirical approach for complex work; and,
 * Removing barriers between stakeholders and Scrum Teams.
 
-**What?**
-
+**What?**  
+  
 ### Key Milestones
 
 **Accounts API Journeys working**
