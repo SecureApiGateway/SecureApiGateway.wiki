@@ -30,7 +30,23 @@ To create a new issue (using a form) you will need to keep in mind which kind of
 - If the issue is related with a new feature request use `Feature request form`
 > As a Developer or Collaborator you will not need used the forms `Epic form` or `Subtask form`, these forms are for directing, driving and managing the project. 
 
-#### Pull request
-_WORKING_: How create a PR
 ### Development workflow
-_WORKING_ To explain which steps need to be happens before push a PR (prerequisites, branch name pattern, commands to run, tests to run... etc)
+- To start working on a fix or feature as a developer you must be assigned a task to work on it.
+- The task assigned will be part of a delivery piece of software, this delivery piece of software (in most cases will be an Epic task, a set of tasks/subtasks).
+> Please ask an author or code owner if the task isn't clear to understand it, or if you need more information to achieve it.
+- Clone the repository to work on from [github secure banking access toolkit](https://github.com/SecureBankingAccessToolkit)
+- Create a branch following the below patterns:
+  - Feature: `feature/[issue number]-[issue-short-title]`
+  - Bug: `bug/[issue number]-[issue-short-title]` when a security bug `security/[issue number]-[issue-short-title]`
+  - subtask: `subtask/[issue number]-[issue-short-title]`
+  - simple-task `issue/[issue number]-[issue-short-title]`
+> If you clone more than one repository to work on, keep the same branch name on each repository.
+- Then as a developer you can start working on.
+  - Create the proper unit test for test coverage.
+  - Remain the code clean and format properly the code.
+  - Remember that the other members need to understand your code.
+- Before request the review to merge your PR make sure:
+  - That all tests passed
+  - The project builds properly
+  - The PR Have a description of changes and the issue link.
+  - Add the reviewers to your PR.
