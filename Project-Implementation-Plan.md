@@ -1,6 +1,8 @@
 # Contents 
-[Project Goals and Objectives](Project-Implementation-Plan#project-goals--objectives)
-
+* [Project Goals and Objectives](Project-Implementation-Plan#project-goals--objectives)  
+* [Project Management Plan](Project-Implementation-Plan#project-management-plan)
+  - [Team Roles & Responsibilities](Project-Implementation-Plan#Team-Roles--Responsibilities)
+  - [Key Milestones](Project-Implementation-Plan#Key-Milestones)
 
 
 # Project Goals & Objectives 
@@ -12,7 +14,7 @@ The project aims to provide a toolkit that can be used to provide strongly secur
 
 The project is run according to agile scrum principals as outlined in the [scrum guide](https://scrumguides.org/scrum-guide.html). We will run sprints of 2 week duration initially, but will use retrospectives to ensure we have the right balance of oversight and management/planning to development. 
 
-## Team Roles & Responsibilities:
+## Team Roles & Responsibilities
 ### Product Owner (Jamie Bowen)
 
 **Why?**
@@ -66,8 +68,6 @@ The Scrum Master serves the organization in several ways, including:
 
 **What?**
 
-
-
 ### Key Milestones
 
 **Accounts API Journeys working**
@@ -88,12 +88,12 @@ Events journeys implemented.
 **FAPI 2.0 Conformance**
 We aim to achieve FAPI 2.0 conformance. This will be an important milestone for customers, giving assurance that the SBAT provides the required level of API security.
 
-# Risk Analysis
+## Risk Analysis
 Use a risk assessment tool like a SWOT analysis or risk register. There are different tools with different levels of detail for your risk analysis.
 
-# Implementation Timeline
+## Implementation Timeline
 Currently, we're building the backlog and will soon be entering an estimation phase and will publish an implementation plan soon. 
 
     
-# Implementation Plan Metrics
+## Implementation Plan Metrics
 You’ll need KPIs, OKRs or any other performance metrics you can use to control the progress of your implementation plan.
