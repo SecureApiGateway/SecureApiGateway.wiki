@@ -15,19 +15,21 @@ The team members and contributors will work following the same review process.
 #### Table of issue forms
 - https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/issues/new/choose
 
-| Name                    | Description                                                                                                 |
-|-------------------------|-------------------------------------------------------------------------------------------------------------|
-| Bug Report form         | Form to report a bug                                                                                        |
-| Simple task report form | Form to create a simple task not related with an epic task                                                  |
-| Feature request form    | Form to request a new feature                                                                               |
-| Epic form               | Form to create an epic task (reserved for authors, code owners or project manager)                          |
-| Subtask form            | Form to create subtasks to link it with an epic task (reserved for authors, code owners or project manager) |
+| Name                       | Description                                                                                               |
+|----------------------------|-----------------------------------------------------------------------------------------------------------|
+| Bug Report form            | Form to report a bug                                                                                      |
+| Task report form           | To report an issue not related with an epic or an unplanned task                                          |
+| Feature request form       | To request a new feature                                                                                  |
+| Epic form                  | To create an epic (reserved for authors, code owners and project manager, you will need access to zenhub) |
+| Subtask form               | To create the subtask to link it with an Epic (reserved for authors, code owners and project manager)     |
+| Unplanned task Report form | Used to create issues found while working on a task                                                       |
 
 #### Issues guideline
 To create a new issue (using a form) you will need to keep in mind which kind of issue you want to create, following the below cases:
 - If the issue is related with a bug found it in the software use `Bug Report Form` to report it.
-- If the issue is related with a task to do it outside the sprint planing use `Simple task report form`.
+- If the issue is related with a task to do it outside the sprint planing use `Task report form`.
 - If the issue is related with a new feature request use `Feature request form`
+- If you found a bug or task to do while working on a sprint task use `Unplanned task report form`
 > As a Developer or Collaborator you will not need used the forms `Epic form` or `Subtask form`, these forms are for directing, driving and managing the project. 
 
 ### Development workflow
