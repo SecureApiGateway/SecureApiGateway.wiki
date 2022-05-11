@@ -22,4 +22,5 @@
 * [Testing](Testing)
 * [Demo: How to](Demo)
 * [Developers guideline](Developers-guideline)
+* [Report an Issue](Report-an-issue)
 * [Troubleshooting](Troubleshooting)
