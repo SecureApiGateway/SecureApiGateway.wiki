@@ -107,6 +107,7 @@ The routes deployed on IG lives [here](https://github.com/SecureBankingAccessToo
 - Create your script (if necessary) in the folder `config/7.0/obdemo-bank/ig/scripts/groovy/`
 
 To test and deploy the route created you have two options:
+
 **Short cycle** 
   - Edit the existing routes in Ig service deployed on the cluster namespace.
     - Connect to the cluster in your developer namespace (e.g. dev)
@@ -120,6 +121,7 @@ To test and deploy the route created you have two options:
     - After create and push your image to `sbat-gcr-develop` repository:
       - Go to [argocd](https://argo.dev.forgerock.financial):
         - Change the property that defines the tag of IG image and sync the project. 
+
 **Long cycle**
   - Create a PR or commit on an existing PR.
   - Wait until the new Ig image will be deployed on your namespace.
