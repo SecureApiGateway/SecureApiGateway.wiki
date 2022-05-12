@@ -73,7 +73,7 @@ The team members and contributors will work following the same review process an
   - Add the reviewers to your PR.
 
 ## Read/Write API development cycle
-This cycle describes the subtask identified to achieve the implementation of a read/write API specification.
+This cycle describes the `subtasks` identified to achieve the implementation of a read/write API specification.
 - Create managed object consent in IDM, the managed objects lives in [securebanking-openbanking-uk-fidc-initializer](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-fidc-initializer/tree/master/config/defaults/secure-open-banking/managed-objects)
 - Create an IG route to support the consent/intent. Repository: [securebanking-openbanking-demo](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo)
 - Implementation on RCS backend to manage the consent/intent details consumed by RCS-ui. Repository: [securebanking-openbanking-uk-rcs](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-rcs)
