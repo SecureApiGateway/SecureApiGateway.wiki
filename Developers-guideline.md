@@ -4,7 +4,8 @@ Index
 - [Overview](#overview)
 - [Skills](#skills-needed-to-develop-sbat)
 - [Tools](#tools)
-- [Repositories](#repositories)
+- [Repository](#repository)
+- [Development process](#development-process)
 - [Development workflow](#development-workflow)
 - [Read/Write apis development cycle](#readwrite-api-development-cycle)
 - [Ig development cycle](#ig-development-cycle)
@@ -39,9 +40,11 @@ The following are skills and experience useful to develop SBAT components, servi
 - gpg (GnuPG/MacGPG2) `>=2.2.34`
 - Your favourite IDE
 
-### Repositories
-`Secure Banking Access Toolkit` components lives on [Github](https://github.com/SecureBankingAccessToolkit) as an Open Source Project.
-The team members and contributors will work following the same review process.
+### Repository
+- `Secure Banking Access Toolkit` components lives on [Github](https://github.com/SecureBankingAccessToolkit) as an Open Source Project.
+
+## Development premises
+The team members and contributors will work following the same review process and take care to comply with the below premises.
 
 - We need to keep master branch in a good shape, with all tests passing to keep the master branch in a releasable state.
 - Breaking changes, new and experimental features must be gated behind a dedicated branch.
@@ -58,7 +61,7 @@ The team members and contributors will work following the same review process.
   - Bug: `bug/[issue number]-[issue-short-title]` when a security bug `security/[issue number]-[issue-short-title]`
   - subtask: `subtask/[issue number]-[issue-short-title]`
   - simple-task `issue/[issue number]-[issue-short-title]`
-> If you clone more than one repository to work on, keep the same branch name on each repository.
+> If you clone more than one repository to work on, keep the same branch name on each repository if the issue to work on is the same.
 - Then as a developer you can start working on.
   - Create the proper unit test for test coverage.
   - Remain the code clean and format properly the code.
@@ -104,7 +107,7 @@ The routes deployed on IG lives [here](https://github.com/SecureBankingAccessToo
 - Create your script (if necessary) in the folder `config/7.0/obdemo-bank/ig/scripts/groovy/`
 
 To test and deploy the route created you have two options:
-- Short cycle: 
+**Short cycle** 
   - Edit the existing routes in Ig service deployed on the cluster namespace.
     - Connect to the cluster in your developer namespace (e.g. dev)
     - Open the Ig pod bash terminal `k exec -it <ig pod> -- /bin/bash`
@@ -116,13 +119,7 @@ To test and deploy the route created you have two options:
     - A make file is provided to build the IG image: from the project folder root run `make build-docker-ig tag=<yourtag>`
     - After create and push your image to `sbat-gcr-develop` repository:
       - Go to [argocd](https://argo.dev.forgerock.financial):
-        - Edit the 
-- Long cycle: Create a PR and wait until the new Ig image will be deployed on your namespace.
-Let's start with the first option:
-> You will need access to the sbat cluster to use the first option
-
-- Connect to the cluster in your developer namespace (e.g. dev namespace)
-
-
-
-## Troubleshooting 
+        - Change the property that defines the tag of IG image and sync the project. 
+**Long cycle**
+  - Create a PR or commit on an existing PR.
+  - Wait until the new Ig image will be deployed on your namespace.
