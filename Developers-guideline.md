@@ -5,7 +5,7 @@ Index
 - [Skills](#skills-needed-to-develop-sbat)
 - [Tools](#tools)
 - [Repository](#repository)
-- [Development process](#development-process)
+- [Development premises](#development-premises)
 - [Development workflow](#development-workflow)
 - [Read/Write apis development cycle](#readwrite-api-development-cycle)
 - [Ig development cycle](#ig-development-cycle)
