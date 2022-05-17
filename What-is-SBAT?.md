@@ -1,8 +1,8 @@
 The Secure Banking Access Toolkit (SBAT) is an Open Source project initiated by [ForgeRock](https://www.forgerock.com).
 
-SBAT is a toolkit that allows users of [ForgeRock Identity Cloud](https://www.forgerock.com/platform/identity-cloud) to quickly build a Secure Banking API that conforms to the [UK Open Banking Standard](https://standards.openbanking.org.uk/). 
+SBAT is a toolkit that allows users of the [ForgeRock Identity Platform](https://www.forgerock.com/identity-and-access-management-platform) to quickly build a Secure Banking API that conforms to the [UK Open Banking Standard](https://standards.openbanking.org.uk/). 
 
-SBAT consists of a set of deployable components that use Identity Cloud to protect access to the API. 
+SBAT consists of a set of deployable components that use the ForgeRock Identity Platform to protect access to the API. 
 
 The deployable components handle the following functions:
 
