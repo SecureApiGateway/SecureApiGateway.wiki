@@ -8,12 +8,12 @@ The Secure Banking specifications have been created by the [Open Banking Impleme
 
 ## OAuth 2.0 and OpenID Connect (OIDC) Standards
 
-[OIDC](https://openid.net/connect/)
-- [Core Specification](https://openid.net/specs/openid-connect-core-1_0.html)
-- [Dynamic Client Registration](https://openid.net/specs/openid-connect-registration-1_0.html)
-- 
-[OAuth 2.0](https://oauth.net/2/)
+See [Open Banking](https://fapi.openid.net/) for a good overview of how Open Banking uses OAuth 2.0 and OIDC, along with Financial-grade API (FAPI) and Client-Initiated Backchannel Authentication (CIBA).
+
+### [OAuth 2.0](https://oauth.net/2/)
 - [Authorization Framework](https://datatracker.ietf.org/doc/html/rfc6749)
 - [Dynamic Client Registration](http://tools.ietf.org/html/draft-ietf-oauth-dyn-reg-20)
 
-See [Open Banking](https://fapi.openid.net/) for a good overview of how Open Banking uses OAuth 2.0 and OIDC, along with Financial-grade API (FAPI) and Client-Initiated Backchannel Authentication (CIBA).
+### [OIDC](https://openid.net/connect/)
+- [Core Specification](https://openid.net/specs/openid-connect-core-1_0.html)
+- [Dynamic Client Registration](https://openid.net/specs/openid-connect-registration-1_0.html)
