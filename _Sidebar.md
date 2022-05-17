@@ -14,10 +14,6 @@
             * [Mock resource server](Mock-resource-server)
             * [Configuration service](Configuration-service)
             * [Deployment framework](Deployment-framework)
-        * [Open Banking Flows](Open-Banking-Flows)
-            * [Onboarding](Open-Banking-sequence-diagrams-—-Onboarding)
-            * [Account access](Open-Banking-sequence-diagrams-—-Account-access)
-            * [Domestic payment](Open-Banking-sequence-diagrams-—-Domestic-payment)
     * Deployment
         * Identity Gateway
             * [Deploy Identity Gateway](Deploy-IG)
@@ -31,6 +27,10 @@
             * Deploy or acquire Identity Platform
             * Configure Identity Platform
             * Define environment variables
+    * [Open Banking Flows](Open-Banking-Flows)
+        * [Onboarding](Open-Banking-sequence-diagrams-—-Onboarding)
+        * [Account access](Open-Banking-sequence-diagrams-—-Account-access)
+        * [Domestic payment](Open-Banking-sequence-diagrams-—-Domestic-payment)
     * [Testing](Testing)
     * [Troubleshooting](Troubleshooting)
     * Advanced Developer 
