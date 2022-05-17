@@ -1,4 +1,4 @@
-* [SBAT Documentation](.)
+* [SBAT Documentation](sbat-documentation)
 * [Understanding SBAT](understanding-sbat) 
 
 * OLD
