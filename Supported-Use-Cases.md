@@ -1,0 +1,3 @@
+SBAT is intended to solve two different use cases:
+* Financial Institutions can use the SBAT as the basis for building a production Open Banking system.
+* Financial Institutions can use the SBAT (with minimal configuration) to provide an Open Banking Test Facility. Financial Institution Clients can then use this Test Facility to develop their Open Banking applications against before going into production.
