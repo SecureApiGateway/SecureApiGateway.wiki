@@ -14,18 +14,15 @@
     * Configure ForgeRock Identity Cloud
     * Configure ForgeRock Identity Gateway
 * Testing
-* Troubleshooting
+* [Troubleshooting](Troubleshooting)
 * Advanced Developer 
 * Project Management
     * [ForgeRock Project Implementation Plan](Project-Implementation-Plan)
     * [Links](Links)
+    * [Report an Issue](Report-an-issue)
 
 * OLD
-    * [Standards](Standards)
-    * [Supported use cases](Use-Cases)
-    * [Project Management](Project-Implementation-Plan)
     * [Architecture](Architecture)
-    * [Links](Links)
     * [Components](Components)
         * [IAM Platform](IAM-Platform)
         * [Platform configurators](Platform-configurators)
@@ -44,5 +41,4 @@
     * [Testing](Testing)
     * [Demo: How to](Demo)
     * [Developers guideline](Developers-guideline)
-    * [Report an Issue](Report-an-issue)
-    * [Troubleshooting](Troubleshooting)
+
