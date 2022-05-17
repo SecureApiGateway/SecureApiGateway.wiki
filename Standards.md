@@ -2,6 +2,13 @@ We are all standing on the shoulders of giants! SBAT builds on a huge number of 
 
 - [The Open Banking Standard(s)](https://standards.openbanking.org.uk/)
 
+
+
+
+
+## What about other flavours of Open Banking?
+The Secure Banking specifications have been created by the [Open Banking Implementation Entity](https://www.openbanking.org.uk/)(Open Banking Implementation Entity and is UK specific. In time we aim to develop the toolkit in such a way that they provide a core set of tools that can be used to protect any API using the security profiles adopted by the Open Banking specifications. This will allow the toolkit to be used to protect many flavours of Banking and other industry data access APIs such as the Berlin Group specifications, the Consumer Data Right (CDR) apis etc.
+
 ## OAuth and OpenID Connect Standards
 
 For a good overview of how Open banking uses OAuth2 and OpenID Connect, along with FAPI and CIBA this is a good start;
