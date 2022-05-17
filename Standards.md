@@ -1,24 +1,19 @@
-We are all standing on the shoulders of giants! SBAT builds on a huge number of standards. Working from the most specific first;
+SBAT is built on a number of different standards to ensure compliance.
 
-- [The Open Banking Standard(s)](https://standards.openbanking.org.uk/)
+## Open Banking Standard
 
+The key one is the [Open Banking Standard](https://standards.openbanking.org.uk/).
 
+The Secure Banking specifications have been created by the [Open Banking Implementation Entity](https://www.openbanking.org.uk/) and is UK specific. The intention is that ForgeRock develops SBAT to provide a core set of tools that can be used to protect any API using the security profiles adopted by the Open Banking specifications. This would then allow the toolkit to be used to protect a variety of banking and other industry data access APIs such as the Berlin Group specifications, the Consumer Data Right (CDR) and so on.
 
+## OAuth 2.0 and OpenID Connect (OIDC) Standards
 
-
-## What about other flavours of Open Banking?
-The Secure Banking specifications have been created by the [Open Banking Implementation Entity](https://www.openbanking.org.uk/)(Open Banking Implementation Entity and is UK specific. In time we aim to develop the toolkit in such a way that they provide a core set of tools that can be used to protect any API using the security profiles adopted by the Open Banking specifications. This will allow the toolkit to be used to protect many flavours of Banking and other industry data access APIs such as the Berlin Group specifications, the Consumer Data Right (CDR) apis etc.
-
-## OAuth and OpenID Connect Standards
-
-For a good overview of how Open banking uses OAuth2 and OpenID Connect, along with FAPI and CIBA this is a good start;
-https://fapi.openid.net/
-
-[OpenId Connect](https://openid.net/connect/)
-- [core](https://openid.net/specs/openid-connect-core-1_0.html)
+[OIDC](https://openid.net/connect/)
+- [Core Specification](https://openid.net/specs/openid-connect-core-1_0.html)
 - [Dynamic Client Registration](https://openid.net/specs/openid-connect-registration-1_0.html)
 - 
-[OAuth2](https://oauth.net/2/)
+[OAuth 2.0](https://oauth.net/2/)
 - [Authorization Framework](https://datatracker.ietf.org/doc/html/rfc6749)
 - [Dynamic Client Registration](http://tools.ietf.org/html/draft-ietf-oauth-dyn-reg-20)
 
+See [Open Banking](https://fapi.openid.net/) for a good overview of how Open Banking uses OAuth 2.0 and OIDC, along with Financial-grade API (FAPI) and Client-Initiated Backchannel Authentication (CIBA).
