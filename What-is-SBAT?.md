@@ -4,7 +4,7 @@ SBAT is a toolkit that allows users of [ForgeRock Identity Cloud](https://www.fo
 
 SBAT consists of a set of deployable components that use Identity Cloud to protect access to the API. 
 
-The deployable components handle the following processes:
+The deployable components handle the following functions:
 
 - **Onboarding**: This is the process where an API Client registers in order to use the API. This registration process is completed via the API itself.
 - **Mutual Authentication TLS (MATLS)**: This is the process by which both the API Client and API Provider use certificates to identify themselves to each other and assure secure communication when using the APIs.
