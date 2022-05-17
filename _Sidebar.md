@@ -1,5 +1,5 @@
 * [SBAT Documentation](.)
-    * [Understanding SBAT](Understanding-SBAT)
+    * Understanding SBAT
         * [What is SBAT?](What-is-SBAT%3F)
             * [Supported Use Cases](Supported-Use-Cases)
             * [Standards](Standards)
@@ -14,18 +14,18 @@
             * [Mock resource server](Mock-resource-server)
             * [Configuration service](Configuration-service)
             * [Deployment framework](Deployment-framework)
-    * Deployment
-        * Identity Gateway
-            * [Deploy Identity Gateway](Deploy-IG)
-            * [Configure Identity Gateway](Configure-IG)
+    * [Deployment](Deployment)
+        * Identity Gateway (IG)
+            * [Deploy IG](Deploy-IG)
+            * [Configure IG](Configure-IG)
             * Define environment variables
         * SBAT
             * Clone the SBAT repos
             * Build the docker images
             * Push the docker images into Google Container Registry (GCR)
         * Identity Platform
-            * Deploy or acquire Identity Platform
-            * Configure Identity Platform
+            * [Deploy or acquire Identity Platform](Identity-Platform)
+            * [Configure Identity Platform](Configure-Identity-Platform)
             * Define environment variables
     * [Open Banking Flows](Open-Banking-Flows)
         * [Onboarding](Open-Banking-sequence-diagrams-—-Onboarding)
