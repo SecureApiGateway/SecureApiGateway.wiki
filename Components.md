@@ -12,24 +12,36 @@ Identity Gateway acts as the enforcement point for the Open Banking security pro
 
 SBAT provides a prebuilt set of routes, scripts and filters for Identity Gateway that meet the requirements of the Open Banking specification.
 
+See [ForgeRock Identity Gateway configuration](Identity-Gateway) for further information.
+
 ## ForgeRock Identity Platform configuration
 
 SBAT includes a set of configuration items for the ForgeRock Identity Platform (either ForgeRock Identity Cloud or your own deployment of the Identity Platform using ForgeOps). These configuration items provide the OAuth 2.0/OIDC settings needed to meet the requirements of the Open Banking specification. 
 
 This configuration consists of a set of JSON files that can be pushed into your environment using REST.
 
+See [ForgeRock Identity Platform configuration](Identity-Platform) for further information.
+
 ## Remote consent UI and backend
 
 SBAT includes a remote consent service, which provides the complex consent UI and backend for end users to consent to account access and payment requests made by Open Banking TPPs. The remote consent service consists of a backend API and a sample UI based on the Angular framework.
+
+See [Remote consent UI and backend](Remote-consent-UI-and-backend) for further information.
 
 ## Mock resource server
 
 The mock resource server acts as a test Open Banking resource server complete with mock bank data. This supports end-to-end testing of the Open Banking account access and payment flows.
 
+See [Mock resource server](Mock-resource-server) for further information.
+
 ## Configuration service
 
 The configuration service holds the configuration options for the remote connector service and mock resource server.
 
+See [Configuration service](Configuration-service) for further information.
+
 ## Deployment framework
 
 To do
+
+See [Deployment framework](Deployment-framework) for further information.
