@@ -1,5 +1,24 @@
-* [SBAT Documentation](sbat-documentation)
-* [Understanding SBAT](understanding-sbat) 
+* [SBAT Documentation](.)
+* [Understanding SBAT](Understanding-SBAT)
+    * [What is SBAT?](What-is-SBAT%3F)
+        * [Supported Use Cases](Use-Cases)
+        * [Standards](Standards)
+    * [Architecture](Architecture)
+    * [Open Banking Flows]
+    * [Components Overview](Components)
+        * [ForgeRock Identity Cloud]
+        * [ForgeRock Identity Gateway](Identity-Gateway)
+            * [Routes](Routes)
+            * [Filters](Filters)
+* Deployment
+    * Configure ForgeRock Identity Cloud
+    * Configure ForgeRock Identity Gateway
+* Testing
+* Troubleshooting
+* Advanced Developer 
+* Project Management
+    * [ForgeRock Project Implementation Plan](Project-Implementation-Plan)
+    * [Links](Links)
 
 * OLD
     * [Standards](Standards)
