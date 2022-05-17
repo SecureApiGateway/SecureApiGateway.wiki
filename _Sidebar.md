@@ -1,44 +1,43 @@
 * [SBAT Documentation](.)
-* [Understanding SBAT](Understanding-SBAT)
-    * [What is SBAT?](What-is-SBAT%3F)
-        * [Supported Use Cases](Supported-Use-Cases)
-        * [Standards](Standards)
-    * [Architecture](Architecture)
-    * [Open Banking Flows]
-    * [Components Overview](Components)
-        * [ForgeRock Identity Cloud]
-        * [ForgeRock Identity Gateway](Identity-Gateway)
-            * [Routes](Routes)
-            * [Filters](Filters)
-* Deployment
-    * Configure ForgeRock Identity Cloud
-    * Configure ForgeRock Identity Gateway
-* Testing
-* [Troubleshooting](Troubleshooting)
-* Advanced Developer 
+    * [Understanding SBAT](Understanding-SBAT)
+        * [What is SBAT?](What-is-SBAT%3F)
+            * [Supported Use Cases](Supported-Use-Cases)
+            * [Standards](Standards)
+        * [Architecture](Architecture)
+        * [Components Overview](Components)
+            * [ForgeRock Identity Gateway configuration](Identity-Gateway)
+                * [Routes](Routes)
+                * [Scripts](Scripts)
+                * [Filters](Filters)
+            * [ForgeRock Identity Platform configuration](Identity-Platform)
+            * [Remote consent UI and backend](Remote-consent-UI-and-backend)
+            * [Mock resource server](Mock-resource-server)
+            * [Configuration service](Configuration-service)
+            * [Deployment framework](Deployment-framework)
+        * [Open Banking Flows](Open-Banking-Flows)
+            * [Onboarding](Open-Banking-sequence-diagrams-—-Onboarding)
+            * [Account access](Open-Banking-sequence-diagrams-—-Account-access)
+            * [Domestic payment](Open-Banking-sequence-diagrams-—-Domestic-payment)
+    * Deployment
+        * Identity Gateway
+            * [Deploy Identity Gateway](Deploy-IG)
+            * [Configure Identity Gateway](Configure-IG)
+            * Define environment variables
+        * SBAT
+            * Clone the SBAT repos
+            * Build the docker images
+            * Push the docker images into Google Container Registry (GCR)
+        * Identity Platform
+            * Deploy or acquire Identity Platform
+            * Configure Identity Platform
+            * Define environment variables
+    * [Testing](Testing)
+    * [Troubleshooting](Troubleshooting)
+    * Advanced Developer 
+
 * Project Management
     * [ForgeRock Project Implementation Plan](Project-Implementation-Plan)
+    * [Developers guideline](Developers-guideline)
     * [Links](Links)
     * [Report an Issue](Report-an-issue)
-
-* OLD
-    * [Architecture](Architecture)
-    * [Components](Components)
-        * [IAM Platform](IAM-Platform)
-        * [Platform configurators](Platform-configurators)
-        * [Identity Gateway](Identity-Gateway)
-            * [Routes](Routes)
-            * [Filters](Filters)
-        * [Remote consent UI and backend](Remote-consent-UI-and-backend)
-        * [Mock resource server](Mock-resource-server)
-        * [Configuration service](Configuration-service)
-        * [Deployment framework](Deployment-framework)
-    * [Setup and configuration](Setup-and-configuration)
-    * [Open Banking sequence diagrams](Open-Banking-sequence-diagrams)
-        * [Onboarding](Open-Banking-sequence-diagrams-—-Onboarding)
-        * [Account access](Open-Banking-sequence-diagrams-—-Account-access)
-        * [Domestic payment](Open-Banking-sequence-diagrams-—-Domestic-payment)
-    * [Testing](Testing)
     * [Demo: How to](Demo)
-    * [Developers guideline](Developers-guideline)
-
