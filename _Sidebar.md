@@ -5,7 +5,7 @@
             * [Standards](Standards)
         * [Architecture](Architecture)
         * [Components Overview](Components)
-            * [ForgeRock Identity Gateway configuration](Identity-Gateway)
+            * [ForgeRock Identity Gateway configuration](ForgeRock-Identity-Gateway-configuration)
                 * [Routes](Routes)
                 * [Scripts](Scripts)
                 * [Filters](Filters)
