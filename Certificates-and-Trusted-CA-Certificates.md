@@ -13,6 +13,6 @@ There are a number of different certificates that can be created (by uploading C
 
 * ** Signing Certificates** These are used to create digital signatures for API usage, specifically in the PISP or payment initiation APIs. Again there are two types of these certificates available from the Open Banking directory. The OB Signing certificates are the 'legacy' version and the newer version is the OBSeal certificates. OBSeal certificates can only be associated with a single Software Statement in the Open Banking directory, so may be used to identify the specific application that is initiating payment. 
 
-## Non-Openbanking APIs.
+## Non-Open Banking APIs
 These APIs and UIs need to be protected with a standard SSL cert issued by a trusted provider. This will allow HTTPS connections for all UIs and other endpoints. 
 
