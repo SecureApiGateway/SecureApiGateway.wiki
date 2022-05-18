@@ -3,7 +3,7 @@ Conceptually each deployment requires a number of digital certificates. Some are
 We have two different categories of endpoints in the system: [Open Banking APIs](#open-banking-apis), and other APIs and UIs ([Non-Open Banking APIs](#non-open-banking-apis)). Each are protected by different certificates.
 
 ## Open Banking APIs
-The Open Banking APIs are protected by certificates issued and signed by the Open Banking Implementation Entity. These certificates are created by uploading certificate signing requests to the Open Banking Directory. In the case of an Open Banking sandbox/test facility, the CSRs will be uploaded and signed by the Open Banking tests directory (the directory sandbox). The Root and intermediate certificates for this test directory can be found [here](https://openbanking.atlassian.net/wiki/spaces/DZ/pages/252018873/OB+Root+and+Issuing+Certificates+for+Sandbox).
+The Open Banking APIs are protected by certificates issued and signed by the [Open Banking Implementation Entity](https://www.openbanking.org.uk/). These certificates are created by uploading certificate signing requests to the Open Banking Directory. In the case of an Open Banking sandbox/test facility, the CSRs will be uploaded and signed by the Open Banking tests directory (the directory sandbox). The Root and intermediate certificates for this test directory can be found [here](https://openbanking.atlassian.net/wiki/spaces/DZ/pages/252018873/OB+Root+and+Issuing+Certificates+for+Sandbox).
 
 There are a number of different certificates that can be created (by uploading CSRs) by the Open Banking Test directory:
 
