@@ -15,7 +15,7 @@
             * [Mock resource server](Mock-resource-server)
             * [Configuration service](Configuration-service)
             * [Deployment framework](Deployment-framework)
-    * [Certificates and Trusted CA Certificates](Certificates-and-Trusted-CA-certs)
+    * [Certificates and Trusted CA Certificates](Certificates-and-Trusted-CA-Certificates)
     * [Deployment](Deployment)
         * Identity Gateway (IG)
             * [Deploy IG](Deploy-IG)
