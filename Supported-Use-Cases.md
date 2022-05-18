@@ -1,6 +1,6 @@
 SBAT is provided for the following two use cases:
-* Production Open Banking system
-* Open Banking Test Facility
+* [Production Open Banking system](production-open-banking-system)
+* [Open Banking Test Facility](open-banking-test-facility)
 
 ## Production Open Banking system
 
