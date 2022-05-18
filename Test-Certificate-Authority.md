@@ -1,4 +1,3 @@
-# Test CA
 The Identity Gateway configuration includes a test Certificate Authority for issuing the following:
 - Demonstration Software Statement Assertions
 - TPP certificates for client MTLS and request signing
@@ -21,7 +20,8 @@ The following endpoint accepts an SSA payload and returns the signed SSA JWT for
 ```
 POST https://{{FQDN}}/jwkms/apiclient/getssa
 ```
-## Step 3: Create a signed JWT. The following endpoint accepts a JWT payload together with a JWK set containing a signing key, and returns the signed JWT. This is used for signing the initial registration request, and for subsquent OAuth2 client authentication and request signing.
+## Step 3: Create a signed JWT 
+The following endpoint accepts a JWT payload together with a JWK set containing a signing key, and returns the signed JWT. This is used for signing the initial registration request, and for subsquent OAuth2 client authentication and request signing.
 ```
 POST https://{{FQDN}}/jwkms/apiclient/signclaims
 ```
