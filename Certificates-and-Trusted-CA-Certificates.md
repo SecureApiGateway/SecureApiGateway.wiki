@@ -7,12 +7,16 @@ The Open Banking APIs are protected by certificates issued and signed by the Ope
 
 There are a number of different certificates that can be created (by uploading CSRs) by the Open Banking Test directory:
 
-* **Transport Certificates** These are in essence SSL certificates. They are used to identify the entities involved and allow the creation of a secure Mutual Authentication TLS connection between them. There are two types available from the Open Banking Directory: 
-    * OBTransport certificates (legacy): The OBTransport certificate is issued to a specific Software Statement that belongs to an organisation in the Open Banking directory. This means it could be used to identify a specific application that a Third Party Provider (TPP) is providing.
-    * OBWac certificates (newer): The OBWac certificate is a copy, or test version, of an eIDAS certificate and only identifies the Organisation that is connecting.
+* **Transport Certificates**: These are essentially SSL certificates. They are used to identify the entities involved and allow the creation of a secure Mutual Authentication TLS connection between them. There are two types available from the Open Banking Directory: 
+    * OB Transport certificates (legacy): The OB Transport certificate is issued to a specific Software Statement that belongs to an organisation in the Open Banking directory. This means it could be used to identify a specific application provided by a Third Party Provider (TPP).
+    * OBWAC certificates: The OBWAC certificate is a copy, or test version, of an eIDAS certificate and only identifies the Organisation that is connecting.
 
-* ** Signing Certificates** These are used to create digital signatures for API usage, specifically in the PISP or payment initiation APIs. Again there are two types of these certificates available from the Open Banking directory. The OB Signing certificates are the 'legacy' version and the newer version is the OBSeal certificates. OBSeal certificates can only be associated with a single Software Statement in the Open Banking directory, so may be used to identify the specific application that is initiating payment. 
+* **Signing Certificates**: These are used to create digital signatures for API usage, specifically in the PISP or payment initiation APIs. Again there are two types of these certificates available from the Open Banking directory: 
+    * OB Signing certificates (legacy):
+    * OBSeal certificates: OBSeal certificates can only be associated with a single Software Statement in the Open Banking directory, so may be used to identify the specific application that is initiating payment.
+
+See [Open Banking Directory Usage - eIDAS release (Production) - v1.9](https://openbanking.atlassian.net/wiki/spaces/DZ/pages/1322979574/Open+Banking+Directory+Usage+-+eIDAS+release+Production+-+v1.9) for further information.
 
 ## Non-Open Banking APIs
-These APIs and UIs need to be protected with a standard SSL cert issued by a trusted provider. This will allow HTTPS connections for all UIs and other endpoints. 
+These APIs and UIs need to be protected with a standard SSL certificate issued by a trusted provider. This allows HTTPS connections for all UIs and other endpoints. 
 
