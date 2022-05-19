@@ -23,7 +23,7 @@
             * [Define Environment Variables](Define-IG-Environment-Variables)
         * [SBAT](SBAT)
             * [Clone the SBAT repos](Clone-the-SBAT-Repos)
-            * [Build the docker images](Build-the-docker-images)
+            * [Build the Docker images](Build-the-docker-images)
             * [Push the Docker images into Google Container Registry (GCR)](Push-the-Docker-images-into-Google-Container-Registry)
         * [Identity Platform](Identity-Platform)
             * [Deploy or acquire Identity Platform](Deploy-Identity-Platform)
