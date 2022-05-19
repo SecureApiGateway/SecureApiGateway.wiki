@@ -17,25 +17,25 @@
             * [Deployment framework](Deployment-framework)
     * [Certificates and Trusted CA Certificates](Certificates-and-Trusted-CA-Certificates)
     * [Deployment](Deployment)
-        * Identity Gateway (IG)
+        * [Identity Gateway (IG)](Identity-Gateway)
             * [Deploy IG](Deploy-IG)
             * [Configure IG](Configure-IG)
-            * Define environment variables
-        * SBAT
-            * Clone the SBAT repos
-            * Build the docker images
-            * Push the docker images into Google Container Registry (GCR)
-        * Identity Platform
-            * [Deploy or acquire Identity Platform](Identity-Platform)
+            * [Define Environment Variables](Define-IG-Environment-Variables)
+        * [SBAT](SBAT)
+            * [Clone the SBAT repos](Clone-the-SBAT-Repos)
+            * [Build the docker images](Build-the-docker-images)
+            * [Push the Docker images into Google Container Registry (GCR)](Push-the-Docker-images-into-Google-Container-Registry)
+        * [Identity Platform](Identity-Platform)
+            * [Deploy or acquire Identity Platform](Deploy-Identity-Platform)
             * [Configure Identity Platform](Configure-Identity-Platform)
-            * Define environment variables
+            * [Define Environment Variables](Platform-Environment-Variables)
     * [Open Banking Flows](Open-Banking-Flows)
         * [Onboarding](Open-Banking-sequence-diagrams-—-Onboarding)
         * [Account access](Open-Banking-sequence-diagrams-—-Account-access)
         * [Domestic payment](Open-Banking-sequence-diagrams-—-Domestic-payment)
     * [Testing](Testing)
     * [Troubleshooting](Troubleshooting)
-    * Advanced Developer 
+    * [Advanced Developer](Advanced-Developer) 
 
 * Project Management
     * [ForgeRock Project Implementation Plan](Project-Implementation-Plan)
