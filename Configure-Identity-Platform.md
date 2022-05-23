@@ -4,7 +4,7 @@ This configuration consists of a set of JSON files that can be pushed into your 
 
 You will need to update some configuration settings to make them specific to your environment.
 
-## Use Docker file
+## Using the Docker file
 
 [to do]
 
