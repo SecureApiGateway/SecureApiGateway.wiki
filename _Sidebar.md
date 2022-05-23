@@ -9,8 +9,6 @@
             * [IG Scripts](Scripts)
             * [IG Filters](Filters)
             * [Test Certificate Authority](Test-Certificate-Authority)
-            * [Remote consent UI and backend](Remote-consent-UI-and-backend)
-            * [Mock resource server](Mock-resource-server)
             * [Configuration service](Configuration-service)
             * [Deployment framework](Deployment-framework)
     * [Certificates and Trusted CA Certificates](Certificates-and-Trusted-CA-Certificates)
