@@ -12,15 +12,17 @@ See [Architecture](Architecture) for further information on how these components
 
 Identity Gateway (IG) acts as the enforcement point for the Open Banking security profile; for both the OAuth 2.0 provider services and Open Banking APIs.
 
-SBAT provides a prebuilt set of routes, scripts and filters for IG that meet the requirements of the Open Banking specification. It also includes a [test Certificate Authority](Test-Certificate-Authority).
+SBAT provides a prebuilt set of [routes](IG-Routes), [scripts](IG-Scripts) and [filters](IG-Filters) for IG that meet the requirements of the Open Banking specification. It also includes a [test Certificate Authority](Test-Certificate-Authority).
 
-You can use the [securebanking-openbanking-demo](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo) repository to build a Docker image for IG and then deploy it to your Kubernetes cluster. This includes the prebuilt [routes](IG-Routes), [scripts](IG-Scripts) and [filters](IG-Filters).
+You can use the [securebanking-openbanking-demo](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo) repository to build a Docker image for IG that includes this prebuilt configuration and then deploy it to your Kubernetes cluster.
 
 See [Deploy IG](Deploy-IG) for further information.
 
 ## ForgeRock Identity Platform configuration
 
 SBAT includes a set of configuration items for the ForgeRock Identity Platform (either [ForgeRock Identity Cloud](https://www.forgerock.com/platform/identity-cloud) or your own deployment of the [Identity Platform](https://www.forgerock.com/identity-and-access-management-platform) using [ForgeOps](https://backstage.forgerock.com/docs/forgeops/7.1/index.html)). These configuration items provide the OAuth 2.0/OIDC settings needed to meet the requirements of the Open Banking specification. 
+
+This configuration corresponds to the Configurator in the [Deployment Architecture](Architecture#Deployment-Architecture) diagram.
 
 The configuration for the Identity Platform is stored in the [securebanking-openbanking-uk-fidc-initializer](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-fidc-initializer) repository.
 
