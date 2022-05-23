@@ -7,11 +7,14 @@ The deployment architecture of an Open Banking system is shown below:
 The three main elements shown in this deployment architecture diagram are:
 
 ### The Blue space
-This space represents a Kubernetes cluster running in GCP (Google Cloud Platform), where each component is deployed as containers in Kubernetes pods. This cluster contains an instance of [Identity Gateway](https://www.forgerock.com/platform/identity-gateway), the Bank Client to communicate with existing banking systems and the following components created by the SBAT:
-* Configurator
-* Bank Consent/Login UIs
-* Remote Consent Service
-* Bank Simulation (connected to MongoDB) - this resource is for testing purposes only; MongoDB contains test data for you to use but should not be included in a Production system.
+This space represents a Kubernetes cluster running in GCP (Google Cloud Platform), where each component is deployed as containers in Kubernetes pods. This cluster contains the following pods:
+* An instance of [Identity Gateway](https://www.forgerock.com/platform/identity-gateway).
+* The following components created by the SBAT:
+    * Configurator
+    * Bank Consent/Login UIs
+    * Remote Consent Service
+    * Bank Simulation (connected to MongoDB) - this component is for testing purposes only; MongoDB contains test data for you to use while you are developing your Open Banking applications. In a Production system, you would not deploy this component but instead would implement a Bank Client to communicate securely with your backend systems for actioning API requests.
+* The Bank Client is needed in Production systems to communicate with existing banking systems. The API that is implemented at this point is much simpler than the Open Banking API specifications. For example, a request might be as simple as GET the account data for a specific account ID. By the time the Bank Client gets called, the SBAT will have dealt with Mutual authentication Transport Layer Security (MaTLS), issuance and checking of access_tokens as part of the OIDC flows mandated by the Open Banking security layer, creation and approval of the resource owner's consent and when the resource access request is finally made, ensuring that consent has been given. 
 
 Everything in the blue space is run and owned by you, the customer. You can deploy everything in this space (apart from the Bank Client) using the documentation and resources supplied in the SBAT.
 
@@ -20,31 +23,17 @@ This space represents the ForgeRock Identity Platform, which provides the authen
 This can either be [ForgeRock Identity Cloud](https://www.forgerock.com/platform/identity-cloud) or your own deployment of the [Identity Platform](https://www.forgerock.com/identity-and-access-management-platform) using [ForgeOps](https://backstage.forgerock.com/docs/forgeops/7.1/index.html).
  
 ### The Orange space
-This space represents the bank's existing systems with real data. 
+This space represents the bank's existing backend systems, which hold real banking data. 
 For testing purposes, you would not link to the bank's existing systems and instead would use the Bank Simulation above.
 
 
+## Object Model
 
-
-
-
-
-
-
-# Terminology
-
-Because in it's essence the SBAT is about securing an API we chose not to use Open Banking terms directly for some of the entities you will be familiar with. For example we don't have TPP objects in our system, we have ApiClient objects. The names will be more recognisable to those familiar with Identity Management. Below is an object model showing the relationships between different entities in the system;
+The object model showing the relationships between different entities in the Open Banking system is shown below:
 
 ![Secure Banking Object Model](https://user-images.githubusercontent.com/1516395/160411459-f136002a-ce9f-49c8-9af5-c53962f5d274.jpeg)
 
-
-# Using the Secure Access Banking Toolkit to Build Open Banking Systems
-
-The SBAT can be used to build both production and developer sandbox Open Banking APIs. The differences in architecture is explained thus;
-
-## Building Production Open Banking Systems
-When using the SBAT and a the FIdC to protect APIs that will interact with the bank's back end systems the Bank Simulation component is not deployed, and instead the Bank must implement a Bank Client component, that will communicate securely with the bank's back end systems to implement the API requests. The API that must be implemented at this point is much simpler than the Open Banking API specifications. For example, a request might be as simple as get get the account data for a specific account ID. By the time the Bank Client gets called the SBAT will have dealt with Mutual authentication Transport Layer Security (MaTLS), issuance and checking of access_tokens as part of the OpenId Connect flows mandated by the Open Banking security layer, creation and approval of the resource owner's consent and when the resource access request is finally made, ensuring that consent been given. 
-
+You will notice that this model doesn't use Open Banking terms, for example, it refers to ApiClient objects not TPP objects. This was a deliberate choice because the SBAT is about securing an API so we used terms more applicable to that purpose rather than ones specific to Open Banking. 
 
 
 
