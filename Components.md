@@ -42,11 +42,11 @@ See [to do] for config ??
 
 The Bank Simulation component in the [Deployment Architecture](Architecture#Deployment-Architecture) diagram is a test Open Banking resource server complete with test bank data. This component supports end-to-end testing of the Open Banking account access and payment flows.
 
-See [Testing](Testing) for further information.
+See [Open Banking Flows](Open-Banking-Flows) and [Testing](Testing) for further information.
 
 ## Configuration service
 
-The configuration service holds the configuration options for the remote connector service and test Open Banking resource server.
+The configuration service holds the configuration options for the remote connector service and the test Open Banking resource server.
 
 > The [securebanking-openbanking-uk-rs](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-rs) repository ... [to do]
 
