@@ -14,7 +14,7 @@ Identity Gateway (IG) acts as the enforcement point for the Open Banking securit
 
 SBAT provides a prebuilt set of [routes](IG-Routes), [scripts](IG-Scripts) and [filters](IG-Filters) for IG that meet the requirements of the Open Banking specification. It also includes a [test Certificate Authority](Test-Certificate-Authority).
 
-You can use the [securebanking-openbanking-demo](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo) repository to build a Docker image for IG that includes this prebuilt configuration and then deploy it to your Kubernetes cluster.
+> You can use the [securebanking-openbanking-demo](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo) repository to build a Docker image for IG that includes this prebuilt configuration and then deploy it to your Kubernetes cluster.
 
 See [Deploy IG](Deploy-IG) for further information.
 
@@ -24,9 +24,7 @@ SBAT includes a set of configuration items for the ForgeRock Identity Platform (
 
 This configuration corresponds to the Configurator in the [Deployment Architecture](Architecture#Deployment-Architecture) diagram.
 
-The configuration for the Identity Platform is stored in the [securebanking-openbanking-uk-fidc-initializer](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-fidc-initializer) repository.
-
-This configuration consists of a set of JSON files that can be pushed into your environment using REST. You can either use the Docker file in this repository to build the initialiser (which will push these configuration changes to your environment) or you can manually apply the configuration yourself.
+> The configuration for the Identity Platform is stored in the [securebanking-openbanking-uk-fidc-initializer](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-fidc-initializer) repository.
 
 See [Configure Identity Platform](Configure-Identity-Platform) for further information.
 
