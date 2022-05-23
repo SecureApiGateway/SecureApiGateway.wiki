@@ -1,26 +1,32 @@
 The SBAT consists of the following components:
-* ForgeRock Identity Gateway configuration
-* ForgeRock Identity Platform configuration
+* [ForgeRock Identity Gateway configuration](#ForgeRock-Identity-Gateway-configuration)
+* [ForgeRock Identity Platform configuration](#ForgeRock-Identity-Platform-configuration)
 * Remote consent UI and backend
 * Mock resource server
 * Configuration service
 * Deployment framework
 
+See [Architecture](Architecture) for further information on how these components interact.
+
 ## ForgeRock Identity Gateway configuration
 
 Identity Gateway (IG) acts as the enforcement point for the Open Banking security profile; for both the OAuth 2.0 provider services and Open Banking APIs.
 
-SBAT provides a prebuilt set of routes, scripts and filters for IG that meet the requirements of the Open Banking specification. It also includes a test Certificate Authority.
+SBAT provides a prebuilt set of routes, scripts and filters for IG that meet the requirements of the Open Banking specification. It also includes a [test Certificate Authority](Test-Certificate-Authority).
 
-See [Identity Gateway configuration](Identity-Gateway-configuration) for further information.
+You can use the [securebanking-openbanking-demo](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo) repository to build a Docker image for IG and then deploy it to your Kubernetes cluster. This includes the prebuilt [routes](IG-Routes), [scripts](IG-Scripts) and [filters](IG-Filters).
+
+See [Deploy IG](Deploy-IG) for further information.
 
 ## ForgeRock Identity Platform configuration
 
 SBAT includes a set of configuration items for the ForgeRock Identity Platform (either [ForgeRock Identity Cloud](https://www.forgerock.com/platform/identity-cloud) or your own deployment of the [Identity Platform](https://www.forgerock.com/identity-and-access-management-platform) using [ForgeOps](https://backstage.forgerock.com/docs/forgeops/7.1/index.html)). These configuration items provide the OAuth 2.0/OIDC settings needed to meet the requirements of the Open Banking specification. 
 
-This configuration consists of a set of JSON files that can be pushed into your environment using REST.
+The configuration for the Identity Platform is stored in the [securebanking-openbanking-uk-fidc-initializer](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-fidc-initializer) repository.
 
-See [Identity Platform configuration](Identity-Platform-configuration) for further information.
+This configuration consists of a set of JSON files that can be pushed into your environment using REST. You can either use the Docker file in this repository to build the initialiser (which will push these configuration changes to your environment) or you can manually apply the configuration yourself.
+
+See [Configure Identity Platform](Configure-Identity-Platform) for further information.
 
 ## Remote consent UI and backend
 
