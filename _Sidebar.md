@@ -9,7 +9,7 @@
             * [IG Scripts](Scripts)
             * [IG Filters](Filters)
             * [Test Certificate Authority](Test-Certificate-Authority)
-            * [ForgeRock Identity Platform configuration](ForgeRock-Identity-Platform-configuration)
+            * [Identity Platform configuration](Identity-Platform-configuration)
             * [Remote consent UI and backend](Remote-consent-UI-and-backend)
             * [Mock resource server](Mock-resource-server)
             * [Configuration service](Configuration-service)
