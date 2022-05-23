@@ -1,6 +1,6 @@
 The configuration for the Identity Platform is stored in the [securebanking-openbanking-uk-fidc-initializer](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-fidc-initializer) repository.
 
-This configuration consists of a set of JSON files that can be pushed into your environment using REST. You can either use the Docker file in this repository to build the initialiser to automate this or you can manually apply the configuration yourself.
+This configuration consists of a set of JSON files that can be pushed into your environment using REST. You can either use the Docker file in this repository to build the initialiser which will push these configuration changes or you can manually apply the configuration yourself.
 
 You will need to update some configuration settings to make them specific to your environment.
 
