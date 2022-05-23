@@ -20,7 +20,7 @@ SBAT includes a set of configuration items for the ForgeRock Identity Platform (
 
 This configuration consists of a set of JSON files that can be pushed into your environment using REST.
 
-See [ForgeRock Identity Platform configuration](Identity-Platform-configuration) for further information.
+See [Identity Platform configuration](Identity-Platform-configuration) for further information.
 
 ## Remote consent UI and backend
 
