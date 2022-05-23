@@ -83,10 +83,44 @@ ToDo
 # Payments
 
 ## 30 - Open Banking RS Payment Consent
-ToDo
++ Protected system: IDM
+
++ Resources protected by the route:
+    + /pisp/domestic-payment-consents((?!funds-confirmation).)*$')
+
++ Filters chain
+
+| Filter name                         | Type                 | Applies on  | Description                                                                                                                                  |
+| ----------------------------------- | -------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| ObResponseCheck                     | Scriptable           | Response    | Ensures that the response received from the resource server is compliant with the Opena Banking specifications                               |
+| ParseCertificate                    | Scriptable           | Request     | Extracts the client certificate from the given header name - default ssl-client-cert                                                         |
+| CertificateRoleCheck                | Scriptable           | Request     | Ensure client certificate includes AISP role                                                                                                 |
+| CertificateThumbprintFilter         | OOTB                 | Request     | [CertificateThumbprintFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/CertificateThumbprintFilter.html)                        |
+| OAuth2ResourceServerFilter          | OOTB                 | Request     | [OAuth2ResourceServerFilter](https://backstage.forgerock.com/docs/ig/7/reference/OAuth2ResourceServerFilter.html#OAuth2ResourceServerFilter) |
+| ProcessPaymentConsent               | Scriptable           | Request     | Prepares the request for IDM depending on the request method. On POST will prepare the create operation and on GET te query                  |
+| Prepare consent audit trail         | Scriptable           | Request     | Prepares the consent audit trail in JSON format                                                                                              |
+| HeaderFilter                        | OOTB                 | Request     | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7/reference/HeaderFilter.html#HeaderFilter)                                           |
+| ClientCredentialsOAuth2ClientFilter | OOTB                 | Request     | [ClientCredentialsOAuth2ClientFilter](https://backstage.forgerock.com/docs/ig/7/reference/ClientCredentialsOAuth2ClientFilter.html#ClientCredentialsOAuth2ClientFilter) |
 
 ## 31 - Open Banking Domestic Payment Submission
-ToDo
++ Protected system: Resource Server
+
++ Resources protected by the route:
+    + /pisp/domestic-payment-consents((?!funds-confirmation).)*$')
+
++ Filters chain
+
+| Filter name                         | Type                 | Applies on  | Description                                                                                                                                  |
+| ----------------------------------- | -------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| ObResponseCheck                     | Scriptable           | Response    | Ensures that the response received from the resource server is compliant with the Opena Banking specifications                               |
+| ParseCertificate                    | Scriptable           | Request     | Extracts the client certificate from the given header name - default ssl-client-cert                                                         |
+| CertificateRoleCheck                | Scriptable           | Request     | Ensure client certificate includes AISP role                                                                                                 |
+| CertificateThumbprintFilter         | OOTB                 | Request     | [CertificateThumbprintFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/CertificateThumbprintFilter.html)                        |
+| OAuth2ResourceServerFilter          | OOTB                 | Request     | [OAuth2ResourceServerFilter](https://backstage.forgerock.com/docs/ig/7/reference/OAuth2ResourceServerFilter.html#OAuth2ResourceServerFilter) |
+| ProcessPaymentConsent               | Scriptable           | Request     | Prepares the request for IDM depending on the request method. On POST will prepare the create operation and on GET te query                  |
+| Prepare consent audit trail         | Scriptable           | Request     | Prepares the consent audit trail in JSON format                                                                                              |
+| HeaderFilter                        | OOTB                 | Request     | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7/reference/HeaderFilter.html#HeaderFilter)                                           |
+| ClientCredentialsOAuth2ClientFilter | OOTB                 | Request     | [ClientCredentialsOAuth2ClientFilter](https://backstage.forgerock.com/docs/ig/7/reference/ClientCredentialsOAuth2ClientFilter.html#ClientCredentialsOAuth2ClientFilter) |
 
 # Token endpoint
 
