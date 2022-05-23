@@ -8,17 +8,19 @@ The SBAT consists of the following components:
 
 ## ForgeRock Identity Gateway configuration
 
-Identity Gateway acts as the enforcement point for the Open Banking security profile; for both the OAuth 2.0 provider services and Open Banking APIs.
+Identity Gateway (IG) acts as the enforcement point for the Open Banking security profile; for both the OAuth 2.0 provider services and Open Banking APIs.
 
-SBAT provides a prebuilt set of [routes](Routes), [scripts](Scripts) and [filters](Filters) for Identity Gateway that meet the requirements of the Open Banking specification. It also includes a [test Certificate Authority](Test-Certificate-Authority).
+SBAT provides a prebuilt set of [routes](Routes), [scripts](Scripts) and [filters](Filters) for IG that meet the requirements of the Open Banking specification. 
+
+It also includes a [test Certificate Authority](Test-Certificate-Authority).
 
 ## ForgeRock Identity Platform configuration
 
-SBAT includes a set of configuration items for the ForgeRock Identity Platform (either ForgeRock Identity Cloud or your own deployment of the Identity Platform using ForgeOps). These configuration items provide the OAuth 2.0/OIDC settings needed to meet the requirements of the Open Banking specification. 
+SBAT includes a set of configuration items for the ForgeRock Identity Platform (either [ForgeRock Identity Cloud](https://www.forgerock.com/platform/identity-cloud) or your own deployment of the [Identity Platform](https://www.forgerock.com/identity-and-access-management-platform) using [ForgeOps](https://backstage.forgerock.com/docs/forgeops/7.1/index.html)). These configuration items provide the OAuth 2.0/OIDC settings needed to meet the requirements of the Open Banking specification. 
 
 This configuration consists of a set of JSON files that can be pushed into your environment using REST.
 
-See [ForgeRock Identity Platform configuration](Identity-Platform) for further information.
+See [ForgeRock Identity Platform configuration](Identity-Platform-configuration) for further information.
 
 ## Remote consent UI and backend
 
