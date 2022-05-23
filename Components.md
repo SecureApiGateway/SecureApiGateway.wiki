@@ -10,9 +10,7 @@ The SBAT consists of the following components:
 
 Identity Gateway acts as the enforcement point for the Open Banking security profile; for both the OAuth 2.0 provider services and Open Banking APIs.
 
-SBAT provides a prebuilt set of routes, scripts and filters for Identity Gateway that meet the requirements of the Open Banking specification. It also includes a test Certificate Authority.
-
-See [ForgeRock Identity Gateway configuration](Identity-Gateway) for further information.
+SBAT provides a prebuilt set of [routes](Routes), [scripts](Scripts) and [filters](Filters) for Identity Gateway that meet the requirements of the Open Banking specification. It also includes a [test Certificate Authority](Test-Certificate-Authority).
 
 ## ForgeRock Identity Platform configuration
 
