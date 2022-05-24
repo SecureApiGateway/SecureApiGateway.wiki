@@ -1,6 +1,6 @@
 The prebuilt routes for IG are located in the [securebanking-openbanking-demo](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo) repository. You can access them by navigating to config > 7.0 > obdemo-bank > ig > routes > routes-service.
 
-These routes use a mix of OOTB [filters](https://backstage.forgerock.com/docs/ig/7.1/reference/Filters.html) and prebuilt [ScriptableFilters](IG-ScriptableFilters). 
+These routes use a mix of Out Of The Box (OOTB) [filters](https://backstage.forgerock.com/docs/ig/7.1/reference/Filters.html) and prebuilt [ScriptableFilters](IG-ScriptableFilters). 
 
 The prebuilt routes fall into the following categories:
 * [Discovery](#Discovery)
@@ -25,43 +25,26 @@ ToDo
 ToDo
 
 ## Accounts access
-+ Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbankinguk.github.io/read-write-api-site3/v3.1.8/resources-and-data-models/aisp/Accounts.html)
+Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbankinguk.github.io/read-write-api-site3/v3.1.8/resources-and-data-models/aisp/Accounts.html)
 
 ### 11 - Open Banking Account Access
 
-+ Protected system: Resource Server
+* Protected system: Resource Server
+* Resources protected by the route: /aisp/accounts
 
-+ Resources protected by the route:
-    + /aisp/accounts
-    + /aisp/accounts/{{AccountId}}
-    + /aisp/accounts/{{AccountId}}/balances
-    + /aisp/accounts/{{AccountId}}/transactions
-    + /aisp/accounts/{{AccountId}}/beneficiaries
-    + /aisp/accounts/{{AccountId}}/direct-debits
-    + /aisp/accounts/{{AccountId}}/standing-orders
-    + /aisp/accounts/{{AccountId}}/product
-    + /aisp/accounts/{{AccountId}}/offers
-    + /aisp/accounts/{{AccountId}}/party
-    + /aisp/accounts/{{AccountId}}/parties
-    + /aisp/accounts/{{AccountId}}/scheduled-payments
-    + /aisp/accounts/{{AccountId}}/statements
-    + /aisp/accounts/{{AccountId}}/statements/{{StatementId}}
-    + /aisp/accounts/{{AccountId}}/statements/{{StatementId}}/transactions
-    + /aisp/accounts/{{AccountId}}/statements/{{StatementId}}/file
-
-+ Filters chain
+* Filters chain
 
 | Filter name                 | Type                 | Applies on  | Description                                                                                                                                  |
 | --------------------------- | -------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| ObResponseCheck             | Scriptable           | Response    | Ensures that the response received from the resource server is compliant with the Opena Banking specifications                               |
-| ParseCertificate            | Scriptable           | Request     | Extracts the client certificate from the given header name - default ssl-client-cert                                                         |
-| CertificateRoleCheck        | Scriptable           | Request     | [Ensure client certificate includes AISP role](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/Filters#certificaterolecheck)                                                                                                 |
-| UriPathRewriteFilter        | OOTB                 | Request     | [UriPathRewriteFilter](https://backstage.forgerock.com/docs/ig/7/reference/UriPathRewriteFilter.html#UriPathRewriteFilter)                   |
-| OAuth2ResourceServerFilter  | OOTB                 | Request     | [OAuth2ResourceServerFilter](https://backstage.forgerock.com/docs/ig/7/reference/OAuth2ResourceServerFilter.html#OAuth2ResourceServerFilter) |
-| PolicyEnforcementFilter     | OOTB                 | Request     | [PolicyEnforcementFilter](https://backstage.forgerock.com/docs/ig/7/reference/PolicyEnforcementFilter.html#PolicyEnforcementFilter)          |
-| TranslateAccountsResource   | Scriptable           | Request     | Check permissions and accounts in authz response from AM                                                                                     |
-| Prepare consent audit trail | Scriptable           | Request     | Prepares the consent audit trail in JSON format                                                                                              |
-| HeaderFilter                | OOTB                 | Request     | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7/reference/HeaderFilter.html#HeaderFilter)                                           |
+| [ObResponseCheck](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ObResponseCheck)             | Scriptable           | Response    | Ensures the response received from the resource server is compliant with the Open Banking specifications                               |
+| [ParseCertificate](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ParseCertificate)            | Scriptable           | Request     | Extracts the client certificate from the given header name (default header: `ssl-client-cert`)                                                         |
+| [CertificateRoleCheck](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#CertificateRoleCheck)        | Scriptable           | Request     | Ensures the client certificate includes the AISP role                                                                                                 |
+| [UriPathRewriteFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/UriPathRewriteFilter.html#UriPathRewriteFilter)       | OOTB                 | Request     | Removes the /rs base path for downstream resource server                   |
+| [OAuth2ResourceServerFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/OAuth2ResourceServerFilter.html#OAuth2ResourceServerFilter)  | OOTB                 | Request     | Checks the access token |
+| [PolicyEnforcementFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/PolicyEnforcementFilter.html#PolicyEnforcementFilter)     | OOTB                 | Request     | Checks consent is authorised via Identity Cloud or AM authorization policy          |
+| [TranslateAccountsResource](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#TranslateAccountsResource)   | Scriptable           | Request     | Check permissions and accounts in authorization response from Identity Cloud or AM                                                                                     |
+| [AuditConsent](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#AuditConsent) | Scriptable           | Request     | Prepares the consent audit trail in JSON format                                                                                              |
+| [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/HeaderFilter.html#HeaderFilter)                | OOTB                 | Request     | Adds host header for downstream resource server                                           |
 
 ### 12 - Open Banking Account Access multiple routes
 
