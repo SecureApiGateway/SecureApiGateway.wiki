@@ -28,26 +28,33 @@ The prebuilt routes fall into the following categories:
 
 ### 02 - Open Banking AS Metadata
 
-* Protected system: Identity Cloud or IDM
+* Protected system: Identity Cloud or AM
 * Resources protected by the route: `.well-known/openid-configuration`
 * Filters chain:
 
 | Filter name  | Type  | Applies on | Description |
 | ------------ | ---- | ----------- | ----------  |
-| [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/HeaderFilter.html) | OOTB | Request | Adds host header to downstream request |
+| [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/HeaderFilter.html) | OOTB | Request | Sets host header for downstream request |
 | [WellKnownFilter](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#WellKnownFilter) | Scriptable | Request | Updates well-known configuration to go via IG |
+
 
 ## Dynamic registration
 
-### 03 - Open Banking AS Register
+### 03 - Open Banking Register TPP
 
-* Protected system: Resource Server
-* Resources protected by the route: `/aisp/accounts`
+* Protected system: Identity Cloud or AM
+* Resources protected by the route: `/register`
 * Filters chain:
 
 | Filter name  | Type  | Applies on | Description |
 | ------------ | ---- | ----------- | ----------  |
-
+| [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/HeaderFilter.html) | OOTB | Response | Enforces response content type as application/json |
+| [ParseCertificate](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ParseCertificate)            | Scriptable  | Request| Extracts the MTLS  client certificate from the given header name (default header: `ssl-client-cert`) |
+| [ProcessRegistration](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ProcessRegistration) | Scriptable | Request| Pre-processes the registration request |
+| [SSAVerifier](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#SSAVerifier) | Scriptable  | Request | Verifies the SSA signature (Identity Cloud and AM cannot process non-conformant Open Banking SSAs) |
+| [CreateApiClient](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#CreateApiClient) |Scriptable  | Request | Registers the TPP organisation and OAuth 2.0 client in Identity Cloud or IDM |
+| [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/HeaderFilter.html) | OOTB | Request | Sets host header for downstream request |
+| [ClientCredentialsOAuth2ClientFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/ClientCredentialsOAuth2ClientFilter.html) | OOTB | Request | Fetches the access token for dynamic client registration |
 
 ## Accounts access
 Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbankinguk.github.io/read-write-api-site3/v3.1.8/resources-and-data-models/aisp/Accounts.html)
@@ -142,32 +149,86 @@ Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbank
 ## Token endpoint
 
 ### 54 - Open Banking OAuth2 token endpoint
-ToDo
+
+* Protected system: Resource Server
+* Resources protected by the route: `/register`
+* Filters chain:
+
+| Filter name  | Type  | Applies on | Description |
+| ------------ | ---- | ----------- | ----------  |
 
 ## Internal repo
 
 ### 60 - Internal Repo Route for Remote Consent Service
-ToDo
+
+* Protected system: Resource Server
+* Resources protected by the route: `/register`
+* Filters chain:
+
+| Filter name  | Type  | Applies on | Description |
+| ------------ | ---- | ----------- | ----------  |
 
 ## JWKMS
 
 ### 70 - OB JWKMS
-ToDo
+
+* Protected system: Resource Server
+* Resources protected by the route: `/register`
+* Filters chain:
+
+| Filter name  | Type  | Applies on | Description |
+| ------------ | ---- | ----------- | ----------  |
 
 ### 71 - API Client Onboarding - Create Certs
-ToDo
+
+* Protected system: Resource Server
+* Resources protected by the route: `/register`
+* Filters chain:
+
+| Filter name  | Type  | Applies on | Description |
+| ------------ | ---- | ----------- | ----------  |
 
 ### 72 - API client onboarding - generate test SSA
-ToDo
+
+* Protected system: Resource Server
+* Resources protected by the route: `/register`
+* Filters chain:
+
+| Filter name  | Type  | Applies on | Description |
+| ------------ | ---- | ----------- | ----------  |
 
 ### 73 - Test TPP signing service
-ToDo
+
+* Protected system: Resource Server
+* Resources protected by the route: `/register`
+* Filters chain:
+
+| Filter name  | Type  | Applies on | Description |
+| ------------ | ---- | ----------- | ----------  |
 
 ### 74 - API Client Onboarding - Extract TLS Cert
-ToDo
+
+* Protected system: Resource Server
+* Resources protected by the route: `/register`
+* Filters chain:
+
+| Filter name  | Type  | Applies on | Description |
+| ------------ | ---- | ----------- | ----------  |
 
 ### 75 - JWK set service for test JWT issuer
-ToDo
+
+* Protected system: Resource Server
+* Resources protected by the route: `/register`
+* Filters chain:
+
+| Filter name  | Type  | Applies on | Description |
+| ------------ | ---- | ----------- | ----------  |
 
 ### 80 - Open Banking JWKS Proxy
-ToDo
+
+* Protected system: Resource Server
+* Resources protected by the route: `/register`
+* Filters chain:
+
+| Filter name  | Type  | Applies on | Description |
+| ------------ | ---- | ----------- | ----------  |
