@@ -1,20 +1,31 @@
-# Discovery routes
+The prebuilt routes for IG are located in the [securebanking-openbanking-demo](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo) repository. You can access them by navigating to config > 7.0 > obdemo-bank > ig > routes > routes-service.
 
-## 01 - Open Banking RS Metadata
+The prebuilt routes fall into the following categories:
+* [Discovery](#Discovery)
+* [Dynamic registration](#Dynamic-registration)
+* [Accounts access](#Accounts-access)
+* [Payments](#Payments)
+* [Token endpoint](#Token-endpoint)
+* [Internal repo](#Internal-repo)
+* [JWKMS](#JWKMS)
+
+## Discovery
+
+### 01 - Open Banking RS Metadata
 ToDo
 
-## 02 - Open Banking AS Metadata
+### 02 - Open Banking AS Metadata
 ToDo
 
-# Dinamic registration
+## Dynamic registration
 
-## 03 - Open Banking Register TPP
+### 03 - Open Banking AS Register
 ToDo
 
-# Accounts Access Flow
+## Accounts access
 + Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbankinguk.github.io/read-write-api-site3/v3.1.8/resources-and-data-models/aisp/Accounts.html)
 
-## 11 - Open Banking Account Access
+### 11 - Open Banking Account Access
 
 + Protected system: Resource Server
 
@@ -50,7 +61,7 @@ ToDo
 | Prepare consent audit trail | Scriptable           | Request     | Prepares the consent audit trail in JSON format                                                                                              |
 | HeaderFilter                | OOTB                 | Request     | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7/reference/HeaderFilter.html#HeaderFilter)                                           |
 
-## 12 - Open Banking Account Access multiple routes
+### 12 - Open Banking Account Access multiple routes
 
 + Protected system: Resource Server
 
@@ -80,9 +91,9 @@ ToDo
 | Prepare consent audit trail | Scriptable           | Request     | Prepares the consent audit trail in JSON format                                                                                              |
 | HeaderFilter                | OOTB                 | Request     | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7/reference/HeaderFilter.html#HeaderFilter)                                           |
 
-# Payments
+## Payments
 
-## 30 - Open Banking RS Payment Consent
+### 30 - Open Banking RS Payment Consent
 + Protected system: IDM
 
 + Resources protected by the route:
@@ -102,7 +113,7 @@ ToDo
 | HeaderFilter                        | OOTB                 | Request     | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7/reference/HeaderFilter.html#HeaderFilter)                                           |
 | ClientCredentialsOAuth2ClientFilter | OOTB                 | Request     | [ClientCredentialsOAuth2ClientFilter](https://backstage.forgerock.com/docs/ig/7/reference/ClientCredentialsOAuth2ClientFilter.html#ClientCredentialsOAuth2ClientFilter) |
 
-## 31 - Open Banking Domestic Payment Submission
+### 31 - Open Banking Domestic Payment Submission
 + Protected system: Resource Server
 
 + Resources protected by the route:
@@ -122,35 +133,35 @@ ToDo
 | HeaderFilter                        | OOTB                 | Request     | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7/reference/HeaderFilter.html#HeaderFilter)                                           |
 | ClientCredentialsOAuth2ClientFilter | OOTB                 | Request     | [ClientCredentialsOAuth2ClientFilter](https://backstage.forgerock.com/docs/ig/7/reference/ClientCredentialsOAuth2ClientFilter.html#ClientCredentialsOAuth2ClientFilter) |
 
-# Token endpoint
+## Token endpoint
 
-## 54 - Open Banking OAuth2 token endpoint
+### 54 - Open Banking OAuth2 token endpoint
 ToDo
 
-# Internal repo
+## Internal repo
 
-## 60 - Internal Repo Route for Remote Consent Service
+### 60 - Internal Repo Route for Remote Consent Service
 ToDo
 
-# JWKMS routes
+## JWKMS
 
-## 70 - OB JWKMS
+### 70 - OB JWKMS
 ToDo
 
-## 71 - API Client Onboarding - Create Certs
+### 71 - API Client Onboarding - Create Certs
 ToDo
 
-## 72 - API client onboarding - generate test SSA
+### 72 - API client onboarding - generate test SSA
 ToDo
 
-## 73 - Test TPP signing service
+### 73 - Test TPP signing service
 ToDo
 
-## 74 - API Client Onboarding - Extract TLS Cert
+### 74 - API Client Onboarding - Extract TLS Cert
 ToDo
 
-## 75 - JWK set service for test JWT issuer
+### 75 - JWK set service for test JWT issuer
 ToDo
 
-## 80 - Open Banking JWKS Proxy
+### 80 - Open Banking JWKS Proxy
 ToDo
