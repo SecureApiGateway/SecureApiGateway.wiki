@@ -12,7 +12,7 @@ See [Architecture](Architecture) for further information on how these components
 
 Identity Gateway (IG) acts as the enforcement point for the Open Banking security profile; for both the OAuth 2.0 provider services and Open Banking APIs.
 
-SBAT provides a prebuilt set of [routes](IG-Routes) and [scripts](IG-Scripts) for IG that meet the requirements of the Open Banking specification. It also includes a [test Certificate Authority](Test-Certificate-Authority).
+SBAT provides a prebuilt set of [routes](IG-Routes) and [ScriptableFilters](IG-ScriptableFilters) for IG that meet the requirements of the Open Banking specification. It also includes a [test Certificate Authority](Test-Certificate-Authority).
 
 > You can use the [securebanking-openbanking-demo](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo) repository to build a Docker image for IG that includes this prebuilt configuration and then deploy it to your Kubernetes cluster.
 
