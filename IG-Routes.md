@@ -1,5 +1,7 @@
 The prebuilt routes for IG are located in the [securebanking-openbanking-demo](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo) repository. You can access them by navigating to config > 7.0 > obdemo-bank > ig > routes > routes-service.
 
+These routes use a mix of OOTB [filters](https://backstage.forgerock.com/docs/ig/7.1/reference/Filters.html) and prebuilt [ScriptableFilters](IG-ScriptableFilters). 
+
 The prebuilt routes fall into the following categories:
 * [Discovery](#Discovery)
 * [Dynamic registration](#Dynamic-registration)
