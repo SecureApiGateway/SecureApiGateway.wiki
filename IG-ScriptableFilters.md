@@ -2,7 +2,7 @@ The prebuilt ScriptableFilters for IG are located in the [securebanking-openbank
 
 These ScriptableFilters are used in the prebuilt [routes](IG-Routes) alongside OOTB filters.
 
-The prebuilt routes fall into the following categories:
+The prebuilt ScriptableFilters fall into the following categories:
 
 [to do]
 
