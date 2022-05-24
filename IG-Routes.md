@@ -24,6 +24,7 @@ ToDo
 ### 03 - Open Banking AS Register
 ToDo
 
+
 ## Accounts access
 Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbankinguk.github.io/read-write-api-site3/v3.1.8/resources-and-data-models/aisp/Accounts.html)
 
@@ -34,8 +35,8 @@ Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbank
 
 * Filters chain
 
-| Filter name                 | Type                 | Applies on  | Description                                                                                                                                  |
-| --------------------------- | -------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Filter name  | Type  | Applies on | Description |
+| ------------ | ---- | ----------- | ----------  |
 | [ObResponseCheck](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ObResponseCheck)             | Scriptable           | Response    | Ensures the response received from the resource server is compliant with the Open Banking specifications                               |
 | [ParseCertificate](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ParseCertificate)            | Scriptable           | Request     | Extracts the client certificate from the given header name (default header: `ssl-client-cert`)                                                         |
 | [CertificateRoleCheck](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#CertificateRoleCheck)        | Scriptable           | Request     | Ensures the client certificate includes the AISP role                                                                                                 |
