@@ -70,7 +70,7 @@ Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbank
 | [ObResponseCheck](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ObResponseCheck)             | Scriptable | Response | Ensures the response is compliant with the Open Banking specifications |
 | [ParseCertificate](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ParseCertificate)            | Scriptable  | Request| Extracts the client certificate from the given header name (default header: `ssl-client-cert`) |
 | [CertificateRoleCheck](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#CertificateRoleCheck)  | Scriptable | Request | Ensures the client certificate includes the AISP role |
-| [CertificateThumbprintFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/CertificateThumbprintFilter.html) | OOTB | Request | Extracts the client certificate thumbprint for certificate bound access tokens |
+| [CertificateThumbprintFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/CertificateThumbprintFilter.html) | OOTB | Request | Extracts the client certificate thumbprint for use in certificate bound access tokens |
 | [OAuth2ResourceServerFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/OAuth2ResourceServerFilter.html)  | OOTB | Request | Checks the access token |
 | [ProcessAccountConsent](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ProcessAccountConsent) | Scriptable | Request | Prepares account consent for Identity Cloud or IDM |
 | [AuditConsent](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#AuditConsent) | Scriptable           | Request | Prepares the consent audit trail in JSON format |
@@ -95,7 +95,7 @@ Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbank
 | [AuditConsent](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#AuditConsent) | Scriptable           | Request | Prepares the consent audit trail in JSON format |
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/HeaderFilter.html) | OOTB | Request | Adds host header for downstream resource server |
 
-### 12 - Open Banking Account Access multiple routes
+### 12 - Open Banking Account Access Multiple Routes
 
 * Protected system: Resource Server
 * Resources protected by the route:
@@ -136,7 +136,7 @@ Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbank
 | [ObResponseCheck](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ObResponseCheck)             | Scriptable | Response | Ensures the response is compliant with the Open Banking specifications |
 | [ParseCertificate](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ParseCertificate)            | Scriptable  | Request| Extracts the client certificate from the given header name (default header: `ssl-client-cert`) |
 | [CertificateRoleCheck](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#CertificateRoleCheck)  | Scriptable | Request | Ensures the client certificate includes the AISP role |
-| [CertificateThumbprintFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/CertificateThumbprintFilter.html) | OOTB | Request | Extracts the client certificate thumbprint for certificate bound access tokens |
+| [CertificateThumbprintFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/CertificateThumbprintFilter.html) | OOTB | Request | Extracts the client certificate thumbprint for use in certificate bound access tokens |
 | [OAuth2ResourceServerFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/OAuth2ResourceServerFilter.html)  | OOTB | Request | Checks the access token |
 | [ProcessDetachedSig](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ProcessDetachedSig) | Scriptable | Request | Checks incoming detached signature and saves to the route state. If the detached signature is for an unencoded payload, validation is also performed | 
 | [ProcessPaymentConsent](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ProcessPaymentConsent) | Scriptable | Request | Prepares the request for Identity Cloud or IDM depending on the request method. On POST, it will prepare the create operation and on GET, the query operation |
@@ -186,29 +186,65 @@ Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbank
 
 ## Token endpoint
 
-### 54 - Open Banking OAuth2 token endpoint
+### 54 - Open Banking OAuth 2.0 Token Endpoint
 
-* Protected system: Resource Server
-* Resources protected by the route: `/register`
+* Protected system: Identity Cloud or AM
+* Resources protected by the route: `/access_token`
 * Filters chain:
 
 | Filter name  | Type  | Applies on | Description |
 | ------------ | ---- | ----------- | ----------  |
+| [ObResponseCheck](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ObResponseCheck)             | Scriptable | Response | Ensures the response is compliant with the Open Banking specifications |
+| [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/HeaderFilter.html) | OOTB | Request | Adds host header to downstream request |
+| [CertificateThumbprintFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/CertificateThumbprintFilter.html) | OOTB | Request | Extracts the client certificate thumbprint for use in certificate bound access tokens |
+| [AddCnf](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#AddCnf) | Scriptable | Request | Adds the extracted certificate thumbprint to the token request |
+| [ClientCredentialsOAuth2ClientFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/ClientCredentialsOAuth2ClientFilter.html) | OOTB | Request | Adds the gateway access token to the request (custom AT modification script checks access token to enforce route via IG) |
+| [AddGatewayAuthorization](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#AddGatewayAuthorization) | Scriptable | Request | Adds gateway access token to downstream request |
 
 ## Internal repo
 
-### 60 - Internal Repo Route for Remote Consent Service
+### 60 - Internal Repository Route for Remote Consent Service
 
-* Protected system: Resource Server
-* Resources protected by the route: `/register`
+* Protected system: Identity Cloud or IDM
+* Resources protected by the route: `/repo `
 * Filters chain:
 
 | Filter name  | Type  | Applies on | Description |
 | ------------ | ---- | ----------- | ----------  |
+| [SwitchFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/SwitchFilter.html) | OOTB | Request | Fetches OAuth 2.0 client details from Identity Cloud or IDM |
 
 ## JWKMS
 
-### 70 - OB JWKMS
+### 70 - Open Banking JWKMS
+
+* Protected system: ??
+* Resources protected by the route: `/jwkms/rcs/signresponse`
+* Filters chain:
+
+| Filter name  | Type  | Applies on | Description |
+| ------------ | ---- | ----------- | ----------  |
+| [JwkmsProcessRequest](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#JwkmsProcessRequest) | Scriptable | Request | Prepares the JWT payload |
+| [JwtBuilderFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/JwtBuilderFilter.html) | OOTB | Request | Signs the JWT with the Remote Consent Service key |
+
+### 71 - API Client Onboarding: Create Certificates
+
+* Protected system: ??
+* Resources protected by the route: `/jwkms/apiclient/issuecert`
+* Filters chain: N/A
+
+### 72 - API Client Onboarding: Generate Test SSA
+
+* Protected system: ??
+* Resources protected by the route: `/jwkms/apiclient/getssa`
+* Filters chain:
+
+| Filter name  | Type  | Applies on | Description |
+| ------------ | ---- | ----------- | ----------  |
+| [ParseCertificate](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ParseCertificate)            | Scriptable  | Request| Extracts the certificate details for organisational claims in SSA from the given header name (default header: `ssl-client-cert`) |
+| [JwkmsBuildSSA](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#JwkmsBuildSSA) |Scriptable  | Request| Creates the SSA payload |
+| [JwtBuilderFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/JwtBuilderFilter.html) | OOTB | Request | Signs the SSA |
+
+### 73 - Test TPP Signing Service
 
 * Protected system: Resource Server
 * Resources protected by the route: `/register`
@@ -217,7 +253,7 @@ Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbank
 | Filter name  | Type  | Applies on | Description |
 | ------------ | ---- | ----------- | ----------  |
 
-### 71 - API Client Onboarding - Create Certs
+### 74 - API Client Onboarding: Extract TLS Certificate
 
 * Protected system: Resource Server
 * Resources protected by the route: `/register`
@@ -226,34 +262,7 @@ Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbank
 | Filter name  | Type  | Applies on | Description |
 | ------------ | ---- | ----------- | ----------  |
 
-### 72 - API client onboarding - generate test SSA
-
-* Protected system: Resource Server
-* Resources protected by the route: `/register`
-* Filters chain:
-
-| Filter name  | Type  | Applies on | Description |
-| ------------ | ---- | ----------- | ----------  |
-
-### 73 - Test TPP signing service
-
-* Protected system: Resource Server
-* Resources protected by the route: `/register`
-* Filters chain:
-
-| Filter name  | Type  | Applies on | Description |
-| ------------ | ---- | ----------- | ----------  |
-
-### 74 - API Client Onboarding - Extract TLS Cert
-
-* Protected system: Resource Server
-* Resources protected by the route: `/register`
-* Filters chain:
-
-| Filter name  | Type  | Applies on | Description |
-| ------------ | ---- | ----------- | ----------  |
-
-### 75 - JWK set service for test JWT issuer
+### 75 - JWK Set Service for Test JWT Issuer
 
 * Protected system: Resource Server
 * Resources protected by the route: `/register`
