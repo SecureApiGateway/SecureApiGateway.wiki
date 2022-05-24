@@ -59,6 +59,24 @@ The prebuilt routes fall into the following categories:
 ## Accounts access
 Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbankinguk.github.io/read-write-api-site3/v3.1.8/resources-and-data-models/aisp/Accounts.html)
 
+### 10 - Open Banking Account Access Consent
+
+* Protected system: Identity Cloud or IDM
+* Resources protected by the route: `/aisp/account-access-consents`
+* Filters chain:
+
+| Filter name  | Type  | Applies on | Description |
+| ------------ | ---- | ----------- | ----------  |
+| [ObResponseCheck](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ObResponseCheck)             | Scriptable | Response | Ensures the response received from the resource server is compliant with the Open Banking specifications |
+| [ParseCertificate](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ParseCertificate)            | Scriptable  | Request| Extracts the client certificate from the given header name (default header: `ssl-client-cert`) |
+| [CertificateRoleCheck](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#CertificateRoleCheck)  | Scriptable | Request | Ensures the client certificate includes the AISP role |
+| [CertificateThumbprintFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/CertificateThumbprintFilter.html) | OOTB | Request | Extracts the client certificate thumbprint for certificate bound access tokens |
+| [OAuth2ResourceServerFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/OAuth2ResourceServerFilter.html)  | OOTB | Request | Checks the access token |
+| [ProcessAccountConsent](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ProcessAccountConsent) | Scriptable | Request | Prepares account consent for Identity Cloud or IDM |
+| [AuditConsent](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#AuditConsent) | Scriptable           | Request | Prepares the consent audit trail in JSON format |
+| [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/HeaderFilter.html) | OOTB | Request | Adds host header for downstream Identity Cloud or IDM |
+| [ClientCredentialsOAuth2ClientFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/ClientCredentialsOAuth2ClientFilter.html) | OOTB | Request | Adds the access token to the Identity Cloud or IDM request |
+
 ### 11 - Open Banking Account Access
 
 * Protected system: Resource Server
