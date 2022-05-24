@@ -6,6 +6,8 @@ The prebuilt ScriptableFilters fall into the following categories:
 
 [to do]
 
+## AddDetachedSig
+
 ## AuditConsent
 
 [to do]
@@ -20,6 +22,10 @@ Ensures that the client certificate includes the required AISP or PISP role for 
     * If there are no roles found on the client certificate, a bad request error is thrown
     * If the configured role doesn't match the ones from the client certificate, a forbidden error is thrown
 
+## EncodeInitiation
+
+[to do]
+
 ## ObResponseCheck
 * Filter source: securebanking-openbanking-demo/config/7.0/obdemo-bank/ig/scripts/groovy/ObResponseCheck.groovy
 * Process type: **RESPONSE**
@@ -32,7 +38,11 @@ Ensures that the client certificate includes the required AISP or PISP role for 
 * Process type: **REQUEST**
 * Filter processing:
     * Retrieves a certificate from the configured header on the parameter "routeArgCertificateHeader". If the header is not found an error response is returned.
-    * If a header was found, the value is URL decoded and then initialised as X.509 certificate. The resulting object is saved on the attributes context unde the "clientCertificate" object.
+    * If a header was found, the value is URL decoded and then initialised as X.509 certificate. The resulting object is saved on the attributes context under the "clientCertificate" object.
+
+## ProcessDetachedSig
+
+[to do]
 
 ## ProcessPaymentConsent
 
@@ -51,4 +61,6 @@ Checks permissions and accounts in authorization response from AM.
         * grantedPermissions - all the permissions separated by comma
     * The two resulting lists are added as headers on the configured header names in the filter config. By default the accounts are added on the header x-ob-account-ids and the permissions on the header x-ob-permissions
 
+## TranslatePaymentResource
 
+[to do]
