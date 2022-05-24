@@ -32,7 +32,7 @@ Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbank
 
 * Protected system: Resource Server
 * Resources protected by the route: /aisp/accounts
-* Filters chain
+* Filters chain:
 
 | Filter name  | Type  | Applies on | Description |
 | ------------ | ---- | ----------- | ----------  |
@@ -60,7 +60,7 @@ Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbank
     * /aisp/party
     * /aisp/scheduled-payments
     * /aisp/statements
-* Filters chain
+* Filters chain:
 
 | Filter name  | Type  | Applies on | Description |
 | ------------ | ---- | ----------- | ----------  |
@@ -79,7 +79,7 @@ Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbank
 ### 30 - Open Banking RS Payment Consent
 * Protected system: Identity Cloud or IDM
 * Resources protected by the route: `/pisp/domestic-payment-consents((?!funds-confirmation).)*$`
-* Filters chain
+* Filters chain:
 
 | Filter name  | Type  | Applies on | Description |
 | ------------ | ---- | ----------- | ----------  |
@@ -98,7 +98,7 @@ Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbank
 ### 31 - Open Banking Domestic Payment Submission
 * Protected system: Resource Server
 * Resources protected by the route: `/pisp/domestic-payment-consents((?!funds-confirmation).)*$`
-* Filters chain
+* Filters chain:
 
 | Filter name  | Type  | Applies on | Description |
 | ------------ | ---- | ----------- | ----------  |
