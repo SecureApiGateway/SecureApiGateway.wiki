@@ -45,4 +45,4 @@ Checks permissions and accounts in authorization response from AM.
     * The two resulting lists are added as headers on the configured header names in the filter config. By default the accounts are added on the header x-ob-account-ids and the permissions on the header x-ob-permissions
 
 
-## Prepare consent audit trail
+## AuditConsent
