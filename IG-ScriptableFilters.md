@@ -6,6 +6,19 @@ The prebuilt ScriptableFilters fall into the following categories:
 
 [to do]
 
+## AuditConsent
+
+[to do]
+
+## CertificateRoleCheck
+Ensures that the client certificate includes the required AISP or PISP role for the current route, configured in the "routeArgRole" parameter
+* Filter source: securebanking-openbanking-demo/config/7.0/obdemo-bank/ig/scripts/groovy/CertificateroleCheck.groovy
+* Process type: **REQUEST**
+* Filter processing:
+    * Retrieves the client certificate from the attributes context - clientCertificate.roles object
+    * If the configured role matches the ones from the client certificate roles, the the processing is allowed to continue
+    * If there are no roles found on the client certificate, a bad request error is thrown
+    * If the configured role doesn't match the ones from the client certificate, a forbidden error is thrown
 
 ## ObResponseCheck
 * Filter source: securebanking-openbanking-demo/config/7.0/obdemo-bank/ig/scripts/groovy/ObResponseCheck.groovy
@@ -21,15 +34,9 @@ The prebuilt ScriptableFilters fall into the following categories:
     * Retrieves a certificate from the configured header on the parameter "routeArgCertificateHeader". If the header is not found an error response is returned.
     * If a header was found, the value is URL decoded and then initialised as X.509 certificate. The resulting object is saved on the attributes context unde the "clientCertificate" object.
 
-## CertificateRoleCheck
-Ensures that the client certificate includes the required AISP or PISP role for the current route, configured in the "routeArgRole" parameter
-* Filter source: securebanking-openbanking-demo/config/7.0/obdemo-bank/ig/scripts/groovy/CertificateroleCheck.groovy
-* Process type: **REQUEST**
-* Filter processing:
-    * Retrieves the client certificate from the attributes context - clientCertificate.roles object
-    * If the configured role matches the ones from the client certificate roles, the the processing is allowed to continue
-    * If there are no roles found on the client certificate, a bad request error is thrown
-    * If the configured role doesn't match the ones from the client certificate, a forbidden error is thrown
+## ProcessPaymentConsent
+
+[to do]
 
 ## TranslateAccountsResource
 Checks permissions and accounts in authorization response from AM.
@@ -45,4 +52,3 @@ Checks permissions and accounts in authorization response from AM.
     * The two resulting lists are added as headers on the configured header names in the filter config. By default the accounts are added on the header x-ob-account-ids and the permissions on the header x-ob-permissions
 
 
-## AuditConsent
