@@ -6,7 +6,15 @@ The prebuilt ScriptableFilters fall into the following categories:
 
 [to do]
 
+## AddCnf
+
+[to do]
+
 ## AddDetachedSig
+
+[to do]
+
+## AddGatewayAuthorization
 
 [to do]
 
@@ -37,6 +45,18 @@ Ensures that the client certificate includes the required AISP or PISP role for 
 [to do]
 
 ## GetResourceOwnerIdFromConsent
+
+[to do]
+
+## JwkmsBuildSSA
+
+[to do]
+
+## JwkmsProcessRequest
+
+[to do]
+
+## JWKSProxyProcessRequest
 
 [to do]
 
