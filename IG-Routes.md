@@ -246,36 +246,32 @@ Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbank
 
 ### 73 - Test TPP Signing Service
 
-* Protected system: Resource Server
-* Resources protected by the route: `/register`
-* Filters chain:
-
-| Filter name  | Type  | Applies on | Description |
-| ------------ | ---- | ----------- | ----------  |
+* Protected system: ??
+* Resources protected by the route: `/jwkms/apiclient/signclaims`
+* Filters chain: N/A
 
 ### 74 - API Client Onboarding: Extract TLS Certificate
 
-* Protected system: Resource Server
-* Resources protected by the route: `/register`
-* Filters chain:
-
-| Filter name  | Type  | Applies on | Description |
-| ------------ | ---- | ----------- | ----------  |
+* Protected system: ??
+* Resources protected by the route: `/jwkms/apiclient/gettlscert`
+* Filters chain: N/A
 
 ### 75 - JWK Set Service for Test JWT Issuer
 
-* Protected system: Resource Server
-* Resources protected by the route: `/register`
-* Filters chain:
-
-| Filter name  | Type  | Applies on | Description |
-| ------------ | ---- | ----------- | ----------  |
+* Protected system: ??
+* Resources protected by the route: `/jwkms/apiclient/jwks`
+* Filters chain: N/A
 
 ### 80 - Open Banking JWKS Proxy
 
-* Protected system: Resource Server
-* Resources protected by the route: `/register`
+* Protected system: ??
+* Resources protected by the route: `/jwkms/jwksproxy`
 * Filters chain:
 
 | Filter name  | Type  | Applies on | Description |
 | ------------ | ---- | ----------- | ----------  |
+| [JWKSProxyProcessRequest](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#JWKSProxyProcessRequest) | Scriptable  | Request | ?? |
+| [ForwardedRequestFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/ForwardedRequestFilter.html) | OOTB | Request | ?? |
+| [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/HeaderFilter.html) | OOTB | Request | ?? |
+
+
