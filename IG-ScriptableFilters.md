@@ -8,6 +8,8 @@ The prebuilt ScriptableFilters fall into the following categories:
 
 ## AddDetachedSig
 
+[to do]
+
 ## AuditConsent
 
 [to do]
@@ -22,7 +24,19 @@ Ensures that the client certificate includes the required AISP or PISP role for 
     * If there are no roles found on the client certificate, a bad request error is thrown
     * If the configured role doesn't match the ones from the client certificate, a forbidden error is thrown
 
+## CreateApiClient
+
+[to do]
+
 ## EncodeInitiation
+
+[to do]
+
+## FilterRSUrls
+
+[to do]
+
+## GetResourceOwnerIdFromConsent
 
 [to do]
 
@@ -40,11 +54,23 @@ Ensures that the client certificate includes the required AISP or PISP role for 
     * Retrieves a certificate from the configured header on the parameter "routeArgCertificateHeader". If the header is not found an error response is returned.
     * If a header was found, the value is URL decoded and then initialised as X.509 certificate. The resulting object is saved on the attributes context under the "clientCertificate" object.
 
+## ProcessAccountConsent
+
+[to do]
+
 ## ProcessDetachedSig
 
 [to do]
 
 ## ProcessPaymentConsent
+
+[to do]
+
+## ProcessRegistration
+
+[to do]
+
+## SSAVerifier
 
 [to do]
 
@@ -64,3 +90,8 @@ Checks permissions and accounts in authorization response from AM.
 ## TranslatePaymentResource
 
 [to do]
+
+## WellKnownFilter
+
+[to do]
+
