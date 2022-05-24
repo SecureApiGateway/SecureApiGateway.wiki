@@ -32,50 +32,47 @@ Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbank
 
 * Protected system: Resource Server
 * Resources protected by the route: /aisp/accounts
-
 * Filters chain
 
 | Filter name  | Type  | Applies on | Description |
 | ------------ | ---- | ----------- | ----------  |
-| [ObResponseCheck](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ObResponseCheck)             | Scriptable           | Response    | Ensures the response received from the resource server is compliant with the Open Banking specifications                               |
-| [ParseCertificate](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ParseCertificate)            | Scriptable           | Request     | Extracts the client certificate from the given header name (default header: `ssl-client-cert`)                                                         |
-| [CertificateRoleCheck](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#CertificateRoleCheck)        | Scriptable           | Request     | Ensures the client certificate includes the AISP role                                                                                                 |
-| [UriPathRewriteFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/UriPathRewriteFilter.html#UriPathRewriteFilter)       | OOTB                 | Request     | Removes the /rs base path for downstream resource server                   |
-| [OAuth2ResourceServerFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/OAuth2ResourceServerFilter.html#OAuth2ResourceServerFilter)  | OOTB                 | Request     | Checks the access token |
-| [PolicyEnforcementFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/PolicyEnforcementFilter.html#PolicyEnforcementFilter)     | OOTB                 | Request     | Checks consent is authorised via Identity Cloud or AM authorization policy          |
-| [TranslateAccountsResource](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#TranslateAccountsResource)   | Scriptable           | Request     | Check permissions and accounts in authorization response from Identity Cloud or AM                                                                                     |
-| [AuditConsent](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#AuditConsent) | Scriptable           | Request     | Prepares the consent audit trail in JSON format                                                                                              |
-| [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/HeaderFilter.html#HeaderFilter)                | OOTB                 | Request     | Adds host header for downstream resource server                                           |
+| [ObResponseCheck](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ObResponseCheck)             | Scriptable | Response | Ensures the response received from the resource server is compliant with the Open Banking specifications |
+| [ParseCertificate](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ParseCertificate)            | Scriptable  | Request| Extracts the client certificate from the given header name (default header: `ssl-client-cert`) |
+| [CertificateRoleCheck](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#CertificateRoleCheck)  | Scriptable | Request | Ensures the client certificate includes the AISP role |
+| [UriPathRewriteFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/UriPathRewriteFilter.html#UriPathRewriteFilter) | OOTB | Request | Removes the /rs base path for downstream resource server |
+| [OAuth2ResourceServerFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/OAuth2ResourceServerFilter.html#OAuth2ResourceServerFilter)  | OOTB | Request | Checks the access token |
+| [PolicyEnforcementFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/PolicyEnforcementFilter.html#PolicyEnforcementFilter)     | OOTB | Request| Checks consent is authorised via Identity Cloud or AM authorization policy |
+| [TranslateAccountsResource](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#TranslateAccountsResource) | Scriptable | Request | Check permissions and accounts in authorization response from Identity Cloud or AM |
+| [AuditConsent](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#AuditConsent) | Scriptable           | Request | Prepares the consent audit trail in JSON format |
+| [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/HeaderFilter.html#HeaderFilter) | OOTB | Request | Adds host header for downstream resource server |
 
 ### 12 - Open Banking Account Access multiple routes
 
-+ Protected system: Resource Server
+* Protected system: Resource Server
+* Resources protected by the route:
+    * /aisp/balances
+    * /aisp/transactions
+    * /aisp/beneficiaries
+    * /aisp/direct-debits
+    * /aisp/standing-orders
+    * /aisp/products
+    * /aisp/offers
+    * /aisp/party
+    * /aisp/scheduled-payments
+    * /aisp/statements
+* Filters chain
 
-+ Resources protected by the route:
-    + /aisp/balances
-    + /aisp/transactions
-    + /aisp/beneficiaries
-    + /aisp/direct-debits
-    + /aisp/standing-orders
-    + /aisp/products
-    + /aisp/offers
-    + /aisp/party
-    + /aisp/scheduled-payments
-    + /aisp/statements
-
-+ Filters chain
-
-| Filter name                 | Type                 | Applies on  | Description                                                                                                                                  |
-| --------------------------- | -------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| ObResponseCheck             | Scriptable           | Response    | Ensures that the response received from the resource server is compliant with the Opena Banking specifications                               |
-| ParseCertificate            | Scriptable           | Request     | Extracts the client certificate from the given header name - default ssl-client-cert                                                         |
-| CertificateRoleCheck        | Scriptable           | Request     | Ensure client certificate includes AISP role                                                                                                 |
-| UriPathRewriteFilter        | OOTB                 | Request     | [UriPathRewriteFilter](https://backstage.forgerock.com/docs/ig/7/reference/UriPathRewriteFilter.html#UriPathRewriteFilter)                   |
-| OAuth2ResourceServerFilter  | OOTB                 | Request     | [OAuth2ResourceServerFilter](https://backstage.forgerock.com/docs/ig/7/reference/OAuth2ResourceServerFilter.html#OAuth2ResourceServerFilter) |
-| PolicyEnforcementFilter     | OOTB                 | Request     | [PolicyEnforcementFilter](https://backstage.forgerock.com/docs/ig/7/reference/PolicyEnforcementFilter.html#PolicyEnforcementFilter)          |
-| TranslateAccountsResource   | Scriptable           | Request     | Check permissions and accounts in authz response from AM                                                                                     |
-| Prepare consent audit trail | Scriptable           | Request     | Prepares the consent audit trail in JSON format                                                                                              |
-| HeaderFilter                | OOTB                 | Request     | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7/reference/HeaderFilter.html#HeaderFilter)                                           |
+| Filter name  | Type  | Applies on | Description |
+| ------------ | ---- | ----------- | ----------  |
+| [ObResponseCheck](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ObResponseCheck)             | Scriptable | Response | Ensures the response received from the resource server is compliant with the Open Banking specifications |
+| [ParseCertificate](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ParseCertificate)            | Scriptable  | Request| Extracts the client certificate from the given header name (default header: `ssl-client-cert`) |
+| [CertificateRoleCheck](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#CertificateRoleCheck)  | Scriptable | Request | Ensures the client certificate includes the AISP role |
+| [UriPathRewriteFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/UriPathRewriteFilter.html#UriPathRewriteFilter) | OOTB | Request | Removes the /rs base path for downstream resource server |
+| [OAuth2ResourceServerFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/OAuth2ResourceServerFilter.html#OAuth2ResourceServerFilter)  | OOTB | Request | Checks the access token |
+| [PolicyEnforcementFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/PolicyEnforcementFilter.html#PolicyEnforcementFilter)     | OOTB | Request| Checks consent is authorised via Identity Cloud or AM authorization policy |
+| [TranslateAccountsResource](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#TranslateAccountsResource) | Scriptable | Request | Check permissions and accounts in authorization response from Identity Cloud or AM |
+| [AuditConsent](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#AuditConsent) | Scriptable           | Request | Prepares the consent audit trail in JSON format |
+| [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/HeaderFilter.html#HeaderFilter) | OOTB | Request | Adds host header for downstream resource server |
 
 ## Payments
 
