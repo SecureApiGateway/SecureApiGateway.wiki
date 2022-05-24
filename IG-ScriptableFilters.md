@@ -1,11 +1,11 @@
-The prebuilt scripts for IG are located in the [securebanking-openbanking-demo](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo) repository. You can access them by navigating to config > 7.0 > obdemo-bank > ig > scripts > groovy.
+The prebuilt ScriptableFilters for IG are located in the [securebanking-openbanking-demo](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo) repository. You can access them by navigating to config > 7.0 > obdemo-bank > ig > scripts > groovy.
 
-These scripts are used in ScriptableFilters, which are used in the prebuilt routes.
+These ScriptableFilters are used in the prebuilt [routes](IG-Routes) alongside OOTB filters.
 
+The prebuilt routes fall into the following categories:
 
+[to do]
 
-
-This section describes the customized filters implemented with the Secure Banking Access Toolkit
 
 # ObResponseCheck
 * Filter source: securebanking-openbanking-demo/config/7.0/obdemo-bank/ig/scripts/groovy/ObResponseCheck.groovy
