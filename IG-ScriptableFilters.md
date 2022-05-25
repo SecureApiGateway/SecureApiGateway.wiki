@@ -202,7 +202,7 @@ This filter adds the gateway access token to the downstream request.
 The following filters are also used for JWKMS but are defined elsewhere on this page: 
 * [ParseCertificate](#ParseCertificate)
 
-## JwkmsBuildSSA
+### JwkmsBuildSSA
 
 This filter creates the SSA payload.
 * Filter source: [JwkmsBuildSSA.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/JwkmsBuildSSA.groovy)
@@ -210,7 +210,7 @@ This filter creates the SSA payload.
 * Filter processing:
     * ??
 
-## JwkmsProcessRequest
+### JwkmsProcessRequest
 
 This filter prepares the JWT payload.
 * Filter source: [JwkmsProcessRCSClaims.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/JwkmsProcessRCSClaims.groovy)
@@ -218,7 +218,7 @@ This filter prepares the JWT payload.
 * Filter processing:
     * ??
 
-## JWKSProxyProcessRequest
+### JWKSProxyProcessRequest
 
 This filter ??
 * Filter source: [JWKSProxyProcessRequest.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/JWKSProxyProcessRequest.groovy)
