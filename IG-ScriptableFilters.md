@@ -43,6 +43,12 @@ This filter ensures the client certificate includes the required AISP or PISP ro
 
 ## FilterRSUrls
 
+This filter converts the RS endpoints to IG protected URLs. 
+* Filter source: [ProcessRs.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/ProcessRs.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
+
 [to do]
 
 ## GetResourceOwnerIdFromConsent
