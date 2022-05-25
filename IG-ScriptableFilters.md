@@ -4,27 +4,83 @@ These ScriptableFilters are used in the prebuilt [routes](IG-Routes) alongside O
 
 The prebuilt ScriptableFilters fall into the following categories:
 
-[to do]
+* [Discovery](#Discovery)
+* [Dynamic registration](#Dynamic-registration)
+* [Accounts access](#Accounts-access)
+* [Payments](#Payments)
+* [Token endpoint](#Token-endpoint)
+* [Internal repo](#Internal-repo)
+* [JWKMS](#JWKMS)
 
-## AddCnf
+## Discovery
 
-[to do]
+### FilterRSUrls
 
-## AddDetachedSig
+This filter converts the RS endpoints to IG protected URLs. 
+* Filter source: [ProcessRs.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/ProcessRs.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
 
-[to do]
+### WellKnownFilter
 
-## AddGatewayAuthorization
+This filter updates the well-known configuration to go via IG.
+* Filter source: [WellKnownFilter.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/WellKnownFilter.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
 
-[to do]
+## Dynamic registration
 
-## AuditConsent
+### CreateApiClient
 
-[to do]
+This filter registers the TPP organisation and OAuth 2.0 client in Identity Cloud or IDM.
+* Filter source: [CreateApiClient.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/CreateApiClient.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
 
-## CertificateRoleCheck
+### ParseCertificate
 
-This filter ensures the client certificate includes the required AISP or PISP role for the current route, configured in the `routeArgRole` parameter.
+This filter retrieves the certificate from the header, processes it and saves it to the `clientCertificate` object. Also used for Accounts access, Payments and JWKMS.
+* Filter source: [ParseCertificate.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/ParseCertificate.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * Retrieves a certificate from the configured header on the parameter `routeArgCertificateHeader`. 
+        * If the header is not found, an error response is returned.
+        * If the header is found, the value is URL decoded and then initialised as an X.509 certificate. The resulting object is saved to the attributes context under the `clientCertificate` object.
+
+### ProcessRegistration
+
+This filter pre-processes the registration request.
+* Filter source: [ProcessRegistration.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/ProcessRegistration.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
+
+### SSAVerifier
+
+This filter verifies the SSA signature; Identity Cloud and AM cannot process non-conformant Open Banking SSAs.
+* Filter source: [SSAVerifier.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/SSAVerifier.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
+
+## Accounts access
+
+The following filters are also used for Accounts access but are defined elsewhere on this page: 
+* [ParseCertificate](#ParseCertificate)
+
+### AuditConsent 
+
+This filter prepares the consent audit trail in JSON format. Also used for Payments.
+* Filter source: [AuditConsent.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/AuditConsent.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
+
+### CertificateRoleCheck
+This filter ensures the client certificate includes the required AISP or PISP role for the current route, configured in the `routeArgRole` parameter. Also used for Payments.
 * Filter source: [CertificateRoleCheck.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/CertificateRoleCheck.groovy)
 * Process type: **REQUEST**
 * Filter processing:
@@ -33,41 +89,8 @@ This filter ensures the client certificate includes the required AISP or PISP ro
     * If there are no roles found on the client certificate, a bad request error is thrown
     * If the configured role doesn't match the ones from the client certificate, a forbidden error is thrown
 
-## CreateApiClient
-
-[to do]
-
-## EncodeInitiation
-
-[to do]
-
-## FilterRSUrls
-
-This filter converts the RS endpoints to IG protected URLs. 
-* Filter source: [ProcessRs.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/ProcessRs.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * ??
-
-## GetResourceOwnerIdFromConsent
-
-[to do]
-
-## JwkmsBuildSSA
-
-[to do]
-
-## JwkmsProcessRequest
-
-[to do]
-
-## JWKSProxyProcessRequest
-
-[to do]
-
-## ObResponseCheck
-
-This filter checks for an Open Banking compliant header and adds one if it's missing, and also ensures the response is compliant. 
+### ObResponseCheck
+This filter checks for an Open Banking compliant header and adds one if it's missing, and also ensures the response is compliant. Also used for Payments and Token endpoint.
 
 * Filter source: [ObResponseCheck.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/ObResponseCheck.groovy)
 * Process type: **RESPONSE**
@@ -75,38 +98,15 @@ This filter checks for an Open Banking compliant header and adds one if it's mis
     * Ensures that the response has a FAPI interaction ID header. If the response doesn't already contain the `x-fapi-interaction-id` header, then the filter will generate a random one.
     * Verifies the response status. If the status is in the client or server error response families and the error is not compliant with the Open Banking Specifications, the response body will be modified accordingly.
 
-## ParseCertificate
+### ProcessAccountConsent
 
-This filter retrieves the certificate from the header, processes it and saves it to the `clientCertificate` object.
-
-* Filter source: [ParseCertificate.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/ParseCertificate.groovy)
+This filter prepares account consent for Identity Cloud or IDM. 
+* Filter source: [ProcessAccountConsent.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/ProcessAccountConsent.groovy)
 * Process type: **REQUEST**
 * Filter processing:
-    * Retrieves a certificate from the configured header on the parameter `routeArgCertificateHeader`. 
-        * If the header is not found, an error response is returned.
-        * If the header is found, the value is URL decoded and then initialised as an X.509 certificate. The resulting object is saved to the attributes context under the `clientCertificate` object.
+    * ??
 
-## ProcessAccountConsent
-
-[to do]
-
-## ProcessDetachedSig
-
-[to do]
-
-## ProcessPaymentConsent
-
-[to do]
-
-## ProcessRegistration
-
-[to do]
-
-## SSAVerifier
-
-[to do]
-
-## TranslateAccountsResource
+### TranslateAccountsResource
 
 This filter checks permissions and accounts in the authorization response from Identity Cloud or AM.
 * Filter source: [TranslateAccountsResource.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/TranslateAccountsResource.groovy)
@@ -120,11 +120,132 @@ This filter checks permissions and accounts in the authorization response from I
             * grantedPermissions - all the permissions separated by a comma.
     * The two resulting lists are added to the headers configured in the filter configuration. By default, the accounts are added to the `x-ob-account-ids` header and the permissions are added to the `x-ob-permissions` header.
 
-## TranslatePaymentResource
+## Payments
+
+The following filters are also used for Payments but are defined elsewhere on this page: 
+* [AuditConsent](#AuditConsent)
+* [CertificateRoleCheck](#CertificateRoleCheck)
+* [ObResponseCheck](#ObResponseCheck)
+* [ParseCertificate](#ParseCertificate)
+
+### AddDetachedSig
+
+This filter adds a detached signature to the response.
+* Filter source: [AddDetachedSig.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/AddDetachedSig.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
+
+### EncodeInitiation
+
+This filter encodes the payment request for safe transmission to the policy engine.
+* Filter source: N/A (defined in the route)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
+
+### GetResourceOwnerIdFromConsent payments
+
+This filter fetches the Open Banking consent from Identity Cloud or IDM to get the resource owner ID.
+* Filter source: [GetResourceOwnerIdFromConsent.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/GetResourceOwnerIdFromConsent.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
+
+### ProcessDetachedSig
+
+This filter checks the incoming detached signature and saves it to the route state. If the detached signature is for an unencoded payload, validation is also performed.
+* Filter source: [ProcessDetachedSig.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/ProcessDetachedSig.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
+
+### ProcessPaymentConsent
+
+This filter prepares the request for Identity Cloud or IDM depending on the request method. On POST, it will prepare the create operation and on GET, the query operation.
+* Filter source: [ProcessPaymentConsent.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/ProcessPaymentConsent.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
+
+### TranslatePaymentResource
+
+This filter adjusts the URL for the downstream resource server.
+* Filter source: [TranslatePaymentResource.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/TranslatePaymentResource.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
+
+
+## Token endpoint
+
+The following filters are also used for the Token endpoint but are defined elsewhere on this page: 
+* [ObResponseCheck](#ObResponseCheck)
+
+### AddCnf
+
+This filter adds the extracted certificate thumbprint to the token request.
+* Filter source: [AddCnfKey.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/AddCnfKey.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
+
+### AddGatewayAuthorization
+
+This filter adds the gateway access token to the downstream request.
+* Filter source: [AddGatewayAuthorization.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/AddGatewayAuthorization.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
+
+
+## Internal repo
+## JWKMS
+
+The following filters are also used for JWKMS but are defined elsewhere on this page: 
+* [ParseCertificate](#ParseCertificate)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## JwkmsBuildSSA jwkms
 
 [to do]
 
-## WellKnownFilter
+## JwkmsProcessRequest jwkms
 
 [to do]
+
+## JWKSProxyProcessRequest jwkms
+
+[to do]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
