@@ -49,8 +49,6 @@ This filter converts the RS endpoints to IG protected URLs.
 * Filter processing:
     * ??
 
-[to do]
-
 ## GetResourceOwnerIdFromConsent
 
 [to do]
