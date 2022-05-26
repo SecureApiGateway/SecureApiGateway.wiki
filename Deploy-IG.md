@@ -6,6 +6,6 @@ This repository uses the same principles to deploy IG as the [ForgeOps CDK](http
 
 [to do]
 
-## Deploy IG to Kubernetes
+## Deploy IG Docker Image to Kubernetes
 
 [to do]
