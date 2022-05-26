@@ -13,7 +13,7 @@
     * [Deployment](Deployment)
         * [Identity Gateway (IG)](Identity-Gateway)
             * [Clone the Open Banking demo repo](Clone-the-Open-Banking-demo-repo)
-            * [Build the IG Docker Image](Build-the-IG-Docker-Image)
+            * [Build the IG Docker image](Build-the-IG-Docker-image)
             * [Deploy IG Docker Image to Kubernetes](Deploy-IG-Docker-Image-to-Kubernetes)
             * [Configure IG](Configure-IG)
             * [Define IG Environment Variables](Define-IG-Environment-Variables)
