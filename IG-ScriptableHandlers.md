@@ -4,8 +4,8 @@ These ScriptableHandlers are used in the prebuilt [routes](https://github.com/Se
 
 The prebuilt ScriptableHandlers fall into the following categories:
 
-* [Internal repo](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#Internal-repo)
-* [JWKMS](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#JWKMS)
+* [Internal repo](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#Internal-repo)
+* [JWKMS](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#JWKMS)
 
 
 ## Internal repo
