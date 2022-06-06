@@ -1,11 +1,55 @@
-[JwkmsGetTlsCert.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/JwkmsGetTlsCert.groovy) - scriptablehandler - 74
+The prebuilt ScriptableHandlers for IG are located in the [securebanking-openbanking-demo](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo) repository. You can access them by navigating to config > 7.0 > obdemo-bank > ig > scripts > groovy.
 
-[JwkmsIssueCert.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/JwkmsIssueCert.groovy) - scriptablehandler - 71
+These ScriptableHandlers are used in the prebuilt [routes](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-Routes) alongside OOTB handlers.
 
-[JwkmsSignClientClaims.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/JwkmsSignClientClaims.groovy) - scriptablehandler - 73
+The prebuilt ScriptableHandlers fall into the following categories:
 
-[RepoApiClient.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/RepoApiClient.groovy) - scriptablehandler - 60 - from SwitchFilter 
+* [Internal repo](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#Internal-repo)
+* [JWKMS](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#JWKMS)
 
-[RepoConsent.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/RepoConsent.groovy) - scriptablehandler - 60 - from SwitchFilter
 
-[RepoUser.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/RepoUser.groovy) - scriptablehandler - 60 - from SwitchFilter
+## Internal repo
+
+### RepoApiClient
+
+This handler fetches OAuth 2.0 client details from Identity Cloud or IDM.
+
+* Handler source: [RepoApiClient.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/RepoApiClient.groovy)
+* Process type: **REQUEST**
+
+### RepoConsent
+
+This handler fetches Open Banking consent from Identity Cloud or IDM. 
+
+* Handler source: [RepoConsent.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/RepoConsent.groovy)
+* Process type: **REQUEST**
+
+### RepoUser
+
+This handler fetches user information from Identity Cloud or IDM.
+
+* Handler source: [RepoUser.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/RepoUser.groovy)
+* Process type: **REQUEST**
+
+## JWKMS
+
+### JwkmsGetTlsCert
+
+This handler converts incoming JWK set to PEM encoded TLS client certificate and key.
+
+* Handler source: [JwkmsGetTlsCert.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/JwkmsGetTlsCert.groovy)
+* Process type: **REQUEST**
+
+### JwkmsIssueCert
+
+This handler generates certificates and keys, and returns them as a JWK set.
+
+* Handler source: [JwkmsIssueCert.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/JwkmsIssueCert.groovy)
+* Process type: **REQUEST**
+
+### JwkmsSignClientClaims
+
+This handler signs claims using the signing key from the incoming JWK set.
+
+* Handler source: [JwkmsSignClientClaims.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/JwkmsSignClientClaims.groovy)
+* Process type: **REQUEST**
