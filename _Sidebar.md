@@ -7,6 +7,7 @@
         * [Components Overview](Components)
             * [IG Routes](IG-Routes)
             * [IG ScriptableFilters](IG-ScriptableFilters)
+            * [IG ScriptableHandlers](IG-ScriptableHandlers)
             * [Test Certificate Authority](Test-Certificate-Authority)
             * [Configuration service](Configuration-service)
             * [Deployment framework](Deployment-framework)
