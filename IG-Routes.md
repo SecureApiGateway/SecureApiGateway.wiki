@@ -1,6 +1,6 @@
 The prebuilt routes for IG are located in the [securebanking-openbanking-demo](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo) repository. You can access them by navigating to config > 7.0 > obdemo-bank > ig > routes > routes-service.
 
-These routes use a mix of Out Of The Box (OOTB) [filters](https://backstage.forgerock.com/docs/ig/7.1/reference/Filters.html) and prebuilt [ScriptableFilters](IG-ScriptableFilters). 
+These routes use a mix of Out Of The Box (OOTB) [filters](https://backstage.forgerock.com/docs/ig/7.1/reference/Filters.html) and prebuilt [ScriptableFilters](IG-ScriptableFilters), and OOTB [handlers](https://backstage.forgerock.com/docs/ig/7.1/reference/Handlers.html) and prebuilt [ScriptableHandlers](IG-ScriptableHandlers). 
 
 The prebuilt routes fall into the following categories:
 * [Discovery](#Discovery)
