@@ -323,7 +323,7 @@ Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbank
 
 | Handler name  | Type  | Applies on | Description |
 | ------------ | ---- | ----------- | ----------  |
-| [JwkmsIssueCert](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#JwkmsIssueCert) | Scripted  | Request | Generates certificates and keys, and returns them as a JWK set. |
+| [JwkmsSignClientClaims](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#JwkmsSignClientClaims) | Scripted  | Request | Signs claims using the signing key from the incoming JWK set. |
 
 ### 74 - API Client Onboarding: Extract TLS Certificate
 
