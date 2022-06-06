@@ -151,6 +151,14 @@ This filter fetches the Open Banking consent from Identity Cloud or IDM to get t
 * Filter processing:
     * ??
 
+### ModifyPaymentIntentResponse
+
+This filter modifies the Payment Intent Response.
+* Filter source: [ModifyPaymentIntentResponse.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/ModifyPaymentIntentResponse.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
+
 ### ProcessDetachedSig
 
 This filter checks the incoming detached signature and saves it to the route state. If the detached signature is for an unencoded payload, validation is also performed.
@@ -163,6 +171,14 @@ This filter checks the incoming detached signature and saves it to the route sta
 
 This filter prepares the request for Identity Cloud or IDM depending on the request method. On POST, it will prepare the create operation and on GET, the query operation.
 * Filter source: [ProcessPaymentConsent.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/ProcessPaymentConsent.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
+
+### TranslateDomesticPaymentFundsConfirmationResource
+
+This filter adjusts the URL for the downstream resource server.
+* Filter source: [TranslateDomesticPaymentFundsConfirmationResource.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/TranslateDomesticPaymentFundsConfirmationResource.groovy)
 * Process type: **REQUEST**
 * Filter processing:
     * ??
