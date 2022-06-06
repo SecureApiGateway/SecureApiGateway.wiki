@@ -140,7 +140,7 @@ Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbank
 | [UriPathRewriteFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/UriPathRewriteFilter.html) | OOTB | Request | Adjusts URL for downstream resource server |
 | [GetResourceOwnerIdFromConsent](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#GetResourceOwnerIdFromConsent) | Scriptable | Request | Fetches the Open Banking consent from Identity Cloud or IDM to get the resource owner ID |
 | [PolicyEnforcementFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/PolicyEnforcementFilter.html) | OOTB | Request| Checks payment request against authorised consent via Identity Cloud or AM authorization policy |
-| [TranslatePaymentResource](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#TranslatePaymentResource) | Scriptable | Request | Adjusts URL for downstream resource server |
+| [TranslateDomesticPaymentFundsConfirmationResource](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#TranslateDomesticPaymentFundsConfirmationResource) | Scriptable | Request | Adjusts URL for downstream resource server |
 | [AuditConsent](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#AuditConsent) | Scriptable           | Request | Prepares the consent audit trail in JSON format |
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/HeaderFilter.html) | OOTB | Request | Adds host header for downstream resource server |
 
@@ -152,6 +152,7 @@ Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbank
 
 | Filter name  | Type  | Applies on | Description |
 | ------------ | ---- | ----------- | ----------  |
+| [ModifyPaymentIntentResponse](ModifyPaymentIntentResponse) | Scriptable | Response | Modifies the Payment Intent Response |
 | [AddDetachedSig](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#AddDetachedSig) | Scriptable | Response | Adds a detached signature to the response | 
 | [ObResponseCheck](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ObResponseCheck)             | Scriptable | Response | Ensures the response is compliant with the Open Banking specifications |
 | [ParseCertificate](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ParseCertificate)            | Scriptable  | Request| Extracts the client certificate from the given header name (default header: `ssl-client-cert`) |
@@ -271,14 +272,14 @@ Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbank
 
 | Filter name  | Type  | Applies on | Description |
 | ------------ | ---- | ----------- | ----------  |
-| [SwitchFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/SwitchFilter.html) | OOTB | Request | Fetches the required details from Identity Cloud or IDM using the associated handlers. |
+| [SwitchFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/SwitchFilter.html) | OOTB | Request | Fetches the required details from Identity Cloud or IDM using the associated handlers |
 * Associated handlers:
 
 | Handler name  | Type  | Applies on | Description |
 | ------------ | ---- | ----------- | ----------  |
-| [RepoApiClient](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#RepoApiClient) | Scripted  | Request | Fetches OAuth 2.0 client details from Identity Cloud or IDM. |
-| [RepoConsent](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#RepoConsent) | Scripted  | Request | Fetches Open Banking consent from Identity Cloud or IDM. |
-| [RepoUser](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#RepoUser) | Scripted  | Request | Fetches user information from Identity Cloud or IDM. |
+| [RepoApiClient](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#RepoApiClient) | Scripted  | Request | Fetches OAuth 2.0 client details from Identity Cloud or IDM |
+| [RepoConsent](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#RepoConsent) | Scripted  | Request | Fetches Open Banking consent from Identity Cloud or IDM |
+| [RepoUser](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#RepoUser) | Scripted  | Request | Fetches user information from Identity Cloud or IDM |
 
 ## JWKMS
 
@@ -301,7 +302,7 @@ Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbank
 
 | Handler name  | Type  | Applies on | Description |
 | ------------ | ---- | ----------- | ----------  |
-| [JwkmsIssueCert](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#JwkmsIssueCert) | Scripted | Request | Generates certificates and keys, and returns them as a JWK set. |
+| [JwkmsIssueCert](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#JwkmsIssueCert) | Scripted | Request | Generates certificates and keys, and returns them as a JWK set |
 
 ### 72 - API Client Onboarding: Generate Test SSA
 
@@ -323,7 +324,7 @@ Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbank
 
 | Handler name  | Type  | Applies on | Description |
 | ------------ | ---- | ----------- | ----------  |
-| [JwkmsSignClientClaims](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#JwkmsSignClientClaims) | Scripted  | Request | Signs claims using the signing key from the incoming JWK set. |
+| [JwkmsSignClientClaims](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#JwkmsSignClientClaims) | Scripted  | Request | Signs claims using the signing key from the incoming JWK set |
 
 ### 74 - API Client Onboarding: Extract TLS Certificate
 
@@ -333,7 +334,7 @@ Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbank
 
 | Handler name  | Type  | Applies on | Description |
 | ------------ | ---- | ----------- | ----------  |
-| [JwkmsGetTlsCert](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#JwkmsGetTlsCert) | Scripted  | Request | Converts incoming JWK set to PEM encoded TLS client certificate and key. |
+| [JwkmsGetTlsCert](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#JwkmsGetTlsCert) | Scripted  | Request | Converts incoming JWK set to PEM encoded TLS client certificate and key |
 
 ### 75 - JWK Set Service for Test JWT Issuer
 
