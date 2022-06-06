@@ -271,7 +271,14 @@ Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbank
 
 | Filter name  | Type  | Applies on | Description |
 | ------------ | ---- | ----------- | ----------  |
-| [SwitchFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/SwitchFilter.html) | OOTB | Request | Fetches OAuth 2.0 client details from Identity Cloud or IDM |
+| [SwitchFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/SwitchFilter.html) | OOTB | Request | Fetches the required details from Identity Cloud or IDM using the associated handlers. |
+* Associated handlers:
+
+| Handler name  | Type  | Applies on | Description |
+| ------------ | ---- | ----------- | ----------  |
+| [RepoApiClient](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#RepoApiClient) | Scripted  | Request | Fetches OAuth 2.0 client details from Identity Cloud or IDM. |
+| [RepoConsent](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#RepoConsent) | Scripted  | Request | Fetches Open Banking consent from Identity Cloud or IDM. |
+| [RepoUser](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#RepoUser) | Scripted  | Request | Fetches user information from Identity Cloud or IDM. |
 
 ## JWKMS
 
@@ -290,7 +297,11 @@ Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbank
 
 * Protected system: ??
 * Resources protected by the route: `/jwkms/apiclient/issuecert`
-* Filters chain: N/A
+* Associated handlers: 
+
+| Handler name  | Type  | Applies on | Description |
+| ------------ | ---- | ----------- | ----------  |
+| [JwkmsIssueCert](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#JwkmsIssueCert) | Scripted | Request | Generates certificates and keys, and returns them as a JWK set. |
 
 ### 72 - API Client Onboarding: Generate Test SSA
 
@@ -308,19 +319,32 @@ Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbank
 
 * Protected system: ??
 * Resources protected by the route: `/jwkms/apiclient/signclaims`
-* Filters chain: N/A
+* Associated handlers: 
+
+| Handler name  | Type  | Applies on | Description |
+| ------------ | ---- | ----------- | ----------  |
+| [JwkmsIssueCert](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#JwkmsIssueCert) | Scripted  | Request | Generates certificates and keys, and returns them as a JWK set. |
 
 ### 74 - API Client Onboarding: Extract TLS Certificate
 
 * Protected system: ??
 * Resources protected by the route: `/jwkms/apiclient/gettlscert`
-* Filters chain: N/A
+* Associated handlers: 
+
+| Handler name  | Type  | Applies on | Description |
+| ------------ | ---- | ----------- | ----------  |
+| [JwkmsGetTlsCert](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#JwkmsGetTlsCert) | Scripted  | Request | Converts incoming JWK set to PEM encoded TLS client certificate and key. |
 
 ### 75 - JWK Set Service for Test JWT Issuer
 
 * Protected system: ??
 * Resources protected by the route: `/jwkms/apiclient/jwks`
-* Filters chain: N/A
+* Associated handlers: 
+
+| Handler name  | Type  | Applies on | Description |
+| ------------ | ---- | ----------- | ----------  |
+| [JwkSetHandler](https://backstage.forgerock.com/docs/ig/7.1/reference/JwkSetHandler.html) | Scripted  | Request | ?? |
+
 
 ### 80 - Open Banking JWKS Proxy
 
