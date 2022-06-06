@@ -16,7 +16,7 @@ SBAT provides a prebuilt set of [routes](IG-Routes), [ScriptableFilters](IG-Scri
 
 > You can use the [securebanking-openbanking-demo](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo) repository to build a Docker image for IG that includes this prebuilt configuration and then deploy it to your Kubernetes cluster.
 
-See [Deploy IG](Deploy-IG) for further information.
+See [Identity Gateway (IG)](Identity-Gateway) for further information.
 
 ## ForgeRock Identity Platform configuration
 
