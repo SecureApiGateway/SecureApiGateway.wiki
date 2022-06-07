@@ -1,7 +1,7 @@
 The SBAT consists of the following components:
 * [ForgeRock Identity Gateway configuration](#ForgeRock-Identity-Gateway-configuration)
 * [ForgeRock Identity Platform configuration](#ForgeRock-Identity-Platform-configuration)
-* [Remote consent UI and backend](#Remote-consent-UI-and-backend)
+* [Remote consent service](#Remote-consent-service)
 * [Bank simulation](#Bank-simulation)
 * [Configuration service](#Configuration-service)
 * [Deployment framework](#Deployment-framework)
@@ -28,7 +28,7 @@ This configuration corresponds to the Configurator component in the [Deployment 
 
 See [Configure Identity Platform](Configure-Identity-Platform) for further information.
 
-## Remote consent UI and backend
+## Remote consent service
 
 SBAT includes a remote consent service, which provides the complex consent UI and backend for end users to consent to account access and payment requests made by Open Banking TPPs. The remote consent service consists of a backend API and a sample UI based on the Angular framework.
 
