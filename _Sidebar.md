@@ -3,7 +3,7 @@
         * [What is SBAT?](What-is-SBAT%3F)
             * [Supported Use Cases](Supported-Use-Cases)
             * [Standards](Standards)
-        * [Repositories](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/Repositories)
+        * [Repositories Overview](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/Repositories-Overview)
         * [Architecture](Architecture)
         * [Components Overview](Components)
             * [IG Routes](IG-Routes)
