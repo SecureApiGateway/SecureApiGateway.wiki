@@ -1,21 +1,20 @@
-The following repositories exist in the SBAT toolkit:
+The following repositories exist in the SBAT toolkit within the top level [SecureBankingAccessToolkit](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit) project:
 
 | Repository | Purpose | Associated Documentation |
 | ---------- | ------- |  ----------------------- |
-| [sbat-cd](https://github.com/SecureBankingAccessToolkit/sbat-cd) | | |
-| [securebanking-openbanking-demo](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo) | | |
-| [securebanking-openbanking-uk-fidc-initializer](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-fidc-initializer) | | |
-| [securebanking-ui](https://github.com/SecureBankingAccessToolkit/securebanking-ui) | | |
-| [securebanking-openbanking-uk-rcs](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-rcs) | | |
-| [securebanking-openbanking-uk-rs](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-rs) | | |
-| [forgeops](https://github.com/SecureBankingAccessToolkit/forgeops) | | |
-| [securebanking-openbanking-uk](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk) | | |
-| [securebanking-openbanking-test-data-initializer](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-test-data-initializer) | | |
-| [securebanking-openbanking-uk-functional-tests](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-functional-tests) | | |
-| [SecureBankingAccessToolkit](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit) | | |
-| [securebanking-version-validator](https://github.com/SecureBankingAccessToolkit/securebanking-version-validator) | | |
-| [SecureBankingAccessToolkit.github.io](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit.github.io) | | |
-| [securebanking-parent](https://github.com/SecureBankingAccessToolkit/securebanking-parent) | | |
-| [securebanking-identity-platform](https://github.com/SecureBankingAccessToolkit/securebanking-identity-platform) | | |
-| [securebanking-spring-config-server](https://github.com/SecureBankingAccessToolkit/securebanking-spring-config-server) | | |
-| [securebanking-openbanking-spring-config](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-spring-config) | |  |
+| [sbat-cd](https://github.com/SecureBankingAccessToolkit/sbat-cd) | Internal only ?? | |
+| [securebanking-openbanking-demo](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo) | Use this repository to build a Docker image for IG that includes the prebuilt configuration and then deploy it to your Kubernetes cluster | [Identity Gateway (IG)](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/Identity-Gateway) |
+| [securebanking-openbanking-uk-fidc-initializer](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-fidc-initializer) | Use this repository to configure the ForgeRock Identity Platform | [Configure Identity Platform](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/Configure-Identity-Platform) |
+| [securebanking-ui](https://github.com/SecureBankingAccessToolkit/securebanking-ui) | ?? | ?? |
+| [securebanking-openbanking-uk-rcs](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-rcs) | Use this repository to build the Remote Consent Service | ?? |
+| [securebanking-openbanking-uk-rs](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-rs) | Use this repository to build the Resource Server, including the Bank Simulator | ?? |
+| [forgeops](https://github.com/SecureBankingAccessToolkit/forgeops) | Internal only ?? | |
+| [securebanking-openbanking-uk](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk) | ?? | ?? |
+| [securebanking-openbanking-test-data-initializer](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-test-data-initializer) | ?? | ?? |
+| [securebanking-openbanking-uk-functional-tests](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-functional-tests) | Internal only ?? | |
+| [securebanking-version-validator](https://github.com/SecureBankingAccessToolkit/securebanking-version-validator) | Internal only ?? | |
+| [SecureBankingAccessToolkit.github.io](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit.github.io) | Internal only ?? | |
+| [securebanking-parent](https://github.com/SecureBankingAccessToolkit/securebanking-parent) | ?? | ?? |
+| [securebanking-identity-platform](https://github.com/SecureBankingAccessToolkit/securebanking-identity-platform) | ?? | ?? |
+| [securebanking-spring-config-server](https://github.com/SecureBankingAccessToolkit/securebanking-spring-config-server) | Internal only ?? | |
+| [securebanking-openbanking-spring-config](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-spring-config) | Internal only ?? |  |
