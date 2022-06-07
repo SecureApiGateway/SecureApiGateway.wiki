@@ -34,7 +34,6 @@
         * [Domestic payment](Open-Banking-sequence-diagrams-—-Domestic-payment)
     * [Testing](Testing)
     * [Troubleshooting](Troubleshooting)
-    * [Advanced Developer](Advanced-Developer) 
 
 * Project Management
     * [ForgeRock Project Implementation Plan](Project-Implementation-Plan)
