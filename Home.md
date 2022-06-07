@@ -5,4 +5,3 @@ The SBAT documentation consists of the following sections:
 * [Open Banking Flows](Open-Banking-Flows)
 * [Testing](Testing)
 * [Troubleshooting](Troubleshooting)
-* [Advanced Developer](Advanced-Developer) 
