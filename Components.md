@@ -2,9 +2,7 @@ The SBAT consists of the following components:
 * [ForgeRock Identity Gateway configuration](#ForgeRock-Identity-Gateway-configuration)
 * [ForgeRock Identity Platform configuration](#ForgeRock-Identity-Platform-configuration)
 * [Remote consent service](#Remote-consent-service)
-* [Bank simulation](#Bank-simulation)
-* [Configuration service](#Configuration-service)
-* [Deployment framework](#Deployment-framework)
+* [Resource server](#Resource-server)
 
 See [Architecture](Architecture) for further information on how these components interact.
 
@@ -32,28 +30,34 @@ See [Configure Identity Platform](Configure-Identity-Platform) for further infor
 
 SBAT includes a remote consent service, which provides the complex consent UI and backend for end users to consent to account access and payment requests made by Open Banking TPPs. The remote consent service consists of a backend API and a sample UI based on the Angular framework.
 
-This service corresponds to the Bank Consent/Login UIs and Remote Consent Service components in the [Deployment Architecture](Architecture#Deployment-Architecture) diagram.
+This service corresponds to the Bank Consent UI and Remote Consent Service components in the [Deployment Architecture](Architecture#Deployment-Architecture) diagram.
 
-> The [securebanking-openbanking-uk-rcs](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-rcs) repository ... [to do]
+> The [securebanking-openbanking-uk-rcs](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-rcs) repository contains the remote consent backend source and the [securebanking-ui](https://github.com/SecureBankingAccessToolkit/securebanking-ui) repository contains the consent UI source.
 
 See [to do] for config ??
 
-## Bank simulation
+## Resource server
+
+The resource server component is either the [Bank simulation](#Bank-simulation) component in a test system or the [Bank client](#Bank-client) in a production Open Banking system.
+
+Regardless, the resource server must facilitate the Open Banking account access and payment flows. See [Open Banking Flows](Open-Banking-Flows) for further information.
+
+### Bank simulation
 
 The Bank Simulation component in the [Deployment Architecture](Architecture#Deployment-Architecture) diagram is a test Open Banking resource server complete with test bank data. This component supports end-to-end testing of the Open Banking account access and payment flows.
 
-See [Open Banking Flows](Open-Banking-Flows) and [Testing](Testing) for further information.
+See [Testing](Testing) for further information.
 
-## Configuration service
+### Configuration service
 
-The configuration service holds the configuration options for the remote connector service and the test Open Banking resource server.
+The configuration service holds the configuration options for the remote connector service and the test Open Banking resource server (bank simulation).
 
-> The [securebanking-openbanking-uk-rs](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-rs) repository ... [to do]
+> The [securebanking-openbanking-uk-rs](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-rs) repository contains the configuration service source.
 
-See [Configuration service](Configuration-service) for further information.
+See [to do] for config ??
 
-## Deployment framework
+### Bank client
 
-[to do]
+The Bank client component in the [Deployment Architecture](Architecture#Deployment-Architecture) diagram is the resource server used in Production systems to communicate with existing backend systems.
 
-See [Deployment framework](Deployment-framework) for further information.
+See [to do] for config ??
