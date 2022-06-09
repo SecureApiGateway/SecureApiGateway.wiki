@@ -1,3 +1,4 @@
-- [Onboarding](Open-Banking-sequence-diagrams-—-Onboarding)
-- [Account access](Open-Banking-sequence-diagrams-—-Account-access)
-- [Domestic payment](Open-Banking-sequence-diagrams-—-Domestic-payment)
+The following links provide sequence diagrams for each of the Open Banking flows:
+* [Dynamic client registration flow](Dynamic-client-registration-flow)
+* [Account access flow](Account-access-flow)
+* [Domestic payment flow](Domestic-payment-flow)
