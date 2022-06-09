@@ -5,8 +5,8 @@ The following repositories exist in the SBAT toolkit within the top level [Secur
 | [sbat-cd](https://github.com/SecureBankingAccessToolkit/sbat-cd) | Internal only ?? | |
 | [securebanking-openbanking-demo](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo) | Use this repository to build a Docker image for IG that includes the prebuilt configuration and then deploy it to your Kubernetes cluster | [Identity Gateway (IG)](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/Identity-Gateway) |
 | [securebanking-openbanking-uk-fidc-initializer](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-fidc-initializer) | Use this repository to configure the ForgeRock Identity Platform | [Configure Identity Platform](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/Configure-Identity-Platform) |
-| [securebanking-ui](https://github.com/SecureBankingAccessToolkit/securebanking-ui) | ?? | ?? |
-| [securebanking-openbanking-uk-rcs](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-rcs) | Use this repository to build the Remote Consent Service | ?? |
+| [securebanking-ui](https://github.com/SecureBankingAccessToolkit/securebanking-ui) | Use this repository to build the Remote Consent UI | ?? |
+| [securebanking-openbanking-uk-rcs](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-rcs) | Use this repository to build the Remote Consent backend | ?? |
 | [securebanking-openbanking-uk-rs](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-rs) | Use this repository to build the Resource Server, including the Bank Simulator | ?? |
 | [forgeops](https://github.com/SecureBankingAccessToolkit/forgeops) | Internal only ?? | |
 | [securebanking-openbanking-uk](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk) | ?? | ?? |
