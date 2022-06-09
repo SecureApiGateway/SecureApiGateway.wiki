@@ -5,7 +5,7 @@ These ScriptableFilters are used in the prebuilt [routes](IG-Routes) alongside O
 The prebuilt ScriptableFilters fall into the following categories:
 
 * [Discovery](#Discovery)
-* [Dynamic registration](#Dynamic-registration)
+* [Dynamic client registration](#Dynamic-client-registration)
 * [Accounts access](#Accounts-access)
 * [Payments](#Payments)
 * [Token endpoint](#Token-endpoint)
@@ -29,7 +29,7 @@ This filter updates the well-known configuration to go via IG.
 * Filter processing:
     * ??
 
-## Dynamic registration
+## Dynamic client registration
 
 ### CreateApiClient
 
