@@ -29,13 +29,23 @@ The prebuilt routes fall into the following categories:
 ### 02 - Open Banking AS Metadata
 
 * Protected system: Identity Cloud or AM
-* Resources protected by the route: `.well-known/openid-configuration`
+* Resources protected by the route: `/.well-known/openid-configuration`
 * Filters chain:
 
 | Filter name  | Type  | Applies on | Description |
 | ------------ | ---- | ----------- | ----------  |
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/HeaderFilter.html) | OOTB | Request | Sets host header for downstream request |
 | [WellKnownFilter](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#WellKnownFilter) | Scriptable | Request | Updates well-known configuration to go via IG |
+
+### 99 - OBIE AS General
+
+* Protected system: Identity Cloud or AM
+* Resources protected by the route: `/am`
+* Filters chain:
+
+| Filter name  | Type  | Applies on | Description |
+| ------------ | ---- | ----------- | ----------  |
+| [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/HeaderFilter.html) | OOTB | Request | Adds host header to downstream request |
 
 
 ## Dynamic registration
