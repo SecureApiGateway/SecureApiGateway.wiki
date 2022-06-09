@@ -38,15 +38,15 @@ See [to do] for config ??
 
 ## Resource server
 
-The resource server component is either the [Bank simulation](#Bank-simulation) component in a test system or the [Bank client](#Bank-client) in a production Open Banking system.
+The resource server component is either the [Bank simulation](#Bank-simulation) component in a test system or the [Bank client](#Bank-client) component in a production Open Banking system.
 
-Regardless, the resource server must facilitate the Open Banking account access and payment flows. See [Open Banking Flows](Open-Banking-Flows) for further information.
+Regardless, the resource server facilitates the Open Banking account access and payment flows. See [Open Banking Flows](Open-Banking-Flows) for further information.
 
 ### Bank simulation
 
-The Bank Simulation component in the [Deployment Architecture](Architecture#Deployment-Architecture) diagram is a test Open Banking resource server complete with test bank data. This component supports end-to-end testing of the Open Banking account access and payment flows.
+The Bank Simulation component in the [Deployment Architecture](Architecture#Deployment-Architecture) diagram is for testing purposes only. It is a test Open Banking resource server complete with test bank data in MongoDB, which you can use while you are developing your Open Banking applications. This component supports end-to-end testing of the Open Banking account access and payment flows. See [Testing](Testing) for further information.
 
-See [Testing](Testing) for further information.
+In a Production system, you would not deploy this component but instead would implement a [Bank client](#Bank-client) to communicate securely with your backend systems for actioning API requests.
 
 ### Configuration service
 
@@ -59,5 +59,13 @@ See [to do] for config ??
 ### Bank client
 
 The Bank client component in the [Deployment Architecture](Architecture#Deployment-Architecture) diagram is the resource server used in Production systems to communicate with existing backend systems.
+
+The API that is implemented at this point is much simpler than the Open Banking API specifications. For example, a request might be as simple as GET the account data for a specific account ID. 
+
+By the time the Bank client is called, the SBAT will have dealt with the following:
+* Mutual authentication Transport Layer Security (MaTLS).
+* Issuance and checking of access_tokens as part of the OIDC flows mandated by the Open Banking security layer.
+* Creation and approval of the resource owner's consent.
+* Ensuring consent has been given when the resource access request is made.
 
 See [to do] for config ??
