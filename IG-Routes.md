@@ -4,7 +4,7 @@ These routes use a mix of Out Of The Box (OOTB) [filters](https://backstage.forg
 
 The prebuilt routes fall into the following categories:
 * [Discovery](#Discovery)
-* [Dynamic registration](#Dynamic-registration)
+* [Dynamic client registration](#Dynamic-client-registration)
 * [Accounts access](#Accounts-access)
 * [Payments](#Payments)
 * [Token endpoint](#Token-endpoint)
@@ -48,7 +48,7 @@ The prebuilt routes fall into the following categories:
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/HeaderFilter.html) | OOTB | Request | Adds host header to downstream request |
 
 
-## Dynamic registration
+## Dynamic client registration
 
 ### 03 - Open Banking Register TPP
 
