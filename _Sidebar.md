@@ -10,8 +10,6 @@
             * [IG ScriptableFilters](IG-ScriptableFilters)
             * [IG ScriptableHandlers](IG-ScriptableHandlers)
             * [Test Certificate Authority](Test-Certificate-Authority)
-            * [Configuration service](Configuration-service)
-            * [Deployment framework](Deployment-framework)
         * [Open Banking Flows](Open-Banking-Flows)
             * [Onboarding](Open-Banking-sequence-diagrams-—-Onboarding)
             * [Account access](Open-Banking-sequence-diagrams-—-Account-access)
