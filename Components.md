@@ -1,8 +1,9 @@
 The SBAT consists of the following components:
 * [ForgeRock Identity Gateway configuration](#ForgeRock-Identity-Gateway-configuration)
 * [ForgeRock Identity Platform configuration](#ForgeRock-Identity-Platform-configuration)
-* [Remote consent service](#Remote-consent-service)
-* [Resource server](#Resource-server)
+* [Remote consent service (RCS)](#Remote-consent-service-(RCS))
+* [Resource server (RS)](#Resource-server-(RS))
+* [Configuration service](#Configuration-service)
 
 See [Architecture](Architecture) for further information on how these components interact.
 
@@ -26,35 +27,31 @@ This configuration corresponds to the Configurator component in the [Deployment 
 
 See [Configure Identity Platform](Configure-Identity-Platform) for further information.
 
-## Remote consent service
+## Remote consent service (RCS)
 
-SBAT includes a remote consent service, which provides the complex consent UI and backend for end users to consent to account access and payment requests made by Open Banking TPPs. The remote consent service consists of a backend API and a sample UI based on the Angular framework.
+SBAT includes a RCS, which provides the complex consent UI and backend for end users to consent to account access and payment requests made by Open Banking TPPs. The RCS consists of a backend API and a sample UI based on the Angular framework.
 
 This service corresponds to the Bank Consent UI and Remote Consent Service components in the [Deployment Architecture](Architecture#Deployment-Architecture) diagram.
 
-> The [securebanking-openbanking-uk-rcs](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-rcs) repository contains the remote consent backend source and the [securebanking-ui](https://github.com/SecureBankingAccessToolkit/securebanking-ui) repository contains the consent UI source.
+> The [securebanking-openbanking-uk-rcs](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-rcs) repository contains the RCS backend source and the [securebanking-ui](https://github.com/SecureBankingAccessToolkit/securebanking-ui) repository contains the RCS UI source.
 
-You need to build Docker images for the remote consent service per the READMEs in each of these repositories.
+You need to build Docker images for the RCS backend and UI per the READMEs in each of these repositories.
 
-## Resource server
+## Resource server (RS)
 
-The resource server component is either the [Bank simulation](#Bank-simulation) component in a test system or the [Bank client](#Bank-client) component in a production Open Banking system.
+The RS component is the API server that either uses the [Bank simulation](#Bank-simulation) component in a test system or the [Bank client](#Bank-client) component in a production Open Banking system to communicate with bank data via API calls.
 
-Regardless, the resource server facilitates the Open Banking account access and payment flows. See [Open Banking Flows](Open-Banking-Flows) for further information.
+Regardless, the RS facilitates the Open Banking account access and payment flows. See [Open Banking Flows](Open-Banking-Flows) for further information.
+
+> The [securebanking-openbanking-uk-rs](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-rs) repository contains the RS source.
+
+You need to build a Docker image for the RS per the README in this repository.
 
 ### Bank simulation
 
 The Bank Simulation component in the [Deployment Architecture](Architecture#Deployment-Architecture) diagram is for testing purposes only. It is a test Open Banking resource server complete with test bank data in MongoDB, which you can use while you are developing your Open Banking applications. This component supports end-to-end testing of the Open Banking account access and payment flows. See [Testing](Testing) for further information.
 
 In a Production system, you would not deploy this component but instead would implement a [Bank client](#Bank-client) to communicate securely with your backend systems for actioning API requests.
-
-### Configuration service
-
-The configuration service holds the configuration options for the remote connector service and the test Open Banking resource server (bank simulation).
-
-> The [securebanking-openbanking-uk-rs](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-rs) repository contains the configuration service source.
-
-See [to do] for config ??
 
 ### Bank client
 
@@ -67,5 +64,13 @@ By the time the Bank client is called, the SBAT will have dealt with the followi
 * Issuance and checking of access_tokens as part of the OIDC flows mandated by the Open Banking security layer.
 * Creation and approval of the resource owner's consent.
 * Ensuring consent has been given when the resource access request is made.
+
+See [to do] for config ??
+
+## Configuration service
+
+The configuration service is a Spring Config Server that provides configuration to the RS and RCS (backend and UI).
+
+> The [securebanking-spring-config-server](https://github.com/SecureBankingAccessToolkit/securebanking-spring-config-server) repository contains the Spring Config Server source and the [securebanking-openbanking-spring-config](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-spring-config) contains the actual configuration.
 
 See [to do] for config ??
