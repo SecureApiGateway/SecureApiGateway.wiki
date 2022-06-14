@@ -53,6 +53,8 @@ The Bank Simulation component in the [Deployment Architecture](Architecture#Depl
 
 In a Production system, you would not deploy this component but instead would implement a [Bank client](#Bank-client) to communicate securely with your backend systems for actioning API requests.
 
+See [to do] for config ??
+
 ### Bank client
 
 The Bank client component in the [Deployment Architecture](Architecture#Deployment-Architecture) diagram is the resource server used in Production systems to communicate with existing backend systems.
