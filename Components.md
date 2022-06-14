@@ -34,7 +34,7 @@ This service corresponds to the Bank Consent UI and Remote Consent Service compo
 
 > The [securebanking-openbanking-uk-rcs](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-rcs) repository contains the remote consent backend source and the [securebanking-ui](https://github.com/SecureBankingAccessToolkit/securebanking-ui) repository contains the consent UI source.
 
-See [to do] for config ??
+You need to build Docker images for the remote consent service per the READMEs in each of these repositories.
 
 ## Resource server
 
