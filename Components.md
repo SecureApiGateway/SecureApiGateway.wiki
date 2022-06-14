@@ -1,8 +1,8 @@
 The SBAT consists of the following components:
 * [ForgeRock Identity Gateway configuration](#ForgeRock-Identity-Gateway-configuration)
 * [ForgeRock Identity Platform configuration](#ForgeRock-Identity-Platform-configuration)
-* [Remote consent service (RCS)](#Remote-consent-service-(RCS))
-* [Resource server (RS)](#Resource-server-(RS))
+* [Remote consent service (RCS)](#Remote-consent-service-RCS)
+* [Resource server (RS)](#Resource-server-RS)
 * [Configuration service](#Configuration-service)
 
 See [Architecture](Architecture) for further information on how these components interact.
