@@ -15,7 +15,7 @@ SBAT provides a prebuilt set of [routes](IG-Routes), [ScriptableFilters](IG-Scri
 
 > You can use the [securebanking-openbanking-demo](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo) repository to build a Docker image for IG that includes this prebuilt configuration and then deploy it to your Kubernetes cluster.
 
-See [Identity Gateway (IG)](Identity-Gateway) for further information.
+See [Identity Gateway (IG)](Identity-Gateway) for further information on deploying and configuring this component.
 
 ## ForgeRock Identity Platform configuration
 
@@ -25,7 +25,7 @@ This configuration corresponds to the Configurator component in the [Deployment 
 
 > The configuration for the Identity Platform is stored in the [securebanking-openbanking-uk-fidc-initializer](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-fidc-initializer) repository.
 
-See [Configure Identity Platform](Configure-Identity-Platform) for further information.
+See [Configure Identity Platform](Configure-Identity-Platform) for further information on using this configuration.
 
 ## Remote consent service (RCS)
 
@@ -35,7 +35,7 @@ This service corresponds to the Bank Consent UI and Remote Consent Service compo
 
 > The [securebanking-openbanking-uk-rcs](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-rcs) repository contains the RCS backend source and the [securebanking-ui](https://github.com/SecureBankingAccessToolkit/securebanking-ui) repository contains the RCS UI source.
 
-You need to build Docker images for the RCS backend and UI per the READMEs in each of these repositories.
+See [Remote consent service (RCS)](Remote-consent-service-RCS) for further information on deploying this component.
 
 ## Resource server (RS)
 
@@ -49,7 +49,7 @@ The Bank Simulation component in the [Deployment Architecture](Architecture#Depl
 
 > The [securebanking-openbanking-uk-rs](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-rs) repository contains the RS source, including the Bank Simulator.
 
-You need to build a Docker image for the RS per the README in this repository.
+See [Resource server (RS)](Resource-server-RS) for further information on deploying this component.
 
 In a Production system, you would not deploy this component but instead would implement a [Bank client](#Bank-client) to communicate securely with your backend systems for actioning API requests.
 
@@ -65,7 +65,7 @@ By the time the Bank client is called, the SBAT will have dealt with the followi
 * Creation and approval of the resource owner's consent.
 * Ensuring consent has been given when the resource access request is made.
 
-See [to do] for config ??
+See [Resource server (RS)](Resource-server-RS) for further information on configuring this component.
 
 ## Configuration service
 
@@ -73,4 +73,4 @@ The configuration service is a Spring Config Server that provides configuration 
 
 > The [securebanking-spring-config-server](https://github.com/SecureBankingAccessToolkit/securebanking-spring-config-server) repository contains the Spring Config Server source and the [securebanking-openbanking-spring-config](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-spring-config) contains the actual configuration.
 
-See [to do] for config ??
+See [Spring Config Server](Spring-Config-Server) for further information on using this configuration service.
