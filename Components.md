@@ -39,21 +39,19 @@ You need to build Docker images for the RCS backend and UI per the READMEs in ea
 
 ## Resource server (RS)
 
-The RS component is the API server that either uses the [Bank simulation](#Bank-simulation) component in a test system or the [Bank client](#Bank-client) component in a production Open Banking system to communicate with bank data via API calls.
+The RS component is either the [Bank simulation](#Bank-simulation) component in a test system or the [Bank client](#Bank-client) component in a production Open Banking system.
 
 Regardless, the RS facilitates the Open Banking account access and payment flows. See [Open Banking Flows](Open-Banking-Flows) for further information.
-
-> The [securebanking-openbanking-uk-rs](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-rs) repository contains the RS source.
-
-You need to build a Docker image for the RS per the README in this repository.
 
 ### Bank simulation
 
 The Bank Simulation component in the [Deployment Architecture](Architecture#Deployment-Architecture) diagram is for testing purposes only. It is a test Open Banking resource server complete with test bank data in MongoDB, which you can use while you are developing your Open Banking applications. This component supports end-to-end testing of the Open Banking account access and payment flows. See [Testing](Testing) for further information.
 
-In a Production system, you would not deploy this component but instead would implement a [Bank client](#Bank-client) to communicate securely with your backend systems for actioning API requests.
+> The [securebanking-openbanking-uk-rs](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-rs) repository contains the RS source, including the Bank Simulator.
 
-See [to do] for config ??
+You need to build a Docker image for the RS per the README in this repository.
+
+In a Production system, you would not deploy this component but instead would implement a [Bank client](#Bank-client) to communicate securely with your backend systems for actioning API requests.
 
 ### Bank client
 
