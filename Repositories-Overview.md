@@ -2,8 +2,8 @@ The following repositories exist in the SBAT toolkit within the top level [Secur
 
 | Repository | Purpose | Associated Documentation |
 | ---------- | ------- |  ----------------------- |
-| [sbat-cd](https://github.com/SecureBankingAccessToolkit/sbat-cd) | Internal only ?? | |
-| [securebanking-openbanking-demo](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo) | Use this repository to build a Docker image for IG that includes the prebuilt configuration and then deploy it to your Kubernetes cluster | [Identity Gateway (IG)](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/Identity-Gateway) |
+| [sbat-cd](https://github.com/SecureBankingAccessToolkit/sbat-cd) | Internal only | |
+| [securebanking-openbanking-demo](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo) | Use this repository to build a Docker image for IG that includes the prebuilt configuration | [Identity Gateway (IG)](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/Identity-Gateway) |
 | [securebanking-openbanking-uk-fidc-initializer](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-fidc-initializer) | Use this repository to configure the ForgeRock Identity Platform | [Configure Identity Platform](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/Configure-Identity-Platform) |
 | [securebanking-ui](https://github.com/SecureBankingAccessToolkit/securebanking-ui) | Use this repository to build a Docker image for the Remote Consent Service (RCS) UI | [README](https://github.com/SecureBankingAccessToolkit/securebanking-ui#readme) |
 | [securebanking-openbanking-uk-rcs](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-rcs) | Use this repository to build a Docker image for the RCS backend | [README](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-rcs#readme) |
