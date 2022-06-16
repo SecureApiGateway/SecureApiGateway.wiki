@@ -236,7 +236,7 @@ This filter prepares the JWT payload.
 
 ### JWKSProxyProcessRequest
 
-This filter ??
+This filter checks the jwks_uri against a list of authorised jwks hosts.
 * Filter source: [JWKSProxyProcessRequest.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/JWKSProxyProcessRequest.groovy)
 * Process type: **REQUEST**
 * Filter processing:
