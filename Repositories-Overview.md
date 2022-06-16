@@ -15,6 +15,6 @@ The following repositories exist in the SBAT toolkit within the top level [Secur
 | [securebanking-version-validator](https://github.com/SecureBankingAccessToolkit/securebanking-version-validator) | Internal development process only | N/A|
 | [SecureBankingAccessToolkit.github.io](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit.github.io) | Internal development process only | N/A|
 | [securebanking-parent](https://github.com/SecureBankingAccessToolkit/securebanking-parent) | ?? | ?? |
-| [securebanking-identity-platform](https://github.com/SecureBankingAccessToolkit/securebanking-identity-platform) | ?? | ?? |
+| [securebanking-identity-platform](https://github.com/SecureBankingAccessToolkit/securebanking-identity-platform) | Internal development process only | N/A|
 | [securebanking-spring-config-server](https://github.com/SecureBankingAccessToolkit/securebanking-spring-config-server) | Use this repository to build a Docker image for the Spring Config Server. The Spring Config Server provides configuration to the RS and RCS (backend and UI) | [Spring Config Server](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/Spring-Config-Server) |
 | [securebanking-openbanking-spring-config](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-spring-config) | This repository holds the RS and RCS configuration used by the Spring Config Server | [Spring Config Server](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/Spring-Config-Server) |
