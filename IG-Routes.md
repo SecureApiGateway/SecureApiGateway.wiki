@@ -67,7 +67,6 @@ The prebuilt routes fall into the following categories:
 | [ClientCredentialsOAuth2ClientFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/ClientCredentialsOAuth2ClientFilter.html) | OOTB | Request | Fetches the access token for dynamic client registration |
 
 ## Accounts access
-Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbankinguk.github.io/read-write-api-site3/v3.1.8/resources-and-data-models/aisp/Accounts.html)
 
 ### 10 - Open Banking Account Access Consent
 
@@ -314,7 +313,7 @@ Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbank
 
 ### 70 - Open Banking JWKMS
 
-* Protected system: ??
+* Protected system: N/A (static response route)
 * Resources protected by the route: `/jwkms/rcs/signresponse`
 * Filters chain:
 
@@ -325,17 +324,17 @@ Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbank
 
 ### 71 - API Client Onboarding: Create Certificates
 
-* Protected system: ??
+* Protected system: N/A (static response route)
 * Resources protected by the route: `/jwkms/apiclient/issuecert`
 * Associated handlers: 
 
 | Handler name  | Type  | Applies on | Description |
 | ------------ | ---- | ----------- | ----------  |
-| [JwkmsIssueCert](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#JwkmsIssueCert) | Scriptable | Request | Generates certificates and keys, and returns them as a JWK set |
+| [JwkmsIssueCert](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#JwkmsIssueCert) | Scriptable | Request | Generates test certificates (transport and signing), and returns them as a JWK set |
 
 ### 72 - API Client Onboarding: Generate Test SSA
 
-* Protected system: ??
+* Protected system: N/A (static response route)
 * Resources protected by the route: `/jwkms/apiclient/getssa`
 * Filters chain:
 
@@ -347,17 +346,17 @@ Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbank
 
 ### 73 - Test TPP Signing Service
 
-* Protected system: ??
+* Protected system: N/A (static response route)
 * Resources protected by the route: `/jwkms/apiclient/signclaims`
 * Associated handlers: 
 
 | Handler name  | Type  | Applies on | Description |
 | ------------ | ---- | ----------- | ----------  |
-| [JwkmsSignClientClaims](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#JwkmsSignClientClaims) | Scriptable  | Request | Signs claims using the signing key from the incoming JWK set |
+| [JwkmsSignClientClaims](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#JwkmsSignClientClaims) | Scriptable  | Request | Signs claims found in the request using the signing key from the incoming JWK set |
 
 ### 74 - API Client Onboarding: Extract TLS Certificate
 
-* Protected system: ??
+* Protected system: N/A (static response route)
 * Resources protected by the route: `/jwkms/apiclient/gettlscert`
 * Associated handlers: 
 
@@ -367,25 +366,25 @@ Open Banking Specifications Reference: [Accounts Access v3.1.8](https://openbank
 
 ### 75 - JWK Set Service for Test JWT Issuer
 
-* Protected system: ??
+* Protected system: N/A (static response route)
 * Resources protected by the route: `/jwkms/apiclient/jwks`
 * Associated handlers: 
 
 | Handler name  | Type  | Applies on | Description |
 | ------------ | ---- | ----------- | ----------  |
-| [JwkSetHandler](https://backstage.forgerock.com/docs/ig/7.1/reference/JwkSetHandler.html) | OOTB  | Request | ?? |
+| [JwkSetHandler](https://backstage.forgerock.com/docs/ig/7.1/reference/JwkSetHandler.html) | OOTB | Request | Exposes the configured alias keys as a JWK set on the response. |
 
 
 ### 80 - Open Banking JWKS Proxy
 
-* Protected system: ??
+* Protected system: N/A (static response route)
 * Resources protected by the route: `/jwkms/jwksproxy`
 * Filters chain:
 
 | Filter name  | Type  | Applies on | Description |
 | ------------ | ---- | ----------- | ----------  |
-| [JWKSProxyProcessRequest](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#JWKSProxyProcessRequest) | Scriptable  | Request | ?? |
-| [ForwardedRequestFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/ForwardedRequestFilter.html) | OOTB | Request | ?? |
-| [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/HeaderFilter.html) | OOTB | Request | ?? |
+| [JWKSProxyProcessRequest](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#JWKSProxyProcessRequest) | Scriptable  | Request | Checks the jwks_uri against a list of authorised jwks hosts |
+| [ForwardedRequestFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/ForwardedRequestFilter.html) | OOTB | Request | Rebases the request URI |
+| [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/HeaderFilter.html) | OOTB | Request | Sets host header for downstream request |
 
 
