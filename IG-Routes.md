@@ -86,6 +86,12 @@ The prebuilt routes fall into the following categories:
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/HeaderFilter.html) | OOTB | Request | Adds host header for downstream Identity Cloud or IDM |
 | [ClientCredentialsOAuth2ClientFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/ClientCredentialsOAuth2ClientFilter.html) | OOTB | Request | Adds the access token to the Identity Cloud or IDM request |
 
+* Associated handlers:
+
+| Handler name  | Type  | Applies on | Description |
+| ------------ | ---- | ----------- | ----------  |
+| [ReturnTeapotError](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#ReturnTeapotError) | Scriptable  | Request | Returns an error if the CertificateThumbprintFilter fails to extract the client certificate thumbprint during processing |
+
 ### 11 - Open Banking Account Access
 
 * Protected system: Resource Server
@@ -174,6 +180,12 @@ The prebuilt routes fall into the following categories:
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/HeaderFilter.html) | OOTB | Request | Adds host header for downstream resource server |
 | [ClientCredentialsOAuth2ClientFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/ClientCredentialsOAuth2ClientFilter.html) | OOTB | Request | Adds the access token to the Identity Cloud or IDM request |
 
+* Associated handlers:
+
+| Handler name  | Type  | Applies on | Description |
+| ------------ | ---- | ----------- | ----------  |
+| [ReturnTeapotError](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#ReturnTeapotError) | Scriptable  | Request | Returns an error if the CertificateThumbprintFilter fails to extract the client certificate thumbprint during processing |
+
 ### 32 - Open Banking Domestic Payment Submission
 * Protected system: Resource Server
 * Resources protected by the route: `/pisp/domestic-payments$`
@@ -188,7 +200,7 @@ The prebuilt routes fall into the following categories:
 | [OAuth2ResourceServerFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/OAuth2ResourceServerFilter.html)  | OOTB | Request | Checks the access token |
 | [ProcessDetachedSig](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ProcessDetachedSig) | Scriptable | Request | Checks incoming detached signature and saves to the route state. If the detached signature is for an unencoded payload, validation is also performed | 
 | [UriPathRewriteFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/UriPathRewriteFilter.html) | OOTB | Request | Adjusts URL for downstream resource server |
-| [EncodeInitiation](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#EncodeInitiation) | Scriptable | Request | Encodes the payment request for safe transmission to the policy engine |
+| [EncodeInitiation](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#EncodeInitiation) | Scriptable | Request | Base64 encodes the payment request for safe transmission to the policy engine |
 | [PolicyEnforcementFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/PolicyEnforcementFilter.html) | OOTB | Request| Checks payment request against authorised consent via Identity Cloud or AM authorization policy |
 | [AuditConsent](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#AuditConsent) | Scriptable           | Request | Prepares the consent audit trail in JSON format |
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/HeaderFilter.html) | OOTB | Request | Adds host header for downstream resource server |
@@ -233,6 +245,12 @@ The prebuilt routes fall into the following categories:
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/HeaderFilter.html) | OOTB | Request | Adds host header for downstream resource server |
 | [ClientCredentialsOAuth2ClientFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/ClientCredentialsOAuth2ClientFilter.html) | OOTB | Request | Adds the access token to the Identity Cloud or IDM request |
 
+* Associated handlers:
+
+| Handler name  | Type  | Applies on | Description |
+| ------------ | ---- | ----------- | ----------  |
+| [ReturnTeapotError](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#ReturnTeapotError) | Scriptable  | Request | Returns an error if the CertificateThumbprintFilter fails to extract the client certificate thumbprint during processing |
+
 ### 36 - Open Banking Domestic Scheduled Payment Submission
 * Protected system: Resource Server
 * Resources protected by the route: `/pisp/domestic-scheduled-payments$`
@@ -247,7 +265,7 @@ The prebuilt routes fall into the following categories:
 | [OAuth2ResourceServerFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/OAuth2ResourceServerFilter.html)  | OOTB | Request | Checks the access token |
 | [ProcessDetachedSig](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ProcessDetachedSig) | Scriptable | Request | Checks incoming detached signature and saves to the route state. If the detached signature is for an unencoded payload, validation is also performed | 
 | [UriPathRewriteFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/UriPathRewriteFilter.html) | OOTB | Request | Adjusts URL for downstream resource server |
-| [EncodeInitiation](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#EncodeInitiation) | Scriptable | Request | Encodes the payment request for safe transmission to the policy engine |
+| [EncodeInitiation](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#EncodeInitiation) | Scriptable | Request | Base64 encodes the payment request for safe transmission to the policy engine |
 | [PolicyEnforcementFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/PolicyEnforcementFilter.html) | OOTB | Request| Checks payment request against authorised consent via Identity Cloud or AM authorization policy |
 | [GetResourceOwnerIdFromConsent](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#GetResourceOwnerIdFromConsent) | Scriptable | Request | Fetches the Open Banking consent from Identity Cloud or IDM to get the resource owner ID |
 | [TranslatePaymentResource](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#TranslatePaymentResource) | Scriptable | Request | Adjusts URL for downstream resource server |
@@ -290,6 +308,12 @@ The prebuilt routes fall into the following categories:
 | [ClientCredentialsOAuth2ClientFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/ClientCredentialsOAuth2ClientFilter.html) | OOTB | Request | Adds the gateway access token to the request (custom AT modification script checks access token to enforce route via IG) |
 | [AddGatewayAuthorization](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#AddGatewayAuthorization) | Scriptable | Request | Adds gateway access token to downstream request |
 
+* Associated handlers:
+
+| Handler name  | Type  | Applies on | Description |
+| ------------ | ---- | ----------- | ----------  |
+| [ReturnTeapotError](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#ReturnTeapotError) | Scriptable  | Request | Returns an error if the CertificateThumbprintFilter fails to extract the client certificate thumbprint during processing |
+
 ## Internal repo
 
 ### 60 - Internal Repository Route for Remote Consent Service
@@ -322,6 +346,12 @@ The prebuilt routes fall into the following categories:
 | [JwkmsProcessRequest](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#JwkmsProcessRequest) | Scriptable | Request | Prepares the JWT payload |
 | [JwtBuilderFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/JwtBuilderFilter.html) | OOTB | Request | Signs the JWT with the Remote Consent Service key |
 
+* Associated handlers:
+
+| Handler name  | Type  | Applies on | Description |
+| ------------ | ---- | ----------- | ----------  |
+| [SetContentTypeToPlainText](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#SetContentTypeToPlainText) | Scriptable  | Request | Sets the content type for the JWT to text/plain |
+
 ### 71 - API Client Onboarding: Create Certificates
 
 * Protected system: N/A (static response route)
@@ -344,6 +374,12 @@ The prebuilt routes fall into the following categories:
 | [JwkmsBuildSSA](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#JwkmsBuildSSA) |Scriptable  | Request| Creates the SSA payload |
 | [JwtBuilderFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/JwtBuilderFilter.html) | OOTB | Request | Signs the SSA |
 
+* Associated handlers:
+
+| Handler name  | Type  | Applies on | Description |
+| ------------ | ---- | ----------- | ----------  |
+| [SetContentTypeToPlainText](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#SetContentTypeToPlainText) | Scriptable  | Request | Sets the content type for the JWT to text/plain |
+
 ### 73 - Test TPP Signing Service
 
 * Protected system: N/A (static response route)
@@ -362,7 +398,7 @@ The prebuilt routes fall into the following categories:
 
 | Handler name  | Type  | Applies on | Description |
 | ------------ | ---- | ----------- | ----------  |
-| [JwkmsGetTlsCert](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#JwkmsGetTlsCert) | Scriptable  | Request | Converts incoming JWK set to PEM encoded TLS client certificate and key |
+| [JwkmsGetTlsCert](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#JwkmsGetTlsCert) | Scriptable  | Request | Converts the incoming JWK set to PEM encoded TLS client certificate and key |
 
 ### 75 - JWK Set Service for Test JWT Issuer
 
