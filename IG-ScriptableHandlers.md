@@ -21,13 +21,13 @@ This handler returns an error if the CertificateThumbprintFilter fails to extrac
 
 ## Payments
 
-The following handlers are also used for Payments but are defined elsewhere on this page:
+The following handler is also used for Payments but is defined elsewhere on this page:
 
 * [ReturnTeapotError](#ReturnTeapotError)
 
 ## Token endpoint
 
-The following handlers are also used for the Token endpoint but are defined elsewhere on this page:
+The following handler is also used for the Token endpoint but is defined elsewhere on this page:
 
 * [ReturnTeapotError](#ReturnTeapotError)
 
