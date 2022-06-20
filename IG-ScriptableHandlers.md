@@ -82,4 +82,4 @@ This handler signs claims using the signing key from the incoming JWK set.
 This handler sets the content type for the JWT to text/plain.
 
 * Handler source: [SetContentTypeToPlainText.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/SetContentTypeToPlainText.groovy)
-* Process type: **RESPONSE**
+* Process type: **REQUEST**
