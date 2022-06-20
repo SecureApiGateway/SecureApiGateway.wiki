@@ -67,7 +67,7 @@ This filter verifies the SSA signature; Identity Cloud and AM cannot process non
 
 ## Accounts access
 
-The following filters are also used for Accounts access but are defined elsewhere on this page: 
+The following filter is also used for Accounts access but is defined elsewhere on this page: 
 * [ParseCertificate](#ParseCertificate)
 
 ### AuditConsent 
@@ -194,7 +194,7 @@ This filter adjusts the URL for the downstream resource server.
 
 ## Token endpoint
 
-The following filters are also used for the Token endpoint but are defined elsewhere on this page: 
+The following filter is also used for the Token endpoint but is defined elsewhere on this page: 
 * [ObResponseCheck](#ObResponseCheck)
 
 ### AddCnf
@@ -215,7 +215,7 @@ This filter adds the gateway access token to the downstream request.
 
 ## JWKMS
 
-The following filters are also used for JWKMS but are defined elsewhere on this page: 
+The following filter is also used for JWKMS but is defined elsewhere on this page: 
 * [ParseCertificate](#ParseCertificate)
 
 ### JwkmsBuildSSA
