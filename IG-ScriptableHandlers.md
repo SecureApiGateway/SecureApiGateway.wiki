@@ -4,9 +4,32 @@ These ScriptableHandlers are used in the prebuilt [routes](https://github.com/Se
 
 The prebuilt ScriptableHandlers fall into the following categories:
 
-* [Internal repo](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#Internal-repo)
-* [JWKMS](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#JWKMS)
+* [Accounts access](#Accounts-access)
+* [Payments](#Payments)
+* [Token endpoint](#Token-endpoint)
+* [Internal repo](#Internal-repo)
+* [JWKMS](#JWKMS)
 
+## Accounts access
+
+### ReturnTeapotError
+
+This handler returns an error if the CertificateThumbprintFilter fails to extract the client certificate thumbprint during processing.  
+
+* Handler source: [ReturnTeapotError.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/ReturnTeapotError.groovy)
+* Process type: **REQUEST**
+
+## Payments
+
+The following handlers are also used for Payments but are defined elsewhere on this page:
+
+* [ReturnTeapotError](#ReturnTeapotError)
+
+## Token endpoint
+
+The following handlers are also used for the Token endpoint but are defined elsewhere on this page:
+
+* [ReturnTeapotError](#ReturnTeapotError)
 
 ## Internal repo
 
@@ -35,7 +58,7 @@ This handler fetches user information from Identity Cloud or IDM.
 
 ### JwkmsGetTlsCert
 
-This handler converts incoming JWK set to PEM encoded TLS client certificate and key.
+This handler converts the incoming JWK set to PEM encoded TLS client certificate and key.
 
 * Handler source: [JwkmsGetTlsCert.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/JwkmsGetTlsCert.groovy)
 * Process type: **REQUEST**
@@ -53,3 +76,10 @@ This handler signs claims using the signing key from the incoming JWK set.
 
 * Handler source: [JwkmsSignClientClaims.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/JwkmsSignClientClaims.groovy)
 * Process type: **REQUEST**
+
+### SetContentTypeToPlainText
+
+This handler sets the content type for the JWT to text/plain.
+
+* Handler source: [SetContentTypeToPlainText.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/SetContentTypeToPlainText.groovy)
+* Process type: **RESPONSE**
