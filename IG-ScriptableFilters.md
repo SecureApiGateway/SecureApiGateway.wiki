@@ -137,8 +137,8 @@ This filter adds a detached signature to the response.
 
 ### EncodeInitiation
 
-This filter encodes the payment request for safe transmission to the policy engine.
-* Filter source: N/A (defined in the route)
+This filter base64 encodes the payment request for safe transmission to the policy engine.
+* Filter source: [EncodeInitiation.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/blob/master/config/7.0/obdemo-bank/ig/scripts/groovy/EncodeInitiation.groovy)
 * Process type: **REQUEST**
 * Filter processing:
     * ??
