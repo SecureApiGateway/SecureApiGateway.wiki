@@ -75,13 +75,13 @@ The team members and contributors will work following the same review process an
 ## Read/Write API development cycle
 This cycle describes the `subtasks` identified to achieve the implementation of a read/write API specification.
 - Create managed object consent in IDM, the managed objects lives in [securebanking-openbanking-uk-fidc-initializer](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-fidc-initializer/tree/master/config/defaults/secure-open-banking/managed-objects)
-- Create an IG route to support the consent/intent. Repository: [securebanking-openbanking-demo](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo)
+- Create an IG route to support the consent/intent. Repository: [securebanking-openbanking-uk-gateway](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway)
 - Implementation on RCS backend to manage the consent/intent details consumed by RCS-ui. Repository: [securebanking-openbanking-uk-rcs](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-rcs)
 - Add implementation on RCS-ui to present the consent/intent details to the user. Repository: [securebanking-ui](https://github.com/SecureBankingAccessToolkit/securebanking-ui)
 - Implementation on RCS backend to manage the consent/intent decision submission from RCS-ui. Repository: [securebanking-openbanking-uk-rcs](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-rcs)
 - Add implementation on RCS-ui to support the consent/intent user decision. Repository: [securebanking-ui](https://github.com/SecureBankingAccessToolkit/securebanking-ui)
 - Verify if Read/Write OB Apis has been implemented on RS backend. Repository: [securebanking-openbanking-uk-rs](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-rs)
-- Create an IG route to support request to access a resource. Repository: [securebanking-openbanking-demo](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo)
+- Create an IG route to support request to access a resource. Repository: [securebanking-openbanking-uk-gateway](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway)
 - Upgrade policy evaluation script if necessary. Repository: [securebanking-openbanking-uk-fidc-initializer](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-fidc-initializer/tree/master/config/defaults/secure-open-banking/managed-objects)
 - Update functional tests to cover the consent/intent flow implemented. Repository: [securebanking-openbanking-uk-functional-tests](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-functional-tests)
 - Update functional tests to cover the submission request to access a resource. Repository: [securebanking-openbanking-uk-functional-tests](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-functional-tests)
@@ -101,7 +101,7 @@ It is used in SBAT to:
 
 ### IG Routes development
 Before start working with IG, read the [IG documentation](https://backstage.forgerock.com/docs/ig) to understand properly how works the IG configuration.
-The routes deployed on IG lives [here](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo) in the folder [routes](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-demo/tree/master/config/7.0/obdemo-bank/ig/routes/routes-service).
+The routes deployed on IG lives [here](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway) in the folder [routes](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/tree/master/config/7.0/obdemo-bank/ig/routes/routes-service).
 - Clone the repository in local and open it with your favourite IDE.
 - Create your route with the handler object to process a request and return a response in the folder `config/7.0/obdemo-bank/ig/routes/routes-service`
 - Create your script (if necessary) in the folder `config/7.0/obdemo-bank/ig/scripts/groovy/`
