@@ -429,6 +429,25 @@ The prebuilt routes fall into the following categories:
 | [AuditConsent](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#AuditConsent) | Scriptable           | Request | Prepares the consent audit trail in JSON format |
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/HeaderFilter.html) | OOTB | Request | Adds host header for downstream resource server |
 
+### 48 - Open Banking RS International Payment Funds Confirmation
+* Protected system: Resource Server
+* Resources protected by the route: /pisp/international-payment-consents/.*/funds-confirmation$
+* Filters chain:
+
+| Filter name  | Type  | Applies on | Description |
+| ------------ | ---- | ----------- | ----------  |
+| [AddDetachedSig](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#AddDetachedSig) | Scriptable | Response | Adds a detached signature to the response | 
+| [ObResponseCheck](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ObResponseCheck)             | Scriptable | Response | Ensures the response is compliant with the Open Banking specifications |
+| [ParseCertificate](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ParseCertificate)            | Scriptable  | Request| Extracts the client certificate from the given header name (default header: `ssl-client-cert`) |
+| [CertificateRoleCheck](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#CertificateRoleCheck)  | Scriptable | Request | Ensures the client certificate includes the PISP role |
+| [OAuth2ResourceServerFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/OAuth2ResourceServerFilter.html)  | OOTB | Request | Checks the access token |
+| [UriPathRewriteFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/UriPathRewriteFilter.html) | OOTB | Request | Adjusts URL for downstream resource server |
+| [GetResourceOwnerIdFromConsent](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#GetResourceOwnerIdFromConsent) | Scriptable | Request | Fetches the Open Banking consent from Identity Cloud or IDM to get the resource owner ID |
+| [PolicyEnforcementFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/PolicyEnforcementFilter.html) | OOTB | Request| Checks payment request against authorised consent via Identity Cloud or AM authorization policy |
+| [TranslateDomesticPaymentFundsConfirmationResource](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#TranslateDomesticPaymentFundsConfirmationResource) | Scriptable | Request | Adjusts URL for downstream resource server |
+| [AuditConsent](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#AuditConsent) | Scriptable           | Request | Prepares the consent audit trail in JSON format |
+| [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/HeaderFilter.html) | OOTB | Request | Adds host header for downstream resource server |
+
 ### 50 - Open Banking International Scheduled Payment Consent
 
 * Protected system: Identity Cloud or IDM
