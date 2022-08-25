@@ -2,6 +2,8 @@ This page is kept up to date with information regarding the functionality offere
 
 **Note:** The tags may be found on the repositories and indicate only the functionality provided by the code associated with that tag. These are not release tags, and do not tally with the versions found in the Java Pom files. Because SBAT is still in development the team are using SNAPSHOT project versions to speed up development. So, checking out the Alpha1 version of the securebanking-openbanking-uk-rs project and building it will produce a 1.1.1-SNAPSHOT jar file for example. 
 
+## How Status is reported 
+
 The status is reported in terms of which 'Journeys' are supported. Each sprint the team will work on a new journey which will affect many of the repos and components. For example, support for the _Create Domestic Payment_ journey affects the following repositories;
 * securebanking-openbanking-uk-gateway - contains the IG route definitions that are the entry point for the TPP. This route performs the authentication and authorization around the request. It will do;
     - MTLS certificate checking, 
@@ -13,7 +15,7 @@ The status is reported in terms of which 'Journeys' are supported. Each sprint t
 * securebanking-openbanking-uk-rs - Support must be added in the mock bank to process the request and produce a Domestic Payment Journey
 * securebanking-openbanking-uk-rcs - Support for the Remote Consent Pages to support Create Domestic Payment Consent journey that is necessary to allow the creation of the consent necessary for the successful authorization of the TPP request in this Create Payment Consent journey.
 
-And so it can be seen that each journey will involve most of the repositories that make up the SBAT. 
+And so it can be seen that each journey will involve most of the repositories that make up the SBAT. This means that when we implement a new Journey we will add a new tag to all of the repositories that comprise the SBAT.
 
 * [Dynamic Client Registration](#Dynamic-Client-Registration)
 
