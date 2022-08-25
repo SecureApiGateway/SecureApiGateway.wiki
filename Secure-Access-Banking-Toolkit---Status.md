@@ -10,7 +10,7 @@ The status is reported in terms of which 'Journeys' are supported. Each sprint t
     - Validation of the provided OAuth2 access token (with the FR Platform) 
     - Ensure that the access_token was granted to the ApiClient associated with the MTLS certificate
     - call the ForgeRock Platform to see if the ApiClient roles, access_token scopes and user consent are all sufficient to authorize access to the API.
-  This is not exhaustive. The route will also do validation of headers, interaction ids, idempotency check etc. 
+    - The route will also do validation of headers, interaction ids, idempotency check etc.   
 * securebanking-openbanking-uk-fidc-initialiser - Each journey will require new managed object definitions to be defined in the ForgeRock platform, along with scripted support for the routes in the access management policy to check that the ApiClient has sufficient roles and scopes and that consent has been granted.
 * securebanking-openbanking-uk-rs - Support must be added in the mock bank to process the request and produce a Domestic Payment Journey
 * securebanking-openbanking-uk-rcs - Support for the Remote Consent Pages to support Create Domestic Payment Consent journey that is necessary to allow the creation of the consent necessary for the successful authorization of the TPP request in this Create Payment Consent journey.
