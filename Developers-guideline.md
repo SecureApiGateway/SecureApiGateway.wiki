@@ -101,10 +101,10 @@ It is used in SBAT to:
 
 ### IG Routes development
 Before start working with IG, read the [IG documentation](https://backstage.forgerock.com/docs/ig) to understand properly how works the IG configuration.
-The routes deployed on IG lives [here](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway) in the folder [routes](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/tree/master/config/7.0/obdemo-bank/ig/routes/routes-service).
+The routes deployed on IG lives [here](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway) in the folder [routes](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/tree/master/config/7.1.0/securebanking/ig/routes/routes-service).
 - Clone the repository in local and open it with your favourite IDE.
-- Create your route with the handler object to process a request and return a response in the folder `config/7.0/obdemo-bank/ig/routes/routes-service`
-- Create your script (if necessary) in the folder `config/7.0/obdemo-bank/ig/scripts/groovy/`
+- Create your route with the handler object to process a request and return a response in the folder `config/7.1.0/securebanking/ig/routes/routes-service`
+- Create your script (if necessary) in the folder `config/7.1.0/securebanking/ig/scripts/groovy/`
 
 To test and deploy the route created you have two options:
 
