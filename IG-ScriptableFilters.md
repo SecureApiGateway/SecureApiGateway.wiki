@@ -269,3 +269,13 @@ The script verifies if the current token's grant type is allowed in the allowedG
 * Filter processing:
     * If the grant type value is validated, continue the filter chain
     * If the grant type is not corresponding to the configured one, the filter will return 401 UNAUTHORIZED and interrupt the filter chain.
+
+
+### CalculateResponseElementsInRS
+
+The script sends and asynchronous request to RS backend in order to enrich the consent with the charges and / or exchange rate information, depending on the API, before the request is allowed to proceed to IDM.
+
+* Filter source: [CalculateResponseElementsInRS.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/CalculateResponseElementsInRS.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * For each consent API the filter identifies the resource and accesses the right RS API in order to calculate the elements needed in the consent - charges and / or exchange rate information.
