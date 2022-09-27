@@ -258,3 +258,14 @@ The script validates if the current request entity contains a valid value for th
 This filter gets the intent id from the access token claims found on the oauth2 context and saves it on the attributes context.
 * Filter source: [JWKSProxyProcessRequest.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/SaveIntentIdOnAttributesContext.groovy)
 * Process type: **REQUEST**
+
+
+### Grant Type Verifier
+
+The script verifies if the current token's grant type is allowed in the allowedGrantType field.
+
+* Filter source: [GrantTypeVerifier.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/GrantTypeVerifier.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * If the grant type value is validated, continue the filter chain
+    * If the grant type is not corresponding to the configured one, the filter will return 401 UNAUTHORIZED and interrupt the filter chain.
