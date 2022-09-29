@@ -582,7 +582,7 @@ The prebuilt routes fall into the following categories:
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/HeaderFilter.html) | OOTB | Request | Adds host header for downstream resource server |
 | [ClientCredentialsOAuth2ClientFilter](https://backstage.forgerock.com/docs/ig/7.1/reference/ClientCredentialsOAuth2ClientFilter.html) | OOTB | Request | Adds the access token to the Identity Cloud or IDM request |
 
-### 52 - Open Banking International Standing Orders Access
+### 56 - Open Banking International Standing Orders Access
 
 * Protected system: Resource Server
 * Resources protected by the route: `/pisp/international-standing-orders`
