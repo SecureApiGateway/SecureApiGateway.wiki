@@ -279,3 +279,26 @@ The script sends and asynchronous request to RS backend in order to enrich the c
 * Process type: **REQUEST**
 * Filter processing:
     * For each consent API the filter identifies the resource and accesses the right RS API in order to calculate the elements needed in the consent - charges and / or exchange rate information.
+
+
+### Validate File Consent
+
+The script sends and asynchronous request to RS backend in order to validate the file payment file content.
+
+* Filter source: [ValidateFileConsent.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/ValidateFileConsent.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * A request is sent to RS /backoffice/version/file-payment-consent API in order to determine if the file is valid
+    * If the status returned by the backoffice API is OK the filter chain is allowed to continue
+    * If the status returned by the backoffice API is not OK the filter chain is interrupted with a 400 BAD REQUEST response.
+
+### Patch File Consent
+
+The script sends and asynchronous request to RS backend in order to validate the file payment file content.
+
+* Filter source: [PatchFileConsent.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/PatchFileConsent.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * A request containing the current request payload (the file content) is sent to IDM, to patch the consent with the content of the file payment. The request also contains a status update
+    * If the status returned by the IDM patch request is OK the filter chain is interrupted with a 200 OK status
+    * If the status returned by the IDM patch request is not OK the filter chain is interrupted with a 400 BAD REQUEST response.
