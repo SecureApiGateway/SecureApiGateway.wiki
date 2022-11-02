@@ -1,8 +1,8 @@
 Deployment covers the following components:
 * [Identity Gateway (IG)](Identity-Gateway)
 * [Identity Platform](Identity-Platform)
-* [Remote consent service (RCS)](Remote-consent-service-RCS)
-* [Resource server (RS)](Resource-server-RS)
+* [Remote consent service (RCS)](Remote-consent-service-(RCS))
+* [Resource server (RS)](Resource-server-(RS))
 * [Spring Config Server](Spring-Config-Server)
 * [Certificates and Trusted CA Certificates](Certificates-and-Trusted-CA-Certificates)
 
