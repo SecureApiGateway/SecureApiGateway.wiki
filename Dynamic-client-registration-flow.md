@@ -1,5 +1,3 @@
-[All Sequence Diagrams](Open-Banking-sequence-diagrams)
-
 The sequence of events for TPP onboarding is as follows
 
 ![Dynamic Client Registration](images/dcr.png)
