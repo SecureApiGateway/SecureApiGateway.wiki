@@ -6,7 +6,7 @@
             * [Standards](Standards)
         * [Repositories Overview](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/Repositories-Overview)
         * [Architecture](Architecture)
-        * [Components Overview](Components)
+        * [Components](Components)
             * [IG Routes](IG-Routes)
             * [IG ScriptableFilters](IG-ScriptableFilters)
             * [IG ScriptableHandlers](IG-ScriptableHandlers)
