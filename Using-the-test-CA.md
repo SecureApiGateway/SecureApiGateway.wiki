@@ -1,10 +1,10 @@
 The steps involved to use the test CA  are:
-1. Generate TPP certificates and keys
-2. Convert JWK set to PEM encoded TLS certificate and key
-3. Create a Signed Software Statement (SSA)
-4. Create a signed JWT 
+1. [Generate TPP certificates and keys](#step-1-generate-tpp-certificates-and-keys)
+2. [Convert JWK set to PEM encoded TLS certificate and key](#step-2-convert-jwk-set-to-pem-encoded-tls-certificate-and-key)
+3. [Create a Signed Software Statement (SSA)](#step-3-create-a-signed-software-statement-ssa)
+4. [Create a signed JWT](#step-4-create-a-signed-jwt)
 
-A worked example is included below.
+A worked [example](#example) is included below.
 
 ### Step 1: Generate TPP certificates and keys
 
