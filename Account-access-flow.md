@@ -1,5 +1,3 @@
-[All Sequence Diagrams](Open-Banking-sequence-diagrams)
-
 The following describes the sequence of events for the Open Banking Account Access flow.
 
 ![Account Access](images/aa.png)
