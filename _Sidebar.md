@@ -1,4 +1,5 @@
 * [SBAT Documentation](.)
+    * [SBAT Implementation Status](SBAT-Implementation-Status)
     * [Understanding SBAT](Understanding-SBAT)
         * [What is SBAT?](What-is-SBAT%3F)
             * [Supported Use Cases](Supported-Use-Cases)
