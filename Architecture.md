@@ -22,7 +22,7 @@ See [Components](Components) for further information about these individual comp
 
 ### The Green box
 This box represents the ForgeRock Identity Platform, which provides the authentication and authorization necessary to protect the secure API.
-This can either be [ForgeRock Identity Cloud](https://www.forgerock.com/platform/identity-cloud) or your own deployment of the [Identity Platform](https://www.forgerock.com/identity-and-access-management-platform) using [ForgeOps](https://backstage.forgerock.com/docs/forgeops/7.1/index.html).
+This can either be [ForgeRock Identity Cloud](https://www.forgerock.com/platform/identity-cloud) or your own deployment of the [Identity Platform](https://www.forgerock.com/identity-and-access-management-platform) using [ForgeOps](https://backstage.forgerock.com/docs/forgeops/7.2/index.html).
 
 The SBAT provides the configuration necessary for the ForgeRock Identity Platform.
 
