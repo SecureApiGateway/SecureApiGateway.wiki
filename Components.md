@@ -29,7 +29,7 @@ SBAT includes a RCS, which provides the complex consent UI and backend for end u
 
 This service corresponds to the Bank Consent UI and Remote Consent Service components in the [Deployment Architecture](Architecture#Deployment-Architecture) diagram.
 
-See [Remote consent service (RCS)](Remote-consent-service-RCS) for further information on deploying this component.
+See [Remote consent service (RCS)](Remote-consent-service-(RCS)) for further information on deploying this component.
 
 ## Resource server (RS)
 
@@ -45,7 +45,7 @@ This RS is for testing purposes only. In a Production system, you would not depl
 
 This test RS corresponds to the Bank Simulation component in the [Deployment Architecture](Architecture#Deployment-Architecture) diagram. 
 
-See [Resource server (RS)](Resource-server-RS) for further information on deploying this component.
+See [Resource server (RS)](Resource-server-(RS)) for further information on deploying this component.
 
 ### Bank client
 
@@ -59,7 +59,7 @@ By the time the Bank client is called, the SBAT will have dealt with the followi
 * Creation and approval of the resource owner's consent.
 * Ensuring consent has been given when the resource access request is made.
 
-See [Resource server (RS)](Resource-server-RS) for further information on implementing this client.
+See [Resource server (RS)](Resource-server-(RS)) for further information on implementing this client.
 
 ## Configuration service
 
