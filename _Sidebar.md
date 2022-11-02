@@ -10,7 +10,6 @@
             * [IG Routes](IG-Routes)
             * [IG ScriptableFilters](IG-ScriptableFilters)
             * [IG ScriptableHandlers](IG-ScriptableHandlers)
-            * [Test Certificate Authority](Test-Certificate-Authority)
         * [Open Banking Flows](Open-Banking-Flows)
             * [Dynamic client registration flow](Dynamic-client-registration-flow)
             * [Account access flow](Account-access-flow)
@@ -31,6 +30,7 @@
         * [Spring Config Server](Spring-Config-Server)
         * [Certificates and Trusted CA Certificates](Certificates-and-Trusted-CA-Certificates)
     * [Testing](Testing)
+        * [Test Certificate Authority](Test-Certificate-Authority)
     * [Troubleshooting](Troubleshooting)
 
 * Project Management
