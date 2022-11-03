@@ -4,22 +4,9 @@ These ScriptableHandlers are used in the prebuilt [routes](https://github.com/Se
 
 The prebuilt ScriptableHandlers fall into the following categories:
 
-* [Payments](#Payments)
-* [Token endpoint](#Token-endpoint)
 * [Internal repo](#Internal-repo)
 * [JWKMS](#JWKMS)
 
-## Payments
-
-The following handler is also used for Payments but is defined elsewhere on this page:
-
-* [ReturnTeapotError](#ReturnTeapotError)
-
-## Token endpoint
-
-The following handler is also used for the Token endpoint but is defined elsewhere on this page:
-
-* [ReturnTeapotError](#ReturnTeapotError)
 
 ## Internal repo
 
