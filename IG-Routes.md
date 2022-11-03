@@ -50,7 +50,7 @@ The prebuilt routes fall into the following categories:
 
 ## Dynamic client registration
 
-### 03 - Open Banking Register TPP
+### 03 - Open Banking DCR - Dynamic Client Registration
 
 * Protected system: Identity Cloud or AM
 * Resources protected by the route: `/register`
@@ -81,16 +81,11 @@ The prebuilt routes fall into the following categories:
 | [CertificateRoleCheck](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#CertificateRoleCheck)   | Scriptable | Request    | Ensures the client certificate includes the AISP role                                          |
 | [CertificateThumbprintFilter](https://backstage.forg<br/>erock.com/docs/ig/7.2/reference/CertificateThumbprintFilter.html)                        | OOTB       | Request    | Extracts the client certificate thumbprint for use in certificate bound access tokens          |
 | [OAuth2ResourceServerFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/OAuth2ResourceServerFilter.html)                               | OOTB       | Request    | Checks the access token                                                                        |
-| [ProcessAccountConsent](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ProcessAccountConsent) | Scriptable | Request    | Prepares account consent for Identity Cloud or IDM                                             |
+| [Grant Type Verifier](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#grant-type-verifier) | Scriptable | Request | Checks that the grant type for the access token is an allowed grant type. |
+| [ProcessAccountConsent](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ProcessAccountConsent) | Scriptable | Request | Prepares account consent for Identity Cloud or IDM                                             |
 | [AuditConsent](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#AuditConsent)                   | Scriptable | Request    | Prepares the consent audit trail in JSON format                                                |
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/HeaderFilter.html)                                                           | OOTB       | Request    | Adds host header for downstream Identity Cloud or IDM                                          |
 | [ClientCredentialsOAuth2ClientFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/ClientCredentialsOAuth2ClientFilter.html)             | OOTB       | Request    | Adds the access token to the Identity Cloud or IDM request                                     |
-
-* Associated handlers:
-
-| Handler name                                                                                                                               | Type       | Applies on | Description                                                                                                              |
-|--------------------------------------------------------------------------------------------------------------------------------------------|------------|------------|--------------------------------------------------------------------------------------------------------------------------|
-| [ReturnTeapotError](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#ReturnTeapotError) | Scriptable | Request    | Returns an error if the CertificateThumbprintFilter fails to extract the client certificate thumbprint during processing |
 
 ### 11 - Open Banking Account Access
 
@@ -104,7 +99,9 @@ The prebuilt routes fall into the following categories:
 | [ParseCertificate](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ParseCertificate)                   | Scriptable | Request    | Extracts the client certificate from the given header name (default header: `ssl-client-cert`) |
 | [CertificateRoleCheck](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#CertificateRoleCheck)           | Scriptable | Request    | Ensures the client certificate includes the AISP role                                          |
 | [UriPathRewriteFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/UriPathRewriteFilter.html)                                                   | OOTB       | Request    | Adjusts URL for downstream resource server                                                     |
+| [CertificateThumbprintFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/CertificateThumbprintFilter.html)                                             | OOTB       | Request    | Extracts the client certificate thumbprint for use in certificate bound access tokens |
 | [OAuth2ResourceServerFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/OAuth2ResourceServerFilter.html)                                       | OOTB       | Request    | Checks the access token                                                                        |
+| [Grant Type Verifier](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#grant-type-verifier)                     | Scriptable | Request    | Checks the access token grant type to be according to the configured value |
 | [PolicyEnforcementFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/PolicyEnforcementFilter.html)                                             | OOTB       | Request    | Checks consent is authorised via Identity Cloud or AM authorization policy                     |
 | [TranslateAccountsResource](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#TranslateAccountsResource) | Scriptable | Request    | Check permissions and accounts in authorization response from Identity Cloud or AM             |
 | [AuditConsent](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#AuditConsent)                           | Scriptable | Request    | Prepares the consent audit trail in JSON format                                                |
@@ -179,12 +176,6 @@ The prebuilt routes fall into the following categories:
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/HeaderFilter.html)                                                           | OOTB       | Request    | Adds host header for downstream resource server                                                                                                               |
 | [ClientCredentialsOAuth2ClientFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/ClientCredentialsOAuth2ClientFilter.html)             | OOTB       | Request    | Adds the access token to the Identity Cloud or IDM request                                                                                                    |
 
-* Associated handlers:
-
-| Handler name                                                                                                                               | Type       | Applies on | Description                                                                                                              |
-|--------------------------------------------------------------------------------------------------------------------------------------------|------------|------------|--------------------------------------------------------------------------------------------------------------------------|
-| [ReturnTeapotError](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#ReturnTeapotError) | Scriptable | Request    | Returns an error if the CertificateThumbprintFilter fails to extract the client certificate thumbprint during processing |
-
 ### 32 - Open Banking Domestic Payment Submission
 * Protected system: Resource Server
 * Resources protected by the route: `/pisp/domestic-payments$`
@@ -242,12 +233,6 @@ The prebuilt routes fall into the following categories:
 | [AuditConsent](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#AuditConsent)                   | Scriptable | Request    | Prepares the consent audit trail in JSON format                                                                                                               |
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/HeaderFilter.html)                                                           | OOTB       | Request    | Adds host header for downstream resource server                                                                                                               |
 | [ClientCredentialsOAuth2ClientFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/ClientCredentialsOAuth2ClientFilter.html)             | OOTB       | Request    | Adds the access token to the Identity Cloud or IDM request                                                                                                    |
-
-* Associated handlers:
-
-| Handler name                                                                                                                               | Type       | Applies on | Description                                                                                                              |
-|--------------------------------------------------------------------------------------------------------------------------------------------|------------|------------|--------------------------------------------------------------------------------------------------------------------------|
-| [ReturnTeapotError](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#ReturnTeapotError) | Scriptable | Request    | Returns an error if the CertificateThumbprintFilter fails to extract the client certificate thumbprint during processing |
 
 ### 36 - Open Banking Domestic Scheduled Payment Submission
 * Protected system: Resource Server
@@ -308,13 +293,6 @@ The prebuilt routes fall into the following categories:
 | [AuditConsent](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#AuditConsent)                   | Scriptable | Request    | Prepares the consent audit trail in JSON format                                                                                                               |
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/HeaderFilter.html)                                                           | OOTB       | Request    | Adds host header for downstream resource server                                                                                                               |
 | [ClientCredentialsOAuth2ClientFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/ClientCredentialsOAuth2ClientFilter.html)             | OOTB       | Request    | Adds the access token to the Identity Cloud or IDM request                                                                                                    |
-
-* Associated handlers:
-
-| Handler name                                                                                                                               | Type       | Applies on | Description                                                                                                              |
-|--------------------------------------------------------------------------------------------------------------------------------------------|------------|------------|--------------------------------------------------------------------------------------------------------------------------|
-| [ReturnTeapotError](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#ReturnTeapotError) | Scriptable | Request    | Returns an error if the CertificateThumbprintFilter fails to extract the client certificate thumbprint during processing |
-
 
 ### 41 - Open Banking Domestic Standing Order Submission
 * Protected system: Resource Server
@@ -377,12 +355,6 @@ The prebuilt routes fall into the following categories:
 | [AuditConsent](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#AuditConsent)                   | Scriptable | Request    | Prepares the consent audit trail in JSON format                                                                                                               |
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/HeaderFilter.html)                                                           | OOTB       | Request    | Adds host header for downstream resource server                                                                                                               |
 | [ClientCredentialsOAuth2ClientFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/ClientCredentialsOAuth2ClientFilter.html)             | OOTB       | Request    | Adds the access token to the Identity Cloud or IDM request                                                                                                    |
-
-* Associated handlers:
-
-| Handler name                                                                                                                               | Type       | Applies on | Description                                                                                                              |
-|--------------------------------------------------------------------------------------------------------------------------------------------|------------|------------|--------------------------------------------------------------------------------------------------------------------------|
-| [ReturnTeapotError](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#ReturnTeapotError) | Scriptable | Request    | Returns an error if the CertificateThumbprintFilter fails to extract the client certificate thumbprint during processing |
 
 ### 46 - Open Banking International Payment Submission
 * Protected system: Resource Server
@@ -464,12 +436,6 @@ The prebuilt routes fall into the following categories:
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/HeaderFilter.html)                                                           | OOTB       | Request    | Adds host header for downstream resource server                                                                                                               |
 | [ClientCredentialsOAuth2ClientFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/ClientCredentialsOAuth2ClientFilter.html)             | OOTB       | Request    | Adds the access token to the Identity Cloud or IDM request                                                                                                    |
 
-* Associated handlers:
-
-| Handler name                                                                                                                               | Type       | Applies on | Description                                                                                                              |
-|--------------------------------------------------------------------------------------------------------------------------------------------|------------|------------|--------------------------------------------------------------------------------------------------------------------------|
-| [ReturnTeapotError](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#ReturnTeapotError) | Scriptable | Request    | Returns an error if the CertificateThumbprintFilter fails to extract the client certificate thumbprint during processing |
-
 
 ### 51 - Open Banking International Scheduled Payment Submission
 * Protected system: Resource Server
@@ -548,12 +514,6 @@ The prebuilt routes fall into the following categories:
 | [ClientCredentialsOAuth2ClientFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/ClientCredentialsOAuth2ClientFilter.html)                 | OOTB       | Request    | Adds the gateway access token to the request (custom AT modification script checks access token to enforce route via IG) |
 | [AddGatewayAuthorization](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#AddGatewayAuthorization) | Scriptable | Request    | Adds gateway access token to downstream request                                                                          |
 
-* Associated handlers:
-
-| Handler name                                                                                                                               | Type       | Applies on | Description                                                                                                              |
-|--------------------------------------------------------------------------------------------------------------------------------------------|------------|------------|--------------------------------------------------------------------------------------------------------------------------|
-| [ReturnTeapotError](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers#ReturnTeapotError) | Scriptable | Request    | Returns an error if the CertificateThumbprintFilter fails to extract the client certificate thumbprint during processing |
-
 ### 55 - Open Banking International Standing Order Consent
 
 * Protected system: Identity Cloud or IDM
@@ -568,7 +528,7 @@ The prebuilt routes fall into the following categories:
 | [CertificateRoleCheck](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#CertificateRoleCheck)                   | Scriptable | Request    | Ensures the client certificate includes the PISP role                                                                                                         |
 | [CertificateThumbprintFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/CertificateThumbprintFilter.html)                                             | OOTB       | Request    | Extracts the client certificate thumbprint for use in certificate bound access tokens                                                                         |
 | [OAuth2ResourceServerFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/OAuth2ResourceServerFilter.html)                                               | OOTB       | Request    | Checks the access token                                                                                                                                       |
-| [Grant Type Verifier](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#grant-type-verifier)                     | Scriptable | Request    | Checks the access token grant type to be according to the configured value                                                                                    |
+| [Grant Type Verifier](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#grant-type-verifier)                     | Scriptable | Request    | Checks the access token grant type to be according to the configured value |
 | [ProcessDetachedSig](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ProcessDetachedSig)                       | Scriptable | Request    | Checks incoming detached signature and saves to the route state. If the detached signature is for an unencoded payload, validation is also performed          | 
 | [CalculateResponseElementsInRS](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#calculateresponseelementsinrs) | Scriptable | Request    | Makes a call to RS CalculateElements controller to enrich the consent object with charges and / or exchange rate information                                  | 
 | [ProcessPaymentConsent](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#ProcessPaymentConsent)                 | Scriptable | Request    | Prepares the request for Identity Cloud or IDM depending on the request method. On POST, it will prepare the create operation and on GET, the query operation |
