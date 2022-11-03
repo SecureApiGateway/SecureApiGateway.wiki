@@ -88,6 +88,13 @@ This filter ensures the client certificate includes the required AISP or PISP ro
     * If there are no roles found on the client certificate, a bad request error is thrown
     * If the configured role doesn't match the ones from the client certificate, a forbidden error is thrown
 
+### Grant Type Verifier
+This filter checks that the grant type for the access token is an allowed grant type.
+* Filter source: [GrantTypeVerifier.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/GrantTypeVerifier.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
+
 ### ObResponseCheck
 This filter checks for an Open Banking compliant header and adds one if it's missing, and also ensures the response is compliant. Also used for Payments and Token endpoint.
 
