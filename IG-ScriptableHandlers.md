@@ -4,20 +4,10 @@ These ScriptableHandlers are used in the prebuilt [routes](https://github.com/Se
 
 The prebuilt ScriptableHandlers fall into the following categories:
 
-* [Accounts access](#Accounts-access)
 * [Payments](#Payments)
 * [Token endpoint](#Token-endpoint)
 * [Internal repo](#Internal-repo)
 * [JWKMS](#JWKMS)
-
-## Accounts access
-
-### ReturnTeapotError
-
-This handler returns an error if the CertificateThumbprintFilter fails to extract the client certificate thumbprint during processing.  
-
-* Handler source: [ReturnTeapotError.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/ReturnTeapotError.groovy)
-* Process type: **REQUEST**
 
 ## Payments
 
