@@ -89,11 +89,14 @@ This filter ensures the client certificate includes the required AISP or PISP ro
     * If the configured role doesn't match the ones from the client certificate, a forbidden error is thrown
 
 ### Grant Type Verifier
-This filter checks that the grant type for the access token is an allowed grant type.
+
+The filter verifies that the current access token's grant type is allowed in the allowedGrantType field.
+
 * Filter source: [GrantTypeVerifier.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/GrantTypeVerifier.groovy)
 * Process type: **REQUEST**
 * Filter processing:
-    * ??
+    * If the grant type value is validated, continue the filter chain
+    * If the grant type is not corresponding to the configured one, the filter will return 401 UNAUTHORIZED and interrupt the filter chain.
 
 ### ObResponseCheck
 This filter checks for an Open Banking compliant header and adds one if it's missing, and also ensures the response is compliant. Also used for Payments and Token endpoint.
@@ -223,6 +226,7 @@ This filter adds the gateway access token to the downstream request.
 ## JWKMS
 
 The following filter is also used for JWKMS but is defined elsewhere on this page: 
+* [Grant Type Verifier](#grant-type-verifier) 
 * [ParseCertificate](#ParseCertificate)
 
 ### JwkmsBuildSSA
@@ -265,17 +269,6 @@ The script validates if the current request entity contains a valid value for th
 This filter gets the intent id from the access token claims found on the oauth2 context and saves it on the attributes context.
 * Filter source: [JWKSProxyProcessRequest.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/SaveIntentIdOnAttributesContext.groovy)
 * Process type: **REQUEST**
-
-
-### Grant Type Verifier
-
-The script verifies if the current token's grant type is allowed in the allowedGrantType field.
-
-* Filter source: [GrantTypeVerifier.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/GrantTypeVerifier.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * If the grant type value is validated, continue the filter chain
-    * If the grant type is not corresponding to the configured one, the filter will return 401 UNAUTHORIZED and interrupt the filter chain.
 
 
 ### CalculateResponseElementsInRS
