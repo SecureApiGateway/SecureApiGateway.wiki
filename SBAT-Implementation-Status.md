@@ -21,77 +21,77 @@ And so it can be seen that each journey will involve most of the repositories th
 
 # Dynamic Client Registration
 
-| Version    | Tag       |
-| ---------- | --------- |
-| 3.2        | Alpha1    |
-| 3.3        | Not Implemented (No CIBA) |
+| Version | Tag                       | Tag                       |
+|---------|---------------------------|---------------------------|
+| 3.2     | Alpha1                    | Alpha2                    |
+| 3.3     | Not Implemented (No CIBA) | Not Implemented (No CIBA) |
 
 # Open Banking APIs 
 
 ## Accounts and Transactions APIs
 
-| Open Banking API  | Tag       |
-| ----------------- | --------- |
-| Account Consents  | Alpha1    |
-| Accounts          | Alpha1    |
-| Balances          | Alpha1    |
-| Transactions      | Alpha1    |
-| Beneficiaries     | Alpha1    |
-| Direct Debits     | Alpha1    |
-| Standing Orders   | Alpha1    |
-| Products          | Alpha1    |
-| Offers            | Alpha1    |
-| Parties           | Alpha1    |
-| Scheduled Payments | Alpha1   |
-| Statements        | Alpha1    |
+| Open Banking API   | Tag    | Tag    |
+|--------------------|--------|--------|
+| Account Consents   | Alpha1 | Alpha2 |
+| Accounts           | Alpha1 | Alpha2 |
+| Balances           | Alpha1 | Alpha2 |
+| Transactions       | Alpha1 | Alpha2 |
+| Beneficiaries      | Alpha1 | Alpha2 |
+| Direct Debits      | Alpha1 | Alpha2 |
+| Standing Orders    | Alpha1 | Alpha2 |
+| Products           | Alpha1 | Alpha2 |
+| Offers             | Alpha1 | Alpha2 |
+| Parties            | Alpha1 | Alpha2 |
+| Scheduled Payments | Alpha1 | Alpha2 |
+| Statements         | Alpha1 | Alpha2 |
 
 ## Payments Initiation APIs
 
-| Open Banking API           | Tag       |
-| -------------------------- | --------- |
-| Domestic Payment Consents  | Alpha1    |
-| Domestic Payments          | Alpha1    |
-| Domestic Scheduled Payment Consents | Alpha1 |
-| Domestic Scheduled Payment | Alpha1   | 
-| Domestic Standing Order Consents | Alpha1  |
-| Domestic Standing Order    | Alpha1    |
-| International Payment Consents | Not Implemented |
-| International Payment      | Not Implemented   |
-| International Scheduled Payment Consents | Not Implemented |
-| International Scheduled Payment | Not Implemented |
-| International Standing Order Consents   | Not Implemented |
-| International Standing Order | Not Implemented |
-| File Payment Consents        | Not Implemented |
-| File Payments                | Not Implemented |
+| Open Banking API                         | Tag             | Tag    |
+|------------------------------------------|-----------------|--------|
+| Domestic Payment Consents                | Alpha1          | Alpha2 |
+| Domestic Payments                        | Alpha1          | Alpha2 |
+| Domestic Scheduled Payment Consents      | Alpha1          | Alpha2 |
+| Domestic Scheduled Payment               | Alpha1          | Alpha2 | 
+| Domestic Standing Order Consents         | Alpha1          | Alpha2 |
+| Domestic Standing Order                  | Alpha1          | Alpha2 |
+| International Payment Consents           | Not Implemented | Alpha2 |
+| International Payment                    | Not Implemented | Alpha2 |
+| International Scheduled Payment Consents | Not Implemented | Alpha2 |
+| International Scheduled Payment          | Not Implemented | Alpha2 |
+| International Standing Order Consents    | Not Implemented | Alpha2 |
+| International Standing Order             | Not Implemented | Alpha2 |
+| File Payment Consents                    | Not Implemented | Alpha2 |
+| File Payments                            | Not Implemented | Alpha2 |
 
 ## Funds Conformation API
 
-| Open Banking API           | Tag       |
-| -------------------------- | --------- |
+| Open Banking API           | Tag             |
+|----------------------------|-----------------|
 | Funds Conformation Consent | Not Implemented |
 | Funds Conformation         | Not Implemented |
 
 ## Variable Recurring Payments
 
-| Open Banking API           | Tag       |
-| -------------------------- | --------- |
-| Domestic VRP Payments Consents  | Not Implemented |
-| Domestic VRP Payments      | Not Implemented  |
+| Open Banking API               | Tag             |
+|--------------------------------|-----------------|
+| Domestic VRP Payments Consents | Not Implemented |
+| Domestic VRP Payments          | Not Implemented |
 
 ## Event Notification API
 
-| Open Banking API           | Tag       |
-| -------------------------- | --------- |
+| Open Banking API                | Tag             |
+|---------------------------------|-----------------|
 | Event Notification Subscription | Not Implemented |
-| Callback URL API           | Not Implemented   |
-| Realtime Event Notifications | Not Implemented |
-| Aggregated Polling API     | Not Implemented   |
+| Callback URL API                | Not Implemented |
+| Realtime Event Notifications    | Not Implemented |
+| Aggregated Polling API          | Not Implemented |
 
 # Security Profiles
 
-| Profile   | Status          |
-| --------- | --------------- |
-| FAPI      | In Progress     |
-| CIBA      | Not Implemented |
+| Profile | Status          |
+|---------|-----------------|
+| FAPI    | In Progress     |
+| CIBA    | Not Implemented |
 
 
