@@ -1,17 +1,8 @@
-The prebuilt ScriptableFilters for IG are located in the [securebanking-openbanking-uk-gateway](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway) repository. You can access them by navigating to config > 7.1.0 > securebanking > ig > scripts > groovy.
+The prebuilt ScriptableFilters and ScriptableHandlers for IG are located in the [securebanking-openbanking-uk-gateway](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway) repository. You can access them by navigating to config > 7.1.0 > securebanking > ig > scripts > groovy.
 
-These ScriptableFilters are used in the prebuilt [routes](IG-Routes) alongside OOTB filters.
+These ScriptableFilters and ScriptableHandlers are used in the prebuilt [routes](IG-Routes) alongside OOTB filters and handlers.
 
-The prebuilt ScriptableFilters fall into the following categories:
-
-* [Discovery](#Discovery)
-* [Dynamic client registration](#Dynamic-client-registration)
-* [Accounts access](#Accounts-access)
-* [Payments](#Payments)
-* [Token endpoint](#Token-endpoint)
-* [JWKMS](#JWKMS)
-
-## Discovery
+## ScriptableFilters
 
 ### FilterRSUrls
 
@@ -140,7 +131,7 @@ The following filters are also used for Payments but are defined elsewhere on th
 
 ### AddDetachedSig
 
-This filter adds a detached signature to the response.
+This filter adds a detached signature to the HTTP response.
 * Filter source: [AddDetachedSig.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/AddDetachedSig.groovy)
 * Process type: **REQUEST**
 * Filter processing:
@@ -266,11 +257,14 @@ This filter sends an asynchronous request to the RS backend in order to validate
 ## Token endpoint
 
 The following filter is also used for the Token endpoint but is defined elsewhere on this page: 
+* [AddDetachedSig](#AddDetachedSig)
 * [CalculateResponseElementsInRS](#CalculateResponseElementsInRS)
+* [CertificateRoleCheck](#CertificateRoleCheck)
 * [CheckFrequencyValue](#CheckFrequencyValue)
 * [GetResourceOwnerIdFromConsent](#GetResourceOwnerIdFromConsent)
 * [Grant Type Verifier](#Grant-Type-Verifier)
 * [ObResponseCheck](#ObResponseCheck)
+* [ParseCertificate](#ParseCertificate)
 
 ### AddCnf
 
@@ -323,3 +317,5 @@ This filter checks the jwks_uri against a list of authorised jwks hosts.
 This filter gets the intent id from the access token claims found on the oauth2 context and saves it on the attributes context.
 * Filter source: [JWKSProxyProcessRequest.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/SaveIntentIdOnAttributesContext.groovy)
 * Process type: **REQUEST**
+
+## ScriptableHandlers
