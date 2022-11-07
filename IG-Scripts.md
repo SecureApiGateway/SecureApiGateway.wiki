@@ -148,14 +148,6 @@ This filter checks for an Open Banking compliant header and adds one if it's mis
     * Ensures that the response has a FAPI interaction ID header. If the response doesn't already contain the `x-fapi-interaction-id` header, then the filter will generate a random one.
     * Verifies the response status. If the status is in the client or server error response families and the error is not compliant with the Open Banking Specifications, the response body will be modified accordingly.
 
-### ModifyPaymentIntentResponse
-
-This filter modifies the Payment Intent Response.
-* Filter source: [ModifyPaymentIntentResponse.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/ModifyPaymentIntentResponse.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * ??
-
 ### ParseCertificate
 
 This filter retrieves the certificate from the header, processes it and saves it to the `clientCertificate` object. Also used for Accounts access, Payments and JWKMS.
