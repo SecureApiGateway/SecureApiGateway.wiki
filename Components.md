@@ -11,7 +11,7 @@ See [Architecture](Architecture) for further information on how these components
 
 Identity Gateway (IG) acts as the enforcement point for the Open Banking security profile; for both the OAuth 2.0 provider services and Open Banking APIs.
 
-SBAT provides a prebuilt set of [routes](IG-Routes), [ScriptableFilters](IG-ScriptableFilters) and [ScriptableHandlers](IG-ScriptableHandlers) for IG that meet the requirements of the Open Banking specification. It also includes a [test Certificate Authority](Test-Certificate-Authority).
+SBAT provides a prebuilt set of [routes](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-Routes), [ScriptableFilters](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-Scripts/#ScriptableFilters) and [ScriptableHandlers](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-Scripts/#ScriptableHandlers) for IG that meet the requirements of the Open Banking specification. It also includes a [test Certificate Authority](Test-Certificate-Authority).
 
 See [Identity Gateway (IG)](Identity-Gateway) for further information on deploying and configuring this component.
 
