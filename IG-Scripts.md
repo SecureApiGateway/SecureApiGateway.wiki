@@ -1,6 +1,6 @@
 The prebuilt ScriptableFilters and ScriptableHandlers for IG are located in the [securebanking-openbanking-uk-gateway](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway) repository. You can access them by navigating to config > 7.1.0 > securebanking > ig > scripts > groovy.
 
-These ScriptableFilters and ScriptableHandlers are used in the prebuilt [routes](IG-Routes) alongside OOTB filters and handlers.
+These [ScriptableFilters](#ScriptableFilters) and [ScriptableHandlers](#ScriptableHandlers) are used in the prebuilt [routes](IG-Routes) alongside OOTB filters and handlers.
 
 ## ScriptableFilters
 
