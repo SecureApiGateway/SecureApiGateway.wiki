@@ -4,6 +4,91 @@ These ScriptableFilters and ScriptableHandlers are used in the prebuilt [routes]
 
 ## ScriptableFilters
 
+### AddCnf
+
+This filter adds the extracted certificate thumbprint to the token request.
+* Filter source: [AddCnfKey.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/AddCnfKey.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
+
+### AddDetachedSig
+
+This filter adds a detached signature to the HTTP response.
+* Filter source: [AddDetachedSig.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/AddDetachedSig.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
+
+### AddGatewayAuthorization
+
+This filter adds the gateway access token to the downstream request.
+* Filter source: [AddGatewayAuthorization.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/AddGatewayAuthorization.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
+
+### AuditConsent 
+
+This filter prepares the consent audit trail in JSON format. Also used for Payments.
+* Filter source: [AuditConsent.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/AuditConsent.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
+
+### CalculateResponseElementsInRS
+
+The script sends an asynchronous request to the RS backend (CalculateElements controller) in order to enrich the consent with charges and/or exchange rate information, depending on the API, before the request is allowed to proceed to Identity Cloud or IDM.
+
+* Filter source: [CalculateResponseElementsInRS.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/CalculateResponseElementsInRS.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * For each consent API, the filter identifies the resource and accesses the right RS API in order to calculate the elements needed in the consent - charges and/or exchange rate information.
+
+### CertificateRoleCheck
+This filter ensures the client certificate includes the required AISP or PISP role for the current route, configured in the `routeArgRole` parameter. Also used for Payments.
+* Filter source: [CertificateRoleCheck.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/CertificateRoleCheck.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * Retrieves the client certificate from the attributes context - clientCertificate.roles object
+    * If the configured role matches the ones from the client certificate roles, the processing is allowed to continue
+    * If there are no roles found on the client certificate, a bad request error is thrown
+    * If the configured role doesn't match the ones from the client certificate, a forbidden error is thrown
+
+### CheckFrequencyValue
+
+This filter validates if the current request entity contains a valid value for the Frequency field. The Frequency field should be found under this hierarchy in the request JSON payload: Data.Initiation.Frequency
+* Filter source: [CheckFrequencyValue.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/CheckFrequencyValue.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * The filter only applies if the request method is POST
+    * If the frequency value is validated, continue the filter chain
+    * If the frequency value is not found, or the value found doesn't match the defined pattern, the filter will return 403 BAD REQUEST and interrupt the filter chain
+
+### ConsumeThePaymentIntent
+
+This filter changes the payment intent status to Consumed.
+* Filter source: [ConsumeThePaymentIntent.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/ConsumeThePaymentIntent.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
+
+### CreateApiClient
+
+This filter registers the TPP organisation and OAuth 2.0 client in Identity Cloud or IDM.
+* Filter source: [CreateApiClient.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/CreateApiClient.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
+
+### EncodeInitiation
+
+This filter base64 encodes the payment request for safe transmission to the policy engine.
+* Filter source: [EncodeInitiation.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/EncodeInitiation.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
+
 ### FilterRSUrls
 
 This filter converts the RS endpoints to IG protected URLs. 
@@ -12,20 +97,61 @@ This filter converts the RS endpoints to IG protected URLs.
 * Filter processing:
     * ??
 
-### WellKnownFilter
+### GetResourceOwnerIdFromConsent payments
 
-This filter updates the well-known configuration to go via IG.
-* Filter source: [WellKnownFilter.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/WellKnownFilter.groovy)
+This filter fetches the Open Banking consent from Identity Cloud or IDM to get the resource owner ID.
+* Filter source: [GetResourceOwnerIdFromConsent.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/GetResourceOwnerIdFromConsent.groovy)
 * Process type: **REQUEST**
 * Filter processing:
     * ??
 
-## Dynamic client registration
+### Grant Type Verifier
 
-### CreateApiClient
+The filter verifies that the current access token's grant type is allowed in the allowedGrantType field.
 
-This filter registers the TPP organisation and OAuth 2.0 client in Identity Cloud or IDM.
-* Filter source: [CreateApiClient.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/CreateApiClient.groovy)
+* Filter source: [GrantTypeVerifier.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/GrantTypeVerifier.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * If the grant type value is validated, continue the filter chain
+    * If the grant type is not corresponding to the configured one, the filter will return 401 UNAUTHORIZED and interrupt the filter chain.
+
+### JwkmsBuildSSA
+
+This filter creates the SSA payload.
+* Filter source: [JwkmsBuildSSA.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/JwkmsBuildSSA.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
+
+### JwkmsProcessRequest
+
+This filter prepares the JWT payload.
+* Filter source: [JwkmsProcessRCSClaims.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/JwkmsProcessRCSClaims.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
+
+### JWKSProxyProcessRequest
+
+This filter checks the jwks_uri against a list of authorised jwks hosts.
+* Filter source: [JWKSProxyProcessRequest.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/JWKSProxyProcessRequest.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
+
+### ObResponseCheck
+This filter checks for an Open Banking compliant header and adds one if it's missing, and also ensures the response is compliant. Also used for Payments and Token endpoint.
+
+* Filter source: [ObResponseCheck.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/ObResponseCheck.groovy)
+* Process type: **RESPONSE**
+* Filter processing:
+    * Ensures that the response has a FAPI interaction ID header. If the response doesn't already contain the `x-fapi-interaction-id` header, then the filter will generate a random one.
+    * Verifies the response status. If the status is in the client or server error response families and the error is not compliant with the Open Banking Specifications, the response body will be modified accordingly.
+
+### ModifyPaymentIntentResponse
+
+This filter modifies the Payment Intent Response.
+* Filter source: [ModifyPaymentIntentResponse.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/ModifyPaymentIntentResponse.groovy)
 * Process type: **REQUEST**
 * Filter processing:
     * ??
@@ -40,156 +166,7 @@ This filter retrieves the certificate from the header, processes it and saves it
         * If the header is not found, an error response is returned.
         * If the header is found, the value is URL decoded and then initialised as an X.509 certificate. The resulting object is saved to the attributes context under the `clientCertificate` object.
 
-### ProcessRegistration
-
-This filter pre-processes the registration request.
-* Filter source: [ProcessRegistration.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/ProcessRegistration.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * ??
-
-### SSAVerifier
-
-This filter verifies the SSA signature; Identity Cloud and AM cannot process non-conformant Open Banking SSAs.
-* Filter source: [SSAVerifier.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/SSAVerifier.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * ??
-
-## Accounts access
-
-The following filter is also used for Accounts access but is defined elsewhere on this page: 
-* [ParseCertificate](#ParseCertificate)
-
-### AuditConsent 
-
-This filter prepares the consent audit trail in JSON format. Also used for Payments.
-* Filter source: [AuditConsent.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/AuditConsent.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * ??
-
-### CertificateRoleCheck
-This filter ensures the client certificate includes the required AISP or PISP role for the current route, configured in the `routeArgRole` parameter. Also used for Payments.
-* Filter source: [CertificateRoleCheck.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/CertificateRoleCheck.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * Retrieves the client certificate from the attributes context - clientCertificate.roles object
-    * If the configured role matches the ones from the client certificate roles, the processing is allowed to continue
-    * If there are no roles found on the client certificate, a bad request error is thrown
-    * If the configured role doesn't match the ones from the client certificate, a forbidden error is thrown
-
-### Grant Type Verifier
-
-The filter verifies that the current access token's grant type is allowed in the allowedGrantType field.
-
-* Filter source: [GrantTypeVerifier.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/GrantTypeVerifier.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * If the grant type value is validated, continue the filter chain
-    * If the grant type is not corresponding to the configured one, the filter will return 401 UNAUTHORIZED and interrupt the filter chain.
-
-### ObResponseCheck
-This filter checks for an Open Banking compliant header and adds one if it's missing, and also ensures the response is compliant. Also used for Payments and Token endpoint.
-
-* Filter source: [ObResponseCheck.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/ObResponseCheck.groovy)
-* Process type: **RESPONSE**
-* Filter processing:
-    * Ensures that the response has a FAPI interaction ID header. If the response doesn't already contain the `x-fapi-interaction-id` header, then the filter will generate a random one.
-    * Verifies the response status. If the status is in the client or server error response families and the error is not compliant with the Open Banking Specifications, the response body will be modified accordingly.
-
-### ProcessAccountConsent
-
-This filter prepares account consent for Identity Cloud or IDM. 
-* Filter source: [ProcessAccountConsent.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/ProcessAccountConsent.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * ??
-
-### TranslateAccountsResource
-
-This filter checks permissions and accounts in the authorization response from Identity Cloud or AM.
-* Filter source: [TranslateAccountsResource.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/TranslateAccountsResource.groovy)
-* Process type: **REQUEST**
-* Filter processing - As a prerequisite, a successful policy validation must happen before the policyDecision context can be populated:
-    * Reads the list of granted accounts from the policyDecision context.
-    * Reads the list of granted permissions from the policyDecision context:
-        * If granted accounts or granted permissions are not found, an internal server error is thrown.
-        * If granted accounts and permissions are found, the filter creates two lists:
-            * grantedAccounts - all the accounts separated by a comma.
-            * grantedPermissions - all the permissions separated by a comma.
-    * The two resulting lists are added to the headers configured in the filter configuration. By default, the accounts are added to the `x-ob-account-ids` header and the permissions are added to the `x-ob-permissions` header.
-
-## Payments
-
-The following filters are also used for Payments but are defined elsewhere on this page: 
-* [AuditConsent](#AuditConsent)
-* [CertificateRoleCheck](#CertificateRoleCheck)
-* [Grant Type Verifier](#Grant-Type-Verifier)
-* [ObResponseCheck](#ObResponseCheck)
-* [ParseCertificate](#ParseCertificate)
-
-### AddDetachedSig
-
-This filter adds a detached signature to the HTTP response.
-* Filter source: [AddDetachedSig.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/AddDetachedSig.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * ??
-
-### CalculateResponseElementsInRS
-
-The script sends an asynchronous request to the RS backend (CalculateElements controller) in order to enrich the consent with charges and/or exchange rate information, depending on the API, before the request is allowed to proceed to Identity Cloud or IDM.
-
-* Filter source: [CalculateResponseElementsInRS.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/CalculateResponseElementsInRS.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * For each consent API, the filter identifies the resource and accesses the right RS API in order to calculate the elements needed in the consent - charges and/or exchange rate information.
-
-### CheckFrequencyValue
-
-This filter validates if the current request entity contains a valid value for the Frequency field. The Frequency field should be found under this hierarchy in the request JSON payload: Data.Initiation.Frequency
-* Filter source: [CheckFrequencyValue.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/CheckFrequencyValue.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * The filter only applies if the request method is POST
-    * If the frequency value is validated, continue the filter chain
-    * If the frequency value is not found, or the value found doesn't match the defined pattern, the filter will return 403 BAD REQUEST and interrupt the filter chain
-
-
-### ConsumeThePaymentIntent
-
-This filter changes the payment intent status to Consumed.
-* Filter source: [ConsumeThePaymentIntent.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/ConsumeThePaymentIntent.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * ??
-
-### EncodeInitiation
-
-This filter base64 encodes the payment request for safe transmission to the policy engine.
-* Filter source: [EncodeInitiation.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/EncodeInitiation.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * ??
-
-### GetResourceOwnerIdFromConsent payments
-
-This filter fetches the Open Banking consent from Identity Cloud or IDM to get the resource owner ID.
-* Filter source: [GetResourceOwnerIdFromConsent.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/GetResourceOwnerIdFromConsent.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * ??
-
-### ModifyPaymentIntentResponse
-
-This filter modifies the Payment Intent Response.
-* Filter source: [ModifyPaymentIntentResponse.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/ModifyPaymentIntentResponse.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * ??
-
-### Patch File Consent
+### Patch File
 
 This filter sends an asynchronous request to Identity Cloud or IDM to patch a file payment consent with the status AwaitingAuthorisation.
 
@@ -199,6 +176,14 @@ This filter sends an asynchronous request to Identity Cloud or IDM to patch a fi
     * A request containing the current request payload (the file content) is sent to Identity Cloud or IDM, to patch the consent with the status AwaitingAuthorisation
     * If the status returned by the Identity Cloud or IDM patch request is OK, the filter chain is interrupted with a 200 OK status
     * If the status returned by the Identity Cloud or IDM patch request is not OK, the filter chain is interrupted with a 400 BAD REQUEST response
+
+### ProcessAccountConsent
+
+This filter prepares account consent for Identity Cloud or IDM. 
+* Filter source: [ProcessAccountConsent.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/ProcessAccountConsent.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
 
 ### ProcessDetachedSig
 
@@ -216,6 +201,20 @@ This filter prepares the request for Identity Cloud or IDM depending on the requ
 * Filter processing:
     * ??
 
+### ProcessRegistration
+
+This filter pre-processes the registration request.
+* Filter source: [ProcessRegistration.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/ProcessRegistration.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
+
+### SaveIntentIdOnAttributesContext
+
+This filter gets the intent id from the access token claims found on the oauth2 context and saves it on the attributes context.
+* Filter source: [JWKSProxyProcessRequest.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/SaveIntentIdOnAttributesContext.groovy)
+* Process type: **REQUEST**
+
 ### ScheduledPaymentExecutionTimeVerification
 
 This filter validates if the requestedExecutionDateTime parameter in the payload contains a valid date.
@@ -225,6 +224,28 @@ This filter validates if the requestedExecutionDateTime parameter in the payload
     * The filter only applies if the request method is POST
     * If the requestedExecutionDateTime value is validated, continue the filter chain
     * If the requestedExecutionDateTime value is invalid, the filter will return 403 BAD REQUEST and interrupt the filter chain
+
+### SSAVerifier
+
+This filter verifies the SSA signature; Identity Cloud and AM cannot process non-conformant Open Banking SSAs.
+* Filter source: [SSAVerifier.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/SSAVerifier.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
+
+### TranslateAccountsResource
+
+This filter checks permissions and accounts in the authorization response from Identity Cloud or AM.
+* Filter source: [TranslateAccountsResource.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/TranslateAccountsResource.groovy)
+* Process type: **REQUEST**
+* Filter processing - As a prerequisite, a successful policy validation must happen before the policyDecision context can be populated:
+    * Reads the list of granted accounts from the policyDecision context.
+    * Reads the list of granted permissions from the policyDecision context:
+        * If granted accounts or granted permissions are not found, an internal server error is thrown.
+        * If granted accounts and permissions are found, the filter creates two lists:
+            * grantedAccounts - all the accounts separated by a comma.
+            * grantedPermissions - all the permissions separated by a comma.
+    * The two resulting lists are added to the headers configured in the filter configuration. By default, the accounts are added to the `x-ob-account-ids` header and the permissions are added to the `x-ob-permissions` header.
 
 ### TranslateDomesticPaymentFundsConfirmationResource
 
@@ -253,69 +274,62 @@ This filter sends an asynchronous request to the RS backend in order to validate
     * If the status returned by the backoffice API is OK, the filter chain is allowed to continue
     * If the status returned by the backoffice API is not OK, the filter chain is interrupted with a 400 BAD REQUEST response
 
+### WellKnownFilter
 
-## Token endpoint
-
-The following filter is also used for the Token endpoint but is defined elsewhere on this page: 
-* [AddDetachedSig](#AddDetachedSig)
-* [CalculateResponseElementsInRS](#CalculateResponseElementsInRS)
-* [CertificateRoleCheck](#CertificateRoleCheck)
-* [CheckFrequencyValue](#CheckFrequencyValue)
-* [GetResourceOwnerIdFromConsent](#GetResourceOwnerIdFromConsent)
-* [Grant Type Verifier](#Grant-Type-Verifier)
-* [ObResponseCheck](#ObResponseCheck)
-* [ParseCertificate](#ParseCertificate)
-
-### AddCnf
-
-This filter adds the extracted certificate thumbprint to the token request.
-* Filter source: [AddCnfKey.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/AddCnfKey.groovy)
+This filter updates the well-known configuration to go via IG.
+* Filter source: [WellKnownFilter.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/WellKnownFilter.groovy)
 * Process type: **REQUEST**
 * Filter processing:
     * ??
 
-### AddGatewayAuthorization
-
-This filter adds the gateway access token to the downstream request.
-* Filter source: [AddGatewayAuthorization.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/AddGatewayAuthorization.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * ??
-
-## JWKMS
-
-The following filter is also used for JWKMS but is defined elsewhere on this page: 
-* [Grant Type Verifier](#grant-type-verifier) 
-* [ParseCertificate](#ParseCertificate)
-
-### JwkmsBuildSSA
-
-This filter creates the SSA payload.
-* Filter source: [JwkmsBuildSSA.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/JwkmsBuildSSA.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * ??
-
-### JwkmsProcessRequest
-
-This filter prepares the JWT payload.
-* Filter source: [JwkmsProcessRCSClaims.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/JwkmsProcessRCSClaims.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * ??
-
-### JWKSProxyProcessRequest
-
-This filter checks the jwks_uri against a list of authorised jwks hosts.
-* Filter source: [JWKSProxyProcessRequest.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/JWKSProxyProcessRequest.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * ??
-
-### SaveIntentIdOnAttributesContext
-
-This filter gets the intent id from the access token claims found on the oauth2 context and saves it on the attributes context.
-* Filter source: [JWKSProxyProcessRequest.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/SaveIntentIdOnAttributesContext.groovy)
-* Process type: **REQUEST**
 
 ## ScriptableHandlers
+
+### JwkmsGetTlsCert
+
+This handler converts the incoming JWK set to PEM encoded TLS client certificate and key.
+
+* Handler source: [JwkmsGetTlsCert.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/JwkmsGetTlsCert.groovy)
+* Process type: **REQUEST**
+
+### JwkmsIssueCert
+
+This handler generates certificates and keys, and returns them as a JWK set.
+
+* Handler source: [JwkmsIssueCert.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/JwkmsIssueCert.groovy)
+* Process type: **REQUEST**
+
+### JwkmsSignClientClaims
+
+This handler signs claims using the signing key from the incoming JWK set.
+
+* Handler source: [JwkmsSignClientClaims.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/JwkmsSignClientClaims.groovy)
+* Process type: **REQUEST**
+
+### RepoApiClient
+
+This handler fetches OAuth 2.0 client details from Identity Cloud or IDM.
+
+* Handler source: [RepoApiClient.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/RepoApiClient.groovy)
+* Process type: **REQUEST**
+
+### RepoConsent
+
+This handler fetches Open Banking consent from Identity Cloud or IDM. 
+
+* Handler source: [RepoConsent.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/RepoConsent.groovy)
+* Process type: **REQUEST**
+
+### RepoUser
+
+This handler fetches user information from Identity Cloud or IDM.
+
+* Handler source: [RepoUser.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/RepoUser.groovy)
+* Process type: **REQUEST**
+
+### SetContentTypeToPlainText
+
+This handler sets the content type for the JWT to text/plain.
+
+* Handler source: [SetContentTypeToPlainText.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/SetContentTypeToPlainText.groovy)
+* Process type: **REQUEST**
