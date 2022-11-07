@@ -134,6 +134,7 @@ This filter checks permissions and accounts in the authorization response from I
 The following filters are also used for Payments but are defined elsewhere on this page: 
 * [AuditConsent](#AuditConsent)
 * [CertificateRoleCheck](#CertificateRoleCheck)
+* [Grant Type Verifier](#Grant-Type-Verifier)
 * [ObResponseCheck](#ObResponseCheck)
 * [ParseCertificate](#ParseCertificate)
 
@@ -144,6 +145,15 @@ This filter adds a detached signature to the response.
 * Process type: **REQUEST**
 * Filter processing:
     * ??
+
+### CalculateResponseElementsInRS
+
+The script sends an asynchronous request to the RS backend (CalculateElements controller) in order to enrich the consent with charges and/or exchange rate information, depending on the API, before the request is allowed to proceed to Identity Cloud or IDM.
+
+* Filter source: [CalculateResponseElementsInRS.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/CalculateResponseElementsInRS.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * For each consent API, the filter identifies the resource and accesses the right RS API in order to calculate the elements needed in the consent - charges and/or exchange rate information.
 
 ### CheckFrequencyValue
 
@@ -188,6 +198,17 @@ This filter modifies the Payment Intent Response.
 * Filter processing:
     * ??
 
+### Patch File Consent
+
+This filter sends an asynchronous request to Identity Cloud or IDM to patch a file payment consent with the status AwaitingAuthorisation.
+
+* Filter source: [PatchFileConsent.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/PatchFileConsent.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * A request containing the current request payload (the file content) is sent to Identity Cloud or IDM, to patch the consent with the status AwaitingAuthorisation
+    * If the status returned by the Identity Cloud or IDM patch request is OK, the filter chain is interrupted with a 200 OK status
+    * If the status returned by the Identity Cloud or IDM patch request is not OK, the filter chain is interrupted with a 400 BAD REQUEST response
+
 ### ProcessDetachedSig
 
 This filter checks the incoming detached signature and saves it to the route state. If the detached signature is for an unencoded payload, validation is also performed.
@@ -230,10 +251,25 @@ This filter adjusts the URL for the downstream resource server.
 * Filter processing:
     * ??
 
+### Validate File Consent
+
+This filter sends an asynchronous request to the RS backend in order to validate the XML or JSON file payment file content.
+
+* Filter source: [ValidateFileConsent.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/ValidateFileConsent.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * A request is sent to RS /backoffice/version/file-payment-consent API in order to determine if the file is valid
+    * If the status returned by the backoffice API is OK, the filter chain is allowed to continue
+    * If the status returned by the backoffice API is not OK, the filter chain is interrupted with a 400 BAD REQUEST response
+
 
 ## Token endpoint
 
 The following filter is also used for the Token endpoint but is defined elsewhere on this page: 
+* [CalculateResponseElementsInRS](#CalculateResponseElementsInRS)
+* [CheckFrequencyValue](#CheckFrequencyValue)
+* [GetResourceOwnerIdFromConsent](#GetResourceOwnerIdFromConsent)
+* [Grant Type Verifier](#Grant-Type-Verifier)
 * [ObResponseCheck](#ObResponseCheck)
 
 ### AddCnf
@@ -287,36 +323,3 @@ This filter checks the jwks_uri against a list of authorised jwks hosts.
 This filter gets the intent id from the access token claims found on the oauth2 context and saves it on the attributes context.
 * Filter source: [JWKSProxyProcessRequest.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/SaveIntentIdOnAttributesContext.groovy)
 * Process type: **REQUEST**
-
-
-### CalculateResponseElementsInRS
-
-The script sends and asynchronous request to RS backend in order to enrich the consent with the charges and / or exchange rate information, depending on the API, before the request is allowed to proceed to IDM.
-
-* Filter source: [CalculateResponseElementsInRS.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/CalculateResponseElementsInRS.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * For each consent API the filter identifies the resource and accesses the right RS API in order to calculate the elements needed in the consent - charges and / or exchange rate information.
-
-
-### Validate File Consent
-
-The script sends and asynchronous request to RS backend in order to validate the file payment file content.
-
-* Filter source: [ValidateFileConsent.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/ValidateFileConsent.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * A request is sent to RS /backoffice/version/file-payment-consent API in order to determine if the file is valid
-    * If the status returned by the backoffice API is OK the filter chain is allowed to continue
-    * If the status returned by the backoffice API is not OK the filter chain is interrupted with a 400 BAD REQUEST response.
-
-### Patch File Consent
-
-The script sends and asynchronous request to RS backend in order to validate the file payment file content.
-
-* Filter source: [PatchFileConsent.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/PatchFileConsent.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * A request containing the current request payload (the file content) is sent to IDM, to patch the consent with the content of the file payment. The request also contains a status update
-    * If the status returned by the IDM patch request is OK the filter chain is interrupted with a 200 OK status
-    * If the status returned by the IDM patch request is not OK the filter chain is interrupted with a 400 BAD REQUEST response.
