@@ -1,3 +1,5 @@
+
+
 The prebuilt ScriptableFilters and ScriptableHandlers for IG are located in the [securebanking-openbanking-uk-gateway](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway) repository. You can access them by navigating to config > 7.1.0 > securebanking > ig > scripts > groovy.
 
 These [ScriptableFilters](#ScriptableFilters) and [ScriptableHandlers](#ScriptableHandlers) are used in the prebuilt [routes](IG-Routes) alongside OOTB filters and handlers.
@@ -9,8 +11,6 @@ These [ScriptableFilters](#ScriptableFilters) and [ScriptableHandlers](#Scriptab
 This filter adds the extracted certificate thumbprint to the token request.
 * Filter source: [AddCnfKey.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/AddCnfKey.groovy)
 * Process type: **REQUEST**
-* Filter processing:
-    * ??
 
 ### AddDetachedSig
 
@@ -18,7 +18,8 @@ This filter adds a detached signature to the HTTP response.
 * Filter source: [AddDetachedSig.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/AddDetachedSig.groovy)
 * Process type: **REQUEST**
 * Filter processing:
-    * ??
+    * The detached signature is a signed JWT with the response entity as the payload. The JWT is added as a response header with the payload removed.
+    * If there is an error creating the signed JWT or the detached signature has the wrong number of dots, an internal server error is thrown.
 
 ### AddGatewayAuthorization
 
