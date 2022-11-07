@@ -1,6 +1,6 @@
 The prebuilt routes for IG are located in the [securebanking-openbanking-uk-gateway](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway) repository. You can access them by navigating to config > 7.1.0 > securebanking > ig > routes > routes-service.
 
-These routes use a mix of Out Of The Box (OOTB) [filters](https://backstage.forgerock.com/docs/ig/7.2/reference/Filters.html) and prebuilt [ScriptableFilters](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters), and OOTB [handlers](https://backstage.forgerock.com/docs/ig/7.2/reference/Handlers.html) and prebuilt [ScriptableHandlers](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableHandlers). 
+These routes use a mix of Out Of The Box (OOTB) [filters](https://backstage.forgerock.com/docs/ig/7.2/reference/Filters.html) and prebuilt [ScriptableFilters](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-Scripts/#ScriptableFilters), and OOTB [handlers](https://backstage.forgerock.com/docs/ig/7.2/reference/Handlers.html) and prebuilt [ScriptableHandlers](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-Scripts/#ScriptableHandlers). 
 
 The prebuilt routes fall into the following categories:
 * [Discovery](#Discovery)
