@@ -145,6 +145,25 @@ This filter adds a detached signature to the response.
 * Filter processing:
     * ??
 
+### CheckFrequencyValue
+
+This filter validates if the current request entity contains a valid value for the Frequency field. The Frequency field should be found under this hierarchy in the request JSON payload: Data.Initiation.Frequency
+* Filter source: [CheckFrequencyValue.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/CheckFrequencyValue.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * The filter only applies if the request method is POST
+    * If the frequency value is validated, continue the filter chain
+    * If the frequency value is not found, or the value found doesn't match the defined pattern, the filter will return 403 BAD REQUEST and interrupt the filter chain
+
+
+### ConsumeThePaymentIntent
+
+This filter changes the payment intent status to Consumed.
+* Filter source: [ConsumeThePaymentIntent.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/ConsumeThePaymentIntent.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * ??
+
 ### EncodeInitiation
 
 This filter base64 encodes the payment request for safe transmission to the policy engine.
@@ -184,6 +203,16 @@ This filter prepares the request for Identity Cloud or IDM depending on the requ
 * Process type: **REQUEST**
 * Filter processing:
     * ??
+
+### ScheduledPaymentExecutionTimeVerification
+
+This filter validates if the requestedExecutionDateTime parameter in the payload contains a valid date.
+* Filter source: [ScheduledPaymentExecutionTimeVerification.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/ScheduledPaymentExecutionTimeVerification.groovy)
+* Process type: **REQUEST**
+* Filter processing:
+    * The filter only applies if the request method is POST
+    * If the requestedExecutionDateTime value is validated, continue the filter chain
+    * If the requestedExecutionDateTime value is invalid, the filter will return 403 BAD REQUEST and interrupt the filter chain
 
 ### TranslateDomesticPaymentFundsConfirmationResource
 
@@ -252,17 +281,6 @@ This filter checks the jwks_uri against a list of authorised jwks hosts.
 * Process type: **REQUEST**
 * Filter processing:
     * ??
-
-### CheckFrequencyValue
-
-The script validates if the current request entity contains a valid value for the Frequency field. The frequency field should be found under this hierarchy in the request JSON payload: Data.Initiation.Frequency
-* Filter source: [JWKSProxyProcessRequest.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/CheckFrequencyValue.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * The filter only applies if the request method is POST
-    * If the frequency value is validated, continue the filter chain
-    * If the frequency value is not found, or the value found doesn't match the defined pattern, the filter will return 403 BAD REQUEST and interrupt the filter chain.
-
 
 ### SaveIntentIdOnAttributesContext
 
