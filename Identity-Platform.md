@@ -1,4 +1,3 @@
 Steps involved:
-* [Implement the Identity Platform](Implement-the-Identity-Platform)
-* [Configure Identity Platform](Configure-Identity-Platform)
-* [Define Platform Environment Variables](Define-Platform-Environment-Variables)
+1. [Implement the Identity Platform](Implement-the-Identity-Platform)
+2. [Configure Identity Platform](Configure-Identity-Platform)
