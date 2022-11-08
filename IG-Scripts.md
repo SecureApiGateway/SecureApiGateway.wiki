@@ -199,16 +199,23 @@ This filter checks the incoming detached signature and saves it to the route sta
 This filter prepares the request for Identity Cloud or IDM depending on the request method. On POST, it will prepare the create operation and on GET, the query operation.
 * Filter source: [ProcessPaymentConsent.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/ProcessPaymentConsent.groovy)
 * Process type: **REQUEST**
-* Filter processing:
-    * ??
 
 ### ProcessRegistration
 
-This filter pre-processes the registration request.
+This filter verifies the registration request and prepares the Identity Cloud or AM dynamic client registration JSON.
 * Filter source: [ProcessRegistration.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/ProcessRegistration.groovy)
 * Process type: **REQUEST**
 * Filter processing:
-    * ??
+    * Checks that all the needed details are available in the client certificate for registration.
+        * If the client certificate is missing or doesn't contain roles, a `Bad Request` response is returned.
+    * Parses the incoming registration JWT and extracts the SSA.
+        * If the registration has expired, it contains unsupported response types, there is no SSA or the issuer claim is invalid, a `Bad Request` response is returned.
+    * Updates the OIDC registration request.
+        * If the JWKS URI host is in the list of private JWKS hosts, then the request is proxied back through IG.
+            * If the proxied JWKS host cannot be parsed, an `Internal Server Error` is returned.
+            * If the JWKS URI is invalid, a `Bad Request` response is returned.
+        * If the JWKS URI host is not in the list of private JWKS hosts, then a `Bad Request` response is returned because it must contain a valid JWKS endpoint.
+    * The SSA and registration JWT is then stored for signature checks.
 
 ### SaveIntentIdOnAttributesContext
 
