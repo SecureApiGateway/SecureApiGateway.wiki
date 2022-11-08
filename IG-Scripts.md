@@ -134,12 +134,12 @@ This filter prepares the JWT payload.
 
 ### JWKSProxyProcessRequest
 
-This filter checks the jwks_uri against a list of authorised jwks hosts.
+This filter checks the jwks_uri against a list of authorised JWKS hosts.
 * Filter source: [JWKSProxyProcessRequest.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/JWKSProxyProcessRequest.groovy)
 * Process type: **REQUEST**
 * Filter processing:
     * If the proxy URL is badly formatted, a `Bad Request` response is returned.
-    * If the authorised jwks hosts list is missing or cannot be parsed, an `Internal Server Error` is returned.
+    * If the authorised JWKS hosts list is missing or cannot be parsed, an `Internal Server Error` is returned.
     * If one of the authorised hosts is not permitted, a `Forbidden` response is returned.
 
 ### ObResponseCheck
@@ -231,7 +231,7 @@ This filter validates if the **requestedExecutionDateTime** parameter in the pay
 * Filter processing:
     * The filter only applies if the request method is POST
     * If the requestedExecutionDateTime value is valid, continue the filter chain.
-    * If the requestedExecutionDateTime value is invalid, the filter will return 403 BAD REQUEST and interrupt the filter chain.
+    * If the requestedExecutionDateTime value is invalid, the filter will return `403 Bad Request` and interrupt the filter chain.
 
 ### SSAVerifier
 
@@ -293,6 +293,8 @@ This handler converts the incoming JWK set to PEM encoded TLS client certificate
 
 * Handler source: [JwkmsGetTlsCert.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/JwkmsGetTlsCert.groovy)
 * Process type: **REQUEST**
+* Handler processing:
+    * If the request body cannot be parsed as a JWK set, the TLS key cannot be found in the JWK set, or the private key and/or certificate chain cannot be found in the TLS JWK, a `Bad Request` response is returned.
 
 ### JwkmsIssueCert
 
@@ -314,6 +316,8 @@ This handler fetches OAuth 2.0 client details from Identity Cloud or IDM.
 
 * Handler source: [RepoApiClient.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/RepoApiClient.groovy)
 * Process type: **REQUEST**
+* Handler processing:
+    * If the client ID cannot be parsed from the inbound request, a `Bad Request` response is returned.
 
 ### RepoConsent
 
@@ -328,6 +332,8 @@ This handler fetches user information from Identity Cloud or IDM.
 
 * Handler source: [RepoUser.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/RepoUser.groovy)
 * Process type: **REQUEST**
+* Handler processing:
+    * If the API client ID cannot be parsed from the inbound request, a `Bad Request` response is returned.
 
 ### SetContentTypeToPlainText
 
