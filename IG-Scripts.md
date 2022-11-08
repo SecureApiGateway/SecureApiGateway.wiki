@@ -19,7 +19,7 @@ This filter adds a detached signature to the HTTP response.
 * Process type: **REQUEST**
 * Filter processing:
     * The detached signature is a signed JWT with the response entity as the payload. The JWT is added as a response header with the payload removed.
-    * If there is an error creating the signed JWT or the detached signature has the wrong number of dots, an INTERNAL_SERVER_ERROR is returned.
+    * If there is an error creating the signed JWT or the detached signature has the wrong number of dots, an `Internal Server Error` is returned.
 
 ### AddGatewayAuthorization
 
@@ -28,7 +28,7 @@ This filter adds the gateway access token to the downstream request.
 * Process type: **REQUEST**
 * Filter processing:
     * Copies the IG bearer token to the token request so that it is accessible from the Identity Cloud or AM token modification script.
-    * If token request authorization isn't available for whatever reason, an INTERNAL_SERVER_ERROR is returned. 
+    * If token request authorization isn't available for whatever reason, an `Internal Server Error` is returned. 
 
 ### AuditConsent 
 
@@ -52,18 +52,18 @@ This filter ensures the client certificate includes the required AISP or PISP ro
 * Filter processing:
     * Retrieves the client certificate from the attributes context - clientCertificate.roles object:
         * If the configured role matches the ones from the client certificate roles, the processing is allowed to continue.
-        * If there are no roles found on the client certificate, a BAD_REQUEST error is returned.
-        * If the configured role doesn't match the ones from the client certificate, a FORBIDDEN error is returned.
+        * If there are no roles found on the client certificate, a `Bad Request` response is returned.
+        * If the configured role doesn't match the ones from the client certificate, a `Forbidden` response is returned.
 
 ### CheckFrequencyValue
 
-This filter validates if the current request entity contains a valid value for the Frequency field. The Frequency field should be found under this hierarchy in the request JSON payload: Data.Initiation.Frequency
+This filter validates if the current request entity contains a valid value for the **Frequency** field. The **Frequency** field should be found under this hierarchy in the request JSON payload: Data.Initiation.Frequency
 * Filter source: [CheckFrequencyValue.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/CheckFrequencyValue.groovy)
 * Process type: **REQUEST**
 * Filter processing:
     * The filter only applies if the request method is POST.
     * If the frequency value is validated, continue the filter chain.
-    * If the frequency value is not found or the value found doesn't match the defined pattern, the filter returns a 403 BAD_REQUEST and interrupts the filter chain.
+    * If the frequency value is not found or the value found doesn't match the defined pattern, the filter returns a `403 Bad Request` and interrupts the filter chain.
 
 ### ConsumeThePaymentIntent
 
@@ -72,7 +72,7 @@ This filter changes the payment intent status to Consumed.
 * Process type: **REQUEST**
 * Filter processing:
     * If the response status is 201 CREATED, the intent status is changed to Consumed.
-    * If the consent type from the inbound request cannot be parsed, a BAD_REQUEST error is returned.
+    * If the consent type from the inbound request cannot be parsed, a `Bad Request` response is returned.
 
 ### CreateApiClient
 
@@ -81,7 +81,7 @@ This filter registers the TPP organisation and OAuth 2.0 client in Identity Clou
 * Process type: **REQUEST**
 * Filter processing:
     * Reads the OIDC dynamic registration response and creates the apiClientOrg managed object in Identity Cloud or IDM.
-        * If there isn't any registration data in the response, a BAD_REQUEST error is returned.
+        * If there isn't any registration data in the response, a `Bad Request` response is returned.
 
 ### EncodeInitiation
 
@@ -101,11 +101,11 @@ This filter fetches the Open Banking consent from Identity Cloud or IDM to get t
 * Filter source: [GetResourceOwnerIdFromConsent.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/GetResourceOwnerIdFromConsent.groovy)
 * Process type: **REQUEST**
 * Filter processing:
-    * If the consent status is invalid, it can't be parsed from the inbound request or doesn't have an associated apiClient, a BAD_REQUEST error is returned.
+    * If the consent status is invalid, it can't be parsed from the inbound request or doesn't have an associated apiClient, a `Bad Request` response is returned.
 
 ### Grant Type Verifier
 
-The filter verifies that the current access token's grant type is allowed in the allowedGrantType field.
+The filter verifies that the current access token's grant type is allowed in the **allowedGrantType** field.
 
 * Filter source: [GrantTypeVerifier.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/GrantTypeVerifier.groovy)
 * Process type: **REQUEST**
@@ -119,7 +119,10 @@ This filter creates the SSA payload.
 * Filter source: [JwkmsBuildSSA.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/JwkmsBuildSSA.groovy)
 * Process type: **REQUEST**
 * Filter processing:
-    * ??
+    * Checks that the client certificate contains all the required details.
+        * If the certificate itself is missing, or does not contain a CN or org identifier, a `Bad Request` response is returned.
+        * If the org identifier is the wrong length, a `Forbidden` response is returned.
+    * Builds the SSA payload.
 
 ### JwkmsProcessRequest
 
@@ -127,7 +130,7 @@ This filter prepares the JWT payload.
 * Filter source: [JwkmsProcessRCSClaims.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/JwkmsProcessRCSClaims.groovy)
 * Process type: **REQUEST**
 * Filter processing:
-    * ??
+    * If the request JSON cannot be parsed, a `Bad Request` response is returned.
 
 ### JWKSProxyProcessRequest
 
@@ -135,7 +138,9 @@ This filter checks the jwks_uri against a list of authorised jwks hosts.
 * Filter source: [JWKSProxyProcessRequest.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/JWKSProxyProcessRequest.groovy)
 * Process type: **REQUEST**
 * Filter processing:
-    * ??
+    * If the proxy URL is badly formatted, a `Bad Request` response is returned.
+    * If the authorised jwks hosts list is missing or cannot be parsed, an `Internal Server Error` is returned.
+    * If one of the authorised hosts is not permitted, a `Forbidden` response is returned.
 
 ### ObResponseCheck
 This filter checks for an Open Banking compliant header and adds one if it's missing, and also ensures the response is compliant. 
@@ -231,7 +236,7 @@ This filter checks permissions and accounts in the authorization response from I
 * Filter processing - As a prerequisite, a successful policy validation must happen before the policyDecision context can be populated:
     * Reads the list of granted accounts from the policyDecision context.
     * Reads the list of granted permissions from the policyDecision context:
-        * If granted accounts or granted permissions are not found, an INTERNAL_SERVER_ERROR is returned.
+        * If granted accounts or granted permissions are not found, an `Internal Server Error` is returned.
         * If granted accounts and permissions are found, the filter creates two lists:
             * grantedAccounts - all the accounts separated by a comma.
             * grantedPermissions - all the permissions separated by a comma.
