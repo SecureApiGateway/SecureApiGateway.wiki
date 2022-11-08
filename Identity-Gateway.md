@@ -8,4 +8,3 @@ Steps involved:
 2. [Build the IG Docker image](Build-the-IG-Docker-image)
 3. [Deploy IG Docker Image to Kubernetes](Deploy-IG-Docker-Image-to-Kubernetes)
 4. [Configure IG](Configure-IG)
-5. [Define IG Environment Variables](Define-IG-Environment-Variables)
