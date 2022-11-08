@@ -230,8 +230,8 @@ This filter validates if the **requestedExecutionDateTime** parameter in the pay
 * Process type: **REQUEST**
 * Filter processing:
     * The filter only applies if the request method is POST
-    * If the requestedExecutionDateTime value is validated, continue the filter chain
-    * If the requestedExecutionDateTime value is invalid, the filter will return 403 BAD REQUEST and interrupt the filter chain
+    * If the requestedExecutionDateTime value is valid, continue the filter chain.
+    * If the requestedExecutionDateTime value is invalid, the filter will return 403 BAD REQUEST and interrupt the filter chain.
 
 ### SSAVerifier
 
@@ -239,7 +239,8 @@ This filter verifies the SSA signature; Identity Cloud and AM cannot process non
 * Filter source: [SSAVerifier.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/SSAVerifier.groovy)
 * Process type: **REQUEST**
 * Filter processing:
-    * ??
+    * If the registration JWT or SSA JWT is missing, or the SSA has no issuer or it's an unknown issuer, or the signature is not verified, an `Unauthorized` error is returned.
+    * If there are no JWKS URIs configured or there is an error parsing the JWKS URI, an `Internal Server Error` is returned.
 
 ### TranslateAccountsResource
 
@@ -258,18 +259,14 @@ This filter checks permissions and accounts in the authorization response from I
 ### TranslateDomesticPaymentFundsConfirmationResource
 
 This filter adjusts the URL for the downstream resource server.
-* Filter source: [TranslateDomesticPaymentFundsConfirmationResource.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/TranslateDomesticPaymentFundsConfirmationResource.groovy)
+* Filter source: [TranslatePaymentFundsConfirmationResource.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/TranslatePaymentFundsConfirmationResource.groovy)
 * Process type: **REQUEST**
-* Filter processing:
-    * ??
 
 ### TranslatePaymentResource
 
 This filter adjusts the URL for the downstream resource server.
 * Filter source: [TranslatePaymentResource.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/TranslatePaymentResource.groovy)
 * Process type: **REQUEST**
-* Filter processing:
-    * ??
 
 ### Validate File Consent
 
@@ -279,17 +276,14 @@ This filter sends an asynchronous request to the RS backend in order to validate
 * Process type: **REQUEST**
 * Filter processing:
     * A request is sent to RS /backoffice/version/file-payment-consent API in order to determine if the file is valid:
-    * If the status returned by the backoffice API is OK, the filter chain is allowed to continue.
-    * If the status returned by the backoffice API is not OK, the filter chain is interrupted with a '400 Bad Request` response.
+        * If the status returned by the backoffice API is OK, the filter chain is allowed to continue.
+        * If the status returned by the backoffice API is not OK, the filter chain is interrupted with a '400 Bad Request` response.
 
 ### WellKnownFilter
 
 This filter updates the well-known configuration to go via IG.
 * Filter source: [WellKnownFilter.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/WellKnownFilter.groovy)
 * Process type: **REQUEST**
-* Filter processing:
-    * ??
-
 
 ## ScriptableHandlers
 
