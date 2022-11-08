@@ -71,7 +71,7 @@ This filter changes the payment intent status to Consumed.
 * Filter source: [ConsumeThePaymentIntent.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/ConsumeThePaymentIntent.groovy)
 * Process type: **REQUEST**
 * Filter processing:
-    * If the response status is 201 CREATED, the intent status is changed to Consumed.
+    * If the response status is `201 Created`, the intent status is changed to Consumed.
     * If the consent type from the inbound request cannot be parsed, a `Bad Request` response is returned.
 
 ### CreateApiClient
