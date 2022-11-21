@@ -35,7 +35,6 @@ The prebuilt routes fall into the following categories:
 | Filter name                                                                                                                           | Type       | Applies on | Description                                   |
 |---------------------------------------------------------------------------------------------------------------------------------------|------------|------------|-----------------------------------------------|
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/HeaderFilter.html)                                               | OOTB       | Request    | Sets host header for downstream request       |
-| [WellKnownFilter](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/IG-ScriptableFilters#WellKnownFilter) | Scriptable | Request    | Updates well-known configuration to go via IG |
 
 ### 99 - OBIE AS General
 
