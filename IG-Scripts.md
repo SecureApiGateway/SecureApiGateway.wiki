@@ -279,12 +279,6 @@ This filter sends an asynchronous request to the RS backend in order to validate
         * If the status returned by the backoffice API is OK, the filter chain is allowed to continue.
         * If the status returned by the backoffice API is not OK, the filter chain is interrupted with a '400 Bad Request` response.
 
-### WellKnownFilter
-
-This filter updates the well-known configuration to go via IG.
-* Filter source: [WellKnownFilter.groovy](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/WellKnownFilter.groovy)
-* Process type: **REQUEST**
-
 ## ScriptableHandlers
 
 ### JwkmsGetTlsCert
