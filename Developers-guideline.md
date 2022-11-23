@@ -19,8 +19,8 @@ This guideline focuses primarily on development techniques, deployments and conc
 Keep in mind that as a developers or collaborator will be necessary follow some rules to create an issue, task, subtask, request a new feature or any other request.
 The authors and code owners will manage the tracking issues of project.
 
-## Skills needed to develop SAPI-G
-The following are skills and experience useful to develop SAPI-G components, services o deployment patterns:
+## Skills needed to developthe Secure Api Gateway
+The following are skills and experience useful to developthe Secure Api Gateway components, services o deployment patterns:
 - Web development skills (HTML, Angular, node, typescript, css, cross-browser issues, javascript), especially if you are developing user interfaces.
 - Overall understanding and knowledge of JSON, JSON web token (JWT), Json web key (JWK)
 - Oauth2, token-base authorization protocol, authorization flow knowledge
@@ -85,12 +85,12 @@ This cycle describes the `subtasks` identified to achieve the implementation of 
 - Upgrade policy evaluation script if necessary. Repository: [securebanking-openbanking-uk-fidc-initializer](https://github.com/SecureApiGateway/securebanking-openbanking-uk-fidc-initializer/tree/master/config/defaults/secure-open-banking/managed-objects)
 - Update functional tests to cover the consent/intent flow implemented. Repository: [securebanking-openbanking-uk-functional-tests](https://github.com/SecureApiGateway/securebanking-openbanking-uk-functional-tests)
 - Update functional tests to cover the submission request to access a resource. Repository: [securebanking-openbanking-uk-functional-tests](https://github.com/SecureApiGateway/securebanking-openbanking-uk-functional-tests)
-- Update postman collections to tests the consent/intent flow implemented. [postman SAPI-G collections](https://forgerock-obri.postman.co/workspace/Secure-Banking-Collections~02b51b27-f1d1-4b38-9b77-0e8d085c9a91/overview)
-- Update postman collections to tests the submission request to access a resource. [postman SAPI-G collections](https://forgerock-obri.postman.co/workspace/Secure-Banking-Collections~02b51b27-f1d1-4b38-9b77-0e8d085c9a91/overview)
+- Update postman collections to tests the consent/intent flow implemented. [postmanthe Secure Api Gateway collections](https://forgerock-obri.postman.co/workspace/Secure-Banking-Collections~02b51b27-f1d1-4b38-9b77-0e8d085c9a91/overview)
+- Update postman collections to tests the submission request to access a resource. [postmanthe Secure Api Gateway collections](https://forgerock-obri.postman.co/workspace/Secure-Banking-Collections~02b51b27-f1d1-4b38-9b77-0e8d085c9a91/overview)
 
 ## IG development cycle
 The IG (Identity Gateway) is an intelligent identity-aware proxy that can be deployed anywhere to enforce authentication and authorization of applications, application programming interfaces (APIs), and microservices.
-It is used in SAPI-G to:
+It is used inthe Secure Api Gateway to:
 - As an HTTP Gateway to intercept the requests.
 - Protect the APIs.
 - Enforce the authentication and authorization through Oauth2 protocol.

@@ -1,4 +1,4 @@
-* [What is SAPI-G?](What-is-SAPI-G%3F)
+* [What isthe Secure Api Gateway?](What-is-SAPI-G%3F)
 * [Repositories Overview](https://github.com/SecureApiGateway/SecureApiGateway/wiki/Repositories-Overview)
 * [Architecture](Architecture)
 * [Components Overview](Components)

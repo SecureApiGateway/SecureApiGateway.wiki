@@ -1,6 +1,6 @@
-This page is kept up to date with information regarding the functionality offered by SAPI-G. SAPI-G is currently in development and has not been released yet. However, there is significant functionality that is already available and as more functionality and routes are implemented this page will be updated to reflect that. 
+This page is kept up to date with information regarding the functionality offered bythe Secure Api Gateway.the Secure Api Gateway is currently in development and has not been released yet. However, there is significant functionality that is already available and as more functionality and routes are implemented this page will be updated to reflect that. 
 
-**Note:** The tags may be found on the repositories and indicate only the functionality provided by the code associated with that tag. These are not release tags, and do not tally with the versions found in the Java Pom files. Because SAPI-G is still in development the team are using SNAPSHOT project versions to speed up development. So, checking out the Alpha1 version of the securebanking-openbanking-uk-rs project and building it will produce a 1.1.1-SNAPSHOT jar file for example. 
+**Note:** The tags may be found on the repositories and indicate only the functionality provided by the code associated with that tag. These are not release tags, and do not tally with the versions found in the Java Pom files. Becausethe Secure Api Gateway is still in development the team are using SNAPSHOT project versions to speed up development. So, checking out the Alpha1 version of the securebanking-openbanking-uk-rs project and building it will produce a 1.1.1-SNAPSHOT jar file for example. 
 
 ## How Status is reported 
 
@@ -15,7 +15,7 @@ The status is reported in terms of which 'Journeys' are supported. Each sprint t
 * securebanking-openbanking-uk-rs - Support must be added in the mock bank to process the request and produce a Domestic Payment Journey
 * securebanking-openbanking-uk-rcs - Support for the Remote Consent Pages to support Create Domestic Payment Consent journey that is necessary to allow the creation of the consent necessary for the successful authorization of the TPP request in this Create Payment Consent journey.
 
-And so it can be seen that each journey will involve most of the repositories that make up the SAPI-G. This means that when we implement a new Journey we will add a new tag to all of the repositories that comprise the SAPI-G.
+And so it can be seen that each journey will involve most of the repositories that make up the Secure Api Gateway. This means that when we implement a new Journey we will add a new tag to all of the repositories that comprise the Secure Api Gateway.
 
 * [Dynamic Client Registration](#Dynamic-Client-Registration)
 

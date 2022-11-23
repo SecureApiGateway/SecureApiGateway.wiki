@@ -76,7 +76,7 @@ The Scrum Master serves the organization in several ways, including:
 We currently have these journeys working
 
 **Deployment artifacts published**
-We have a published and documented deployment artifacts that can be used to customize and deploy the SAPI-G Open Banking artifacts into a kubernetes cluster. 
+We have a published and documented deployment artifacts that can be used to customize and deploy the Secure Api Gateway Open Banking artifacts into a kubernetes cluster. 
 
 **Payments API Journeys working**
 All payment API Journeys are working
@@ -88,7 +88,7 @@ All the Variable recurring payment journeys are working
 Events journeys implemented.
 
 **FAPI 2.0 Conformance**
-We aim to achieve FAPI 2.0 conformance. This will be an important milestone for customers, giving assurance that the SAPI-G provides the required level of API security.
+We aim to achieve FAPI 2.0 conformance. This will be an important milestone for customers, giving assurance that the Secure Api Gateway provides the required level of API security.
 
 ## Risk Analysis
 Use a risk assessment tool like a SWOT analysis or risk register. There are different tools with different levels of detail for your risk analysis.

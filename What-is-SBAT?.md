@@ -1,8 +1,8 @@
 The Secure API Gateway (SAPI-G) is an Open Source project initiated by [ForgeRock](https://www.forgerock.com).
 
-SAPI-G is a toolkit that allows users of the [ForgeRock Identity Platform](https://www.forgerock.com/identity-and-access-management-platform) to quickly build a Secure Banking API that conforms to the [UK Open Banking Standard](https://standards.openbanking.org.uk/). 
+The Secure Api Gateway is a toolkit that allows users of the [ForgeRock Identity Platform](https://www.forgerock.com/identity-and-access-management-platform) to quickly build a Secure Banking API that conforms to the [UK Open Banking Standard](https://standards.openbanking.org.uk/). 
 
-SAPI-G consists of a set of deployable components that use the ForgeRock Identity Platform to protect access to the API. See [Architecture](Architecture) for further information.
+The Secure Api Gateway consists of a set of deployable components that use the ForgeRock Identity Platform to protect access to the API. See [Architecture](Architecture) for further information.
 
 The deployable components handle the following functions:
 

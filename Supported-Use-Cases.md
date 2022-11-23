@@ -1,11 +1,11 @@
-SAPI-G is provided for the following two use cases:
+The Secure Api Gateway is provided for the following two use cases:
 * Production Open Banking system
 * Open Banking Test Facility
 
 ## Production Open Banking system
 
-Financial Institutions can use the SAPI-G as the basis for building a production Open Banking system as detailed in this documentation.
+Financial Institutions can use the Secure Api Gateway as the basis for building a production Open Banking system as detailed in this documentation.
 
 ## Open Banking Test Facility
 
-Financial Institutions can use the SAPI-G as is (with minimal configuration) to provide an Open Banking Test Facility. Financial Institution Clients can then use this Test Facility when they are developing their Open Banking applications before going into production.
+Financial Institutions can use the Secure Api Gateway as is (with minimal configuration) to provide an Open Banking Test Facility. Financial Institution Clients can then use this Test Facility when they are developing their Open Banking applications before going into production.
