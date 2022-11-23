@@ -9,7 +9,7 @@ The toolkit provides the features and tools to do a demo for customers.
 
 #### Let's go
 **Step 1: import the postman collection into postman client**
- - Got to [Secure Banking Access Toolkit - Demo](https://postman.nightly.forgerock.financial/) published postman collection.
+ - Got to [Secure API Gateway - Demo](https://postman.nightly.forgerock.financial/) published postman collection.
  - At the top of the website click run in postman and import the collection into it.
 ![demo-1](images/demo/demo-1.png)
 
@@ -18,7 +18,7 @@ The toolkit provides the features and tools to do a demo for customers.
 Before running the examples, you will need to load all the environment variables related to the ASPSP. Instead of having them hardcoded, we choose to load them from the discovery endpoints.
 
 What you need to do is to simple call the two discovery endpoints. This will load your environment to be ready to use the examples!
-> Make sure that the environment is `SBAT Demo`
+> Make sure that the environment is `SAPI-G Demo`
 ![environment](images/demo/demo-2.png)
 
 On the request folder `Setup environment` run the below request to initialize the environment values.

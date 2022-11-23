@@ -12,15 +12,15 @@ Index
 
 ## Overview
 
-The Secure Banking Access Toolkit (**SBAT**) is an Open Source project initiated by [ForgeRock](https://forgerock.com). It is currently in development. It comprises a set of deployable components that will use a subscription to the [ForgeRock Identity Cloud](https://www.forgerock.com/platform/identity-cloud) to protect access to an API.
+The Secure API Gateway (**SAPI-G**) is an Open Source project initiated by [ForgeRock](https://forgerock.com). It is currently in development. It comprises a set of deployable components that will use a subscription to the [ForgeRock Identity Cloud](https://www.forgerock.com/platform/identity-cloud) to protect access to an API.
 
 This guideline focuses primarily on development techniques, deployments and concepts needed to build, develop and deploy the secure banking access toolkit projects.
 
 Keep in mind that as a developers or collaborator will be necessary follow some rules to create an issue, task, subtask, request a new feature or any other request.
 The authors and code owners will manage the tracking issues of project.
 
-## Skills needed to develop SBAT
-The following are skills and experience useful to develop SBAT components, services o deployment patterns:
+## Skills needed to develop SAPI-G
+The following are skills and experience useful to develop SAPI-G components, services o deployment patterns:
 - Web development skills (HTML, Angular, node, typescript, css, cross-browser issues, javascript), especially if you are developing user interfaces.
 - Overall understanding and knowledge of JSON, JSON web token (JWT), Json web key (JWK)
 - Oauth2, token-base authorization protocol, authorization flow knowledge
@@ -41,7 +41,7 @@ The following are skills and experience useful to develop SBAT components, servi
 - Your favourite IDE
 
 ### Repository
-- `Secure Banking Access Toolkit` components lives on [Github](https://github.com/SecureBankingAccessToolkit) as an Open Source Project.
+- `Secure API Gateway` components lives on [Github](https://github.com/SecureApiGateway) as an Open Source Project.
 
 ## Development premises
 The team members and contributors will work following the same review process and take care to comply with the below premises.
@@ -55,7 +55,7 @@ The team members and contributors will work following the same review process an
 - To start working on a fix or feature as a developer you must be assigned a task to work on it.
 - The task assigned will be part of a delivery piece of software, this delivery piece of software (in most cases will be an Epic task, a set of tasks/subtasks).
 > Please ask an author or code owner if the task isn't clear to understand it, or if you need more information to achieve it.
-- Clone the repository to work on from [github secure banking access toolkit](https://github.com/SecureBankingAccessToolkit)
+- Clone the repository to work on from [github secure banking access toolkit](https://github.com/SecureApiGateway)
 - Create a branch following the below patterns:
   - Feature: `feature/[issue number]-[issue-short-title]`
   - Bug: `bug/[issue number]-[issue-short-title]` when a security bug `security/[issue number]-[issue-short-title]`
@@ -74,23 +74,23 @@ The team members and contributors will work following the same review process an
 
 ## Read/Write API development cycle
 This cycle describes the `subtasks` identified to achieve the implementation of a read/write API specification.
-- Create managed object consent in IDM, the managed objects lives in [securebanking-openbanking-uk-fidc-initializer](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-fidc-initializer/tree/master/config/defaults/secure-open-banking/managed-objects)
-- Create an IG route to support the consent/intent. Repository: [securebanking-openbanking-uk-gateway](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway)
-- Implementation on RCS backend to manage the consent/intent details consumed by RCS-ui. Repository: [securebanking-openbanking-uk-rcs](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-rcs)
-- Add implementation on RCS-ui to present the consent/intent details to the user. Repository: [securebanking-ui](https://github.com/SecureBankingAccessToolkit/securebanking-ui)
-- Implementation on RCS backend to manage the consent/intent decision submission from RCS-ui. Repository: [securebanking-openbanking-uk-rcs](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-rcs)
-- Add implementation on RCS-ui to support the consent/intent user decision. Repository: [securebanking-ui](https://github.com/SecureBankingAccessToolkit/securebanking-ui)
-- Verify if Read/Write OB Apis has been implemented on RS backend. Repository: [securebanking-openbanking-uk-rs](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-rs)
-- Create an IG route to support request to access a resource. Repository: [securebanking-openbanking-uk-gateway](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway)
-- Upgrade policy evaluation script if necessary. Repository: [securebanking-openbanking-uk-fidc-initializer](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-fidc-initializer/tree/master/config/defaults/secure-open-banking/managed-objects)
-- Update functional tests to cover the consent/intent flow implemented. Repository: [securebanking-openbanking-uk-functional-tests](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-functional-tests)
-- Update functional tests to cover the submission request to access a resource. Repository: [securebanking-openbanking-uk-functional-tests](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-functional-tests)
-- Update postman collections to tests the consent/intent flow implemented. [postman SBAT collections](https://forgerock-obri.postman.co/workspace/Secure-Banking-Collections~02b51b27-f1d1-4b38-9b77-0e8d085c9a91/overview)
-- Update postman collections to tests the submission request to access a resource. [postman SBAT collections](https://forgerock-obri.postman.co/workspace/Secure-Banking-Collections~02b51b27-f1d1-4b38-9b77-0e8d085c9a91/overview)
+- Create managed object consent in IDM, the managed objects lives in [securebanking-openbanking-uk-fidc-initializer](https://github.com/SecureApiGateway/securebanking-openbanking-uk-fidc-initializer/tree/master/config/defaults/secure-open-banking/managed-objects)
+- Create an IG route to support the consent/intent. Repository: [securebanking-openbanking-uk-gateway](https://github.com/SecureApiGateway/securebanking-openbanking-uk-gateway)
+- Implementation on RCS backend to manage the consent/intent details consumed by RCS-ui. Repository: [securebanking-openbanking-uk-rcs](https://github.com/SecureApiGateway/securebanking-openbanking-uk-rcs)
+- Add implementation on RCS-ui to present the consent/intent details to the user. Repository: [securebanking-ui](https://github.com/SecureApiGateway/securebanking-ui)
+- Implementation on RCS backend to manage the consent/intent decision submission from RCS-ui. Repository: [securebanking-openbanking-uk-rcs](https://github.com/SecureApiGateway/securebanking-openbanking-uk-rcs)
+- Add implementation on RCS-ui to support the consent/intent user decision. Repository: [securebanking-ui](https://github.com/SecureApiGateway/securebanking-ui)
+- Verify if Read/Write OB Apis has been implemented on RS backend. Repository: [securebanking-openbanking-uk-rs](https://github.com/SecureApiGateway/securebanking-openbanking-uk-rs)
+- Create an IG route to support request to access a resource. Repository: [securebanking-openbanking-uk-gateway](https://github.com/SecureApiGateway/securebanking-openbanking-uk-gateway)
+- Upgrade policy evaluation script if necessary. Repository: [securebanking-openbanking-uk-fidc-initializer](https://github.com/SecureApiGateway/securebanking-openbanking-uk-fidc-initializer/tree/master/config/defaults/secure-open-banking/managed-objects)
+- Update functional tests to cover the consent/intent flow implemented. Repository: [securebanking-openbanking-uk-functional-tests](https://github.com/SecureApiGateway/securebanking-openbanking-uk-functional-tests)
+- Update functional tests to cover the submission request to access a resource. Repository: [securebanking-openbanking-uk-functional-tests](https://github.com/SecureApiGateway/securebanking-openbanking-uk-functional-tests)
+- Update postman collections to tests the consent/intent flow implemented. [postman SAPI-G collections](https://forgerock-obri.postman.co/workspace/Secure-Banking-Collections~02b51b27-f1d1-4b38-9b77-0e8d085c9a91/overview)
+- Update postman collections to tests the submission request to access a resource. [postman SAPI-G collections](https://forgerock-obri.postman.co/workspace/Secure-Banking-Collections~02b51b27-f1d1-4b38-9b77-0e8d085c9a91/overview)
 
 ## IG development cycle
 The IG (Identity Gateway) is an intelligent identity-aware proxy that can be deployed anywhere to enforce authentication and authorization of applications, application programming interfaces (APIs), and microservices.
-It is used in SBAT to:
+It is used in SAPI-G to:
 - As an HTTP Gateway to intercept the requests.
 - Protect the APIs.
 - Enforce the authentication and authorization through Oauth2 protocol.
@@ -101,7 +101,7 @@ It is used in SBAT to:
 
 ### IG Routes development
 Before start working with IG, read the [IG documentation](https://backstage.forgerock.com/docs/ig) to understand properly how works the IG configuration.
-The routes deployed on IG lives [here](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway) in the folder [routes](https://github.com/SecureBankingAccessToolkit/securebanking-openbanking-uk-gateway/tree/master/config/7.1.0/securebanking/ig/routes/routes-service).
+The routes deployed on IG lives [here](https://github.com/SecureApiGateway/securebanking-openbanking-uk-gateway) in the folder [routes](https://github.com/SecureApiGateway/securebanking-openbanking-uk-gateway/tree/master/config/7.1.0/securebanking/ig/routes/routes-service).
 - Clone the repository in local and open it with your favourite IDE.
 - Create your route with the handler object to process a request and return a response in the folder `config/7.1.0/securebanking/ig/routes/routes-service`
 - Create your script (if necessary) in the folder `config/7.1.0/securebanking/ig/scripts/groovy/`

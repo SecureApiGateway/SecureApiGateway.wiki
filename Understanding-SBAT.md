@@ -1,5 +1,5 @@
-* [What is SBAT?](What-is-SBAT%3F)
-* [Repositories Overview](https://github.com/SecureBankingAccessToolkit/SecureBankingAccessToolkit/wiki/Repositories-Overview)
+* [What is SAPI-G?](What-is-SAPI-G%3F)
+* [Repositories Overview](https://github.com/SecureApiGateway/SecureApiGateway/wiki/Repositories-Overview)
 * [Architecture](Architecture)
 * [Components Overview](Components)
 * [Open Banking Flows](Open-Banking-Flows)

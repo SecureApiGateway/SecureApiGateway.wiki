@@ -9,14 +9,14 @@ The three main elements shown in this deployment architecture diagram are:
 ### The Blue box
 This box represents a Kubernetes cluster running in GCP (Google Cloud Platform), where each component is deployed as containers in Kubernetes pods. This cluster contains the following:
 * An instance of [Identity Gateway](https://www.forgerock.com/platform/identity-gateway), which acts as the enforcement point.
-* The following components, which are created by the SBAT:
+* The following components, which are created by the SAPI-G:
     * Configurator
     * Bank Consent UI
     * Remote Consent Service
     * Bank Simulation (connected to MongoDB) 
 * The Bank Client
 
-Everything in the blue box is run and owned by you, the customer. You can deploy everything in this box (apart from the Bank Client) using the documentation and resources supplied in the SBAT.
+Everything in the blue box is run and owned by you, the customer. You can deploy everything in this box (apart from the Bank Client) using the documentation and resources supplied in the SAPI-G.
 
 See [Components](Components) for further information about these individual components.
 
@@ -24,7 +24,7 @@ See [Components](Components) for further information about these individual comp
 This box represents the ForgeRock Identity Platform, which provides the authentication and authorization necessary to protect the secure API.
 This can either be [ForgeRock Identity Cloud](https://www.forgerock.com/platform/identity-cloud) or your own deployment of the [Identity Platform](https://www.forgerock.com/identity-and-access-management-platform) using [ForgeOps](https://backstage.forgerock.com/docs/forgeops/7.2/index.html).
 
-The SBAT provides the configuration necessary for the ForgeRock Identity Platform.
+The SAPI-G provides the configuration necessary for the ForgeRock Identity Platform.
 
 See [Components](Components) for further information about this configuration.
  
@@ -39,7 +39,7 @@ The object model showing the relationships between different entities in the Ope
 
 ![Secure Banking Object Model](https://user-images.githubusercontent.com/1516395/160411459-f136002a-ce9f-49c8-9af5-c53962f5d274.jpeg)
 
-You will notice that this model doesn't use Open Banking terms, for example, it refers to ApiClient objects not TPP objects. This was a deliberate choice because the SBAT is about securing an API so we used terms more applicable to that purpose rather than ones specific to Open Banking. 
+You will notice that this model doesn't use Open Banking terms, for example, it refers to ApiClient objects not TPP objects. This was a deliberate choice because the SAPI-G is about securing an API so we used terms more applicable to that purpose rather than ones specific to Open Banking. 
 
 
 

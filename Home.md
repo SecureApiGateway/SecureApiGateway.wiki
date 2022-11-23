@@ -1,7 +1,7 @@
-The Secure Access Banking Toolkit (SBAT) documentation consists of the following sections:
+The Secure Access Banking Toolkit (SAPI-G) documentation consists of the following sections:
 
-* [SBAT Implementation Status](SBAT-Implementation-Status)
-* [Understanding SBAT](Understanding-SBAT)
+* [SAPI-G Implementation Status](SAPI-G-Implementation-Status)
+* [Understanding SAPI-G](Understanding-SAPI-G)
 * [Deployment](Deployment)
 * [Testing](Testing)
 * [Troubleshooting](Troubleshooting)
