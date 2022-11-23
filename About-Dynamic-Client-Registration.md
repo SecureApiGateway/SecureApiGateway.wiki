@@ -47,6 +47,10 @@ Once an eIDAS certificate has been uploaded to the Open Banking Directory it wil
 eIDAS certificates are not always available to all participants in the UK Open Banking ecosystem, so the Open Banking directory allows an ApiClient to create public transport and signing certificates, signed by the Trusted Registry by uploading a Certificate Signing Request (CSR). The ApiClient must keep the private key created when the CSR was created safe for later use. The Directory will allow the creation of OBWac certificate for transport and OBSeal certificate used to validate message signing.
 
 #### Step 4 - Download a Software Statement Assertion
-As previously mentioned the Software Statement Assertion is a jwt containing a json representation of the software statement signed or MACed using a JWE (Json Web Encryption) signature. More can be read about the Software Statement in the [OAuth 2.0 Dynamic Client Registration Protocol](https://www.rfc-editor.org/rfc/rfc7591#section-2.3).
+
+As previously mentioned the Software Statement Assertion is a jwt containing a json representation of the software statement signed or MACed using a JWE (Json Web Encryption) signature. More can be read about the Software Statement in the [OAuth 2.0 Dynamic Client Registration Protocol](https://www.rfc-editor.org/rfc/rfc7591#section-2.3)
+
+The Software Statement will be signed by the issuing Trusted registry, and must be able to be validated by public keys found in that trusted registry's jwks_uri. This jwks_uri holds the public keys used by the Trusted Registry and should not be confused with the jwks_uri that is created by the Trusted Registry for each Software Statement. 
+
 
 
