@@ -1,6 +1,7 @@
 Before a Client can use a protected API it is necessary to perform 'Dynamic Client Registration'. This is the process whereby the client of the API (the ApiClient) registers to be able to use the API. In doing so they must prove who they are, and that they can be trusted. 
 
-The Dynamic Client Registration process is specified by the following rfc: 
+The Dynamic Client Registration process is specified by the following rfcs: 
+[OAuth 2.0 Dynamic Client Registration Protocol](https://www.rfc-editor.org/rfc/rfc7591)
 [OAuth 2.0 Dynamic Client Registration Management Protocol](https://www.rfc-editor.org/rfc/rfc7592.html)
 
 However, the Financial API specifications, themselves built upon OpenID Connect and OAuth 2.0 specs, have implications that affect how Dynamic Client Registration with a FAPI compliant API can be done. This is because it must be ensured that the ApiClient registration can't end up with a non-FAPI compliant OAuth2 client specified in the Authorization Server that is protecting the API. 
@@ -45,6 +46,7 @@ Once an eIDAS certificate has been uploaded to the Open Banking Directory it wil
 ##### OB Certificates
 eIDAS certificates are not always available to all participants in the UK Open Banking ecosystem, so the Open Banking directory allows an ApiClient to create public transport and signing certificates, signed by the Trusted Registry by uploading a Certificate Signing Request (CSR). The ApiClient must keep the private key created when the CSR was created safe for later use. The Directory will allow the creation of OBWac certificate for transport and OBSeal certificate used to validate message signing.
 
-
+#### Step 4 - Download a Software Statement Assertion
+As previously mentioned the Software Statement Assertion is a jwt containing a json representation of the software statement signed or MACed using a JWE (Json Web Encryption) signature. More can be read about the Software Statement in the [OAuth 2.0 Dynamic Client Registration Protocol](https://www.rfc-editor.org/rfc/rfc7591#section-2.3).
 
 
