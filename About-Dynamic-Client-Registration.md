@@ -18,10 +18,22 @@ The above diagram shows the steps needed to onboard to use a protected API.
 
 ### Actors
 
-The ApiClientOrganisation - This is the organisation wishing to use the API
-The ApiClient - This is the app team within the ApiOrganisation wishing to use the API
-The Trusted Registry - This is a trusted registry. In the UK this is the Open Banking Directory, or the Open Banking Sandbox Directory. It is trust by both the ApiClient and the ApiProvider
-The ApiProvider - This is the system providing the protected APIs
+The **ApiClientOrganisation** - This is the organisation wishing to use the API  
+The **ApiClient** - This is the app team within the ApiOrganisation wishing to use the API  
+The **Trusted Registry** - This is a trusted registry. In the UK this is the Open Banking Directory, or the Open Banking Sandbox Directory. It is trust by both the ApiClient and the ApiProvider. In other eco-systems the registry will be different. In some cases it can be a registry provided by the ApiProvider. For example a US bank wishing to provide protected APIs could create their own Trusted Registry.  
+The **ApiProvider** - This is the system providing the protected APIs  
+
+
+
+#### Step 1 - Registration with the Trusted Registry
+The ApiClientOrganisation will need to register with the Trusted Registry. This step typically will involve the Trusted Registry asking the ApiClientOrganisation to prove who they are an provide levels of assurance to the Trusted Registry. In the UK Open Banking world, the Open Banking Registry registration process may involve providing details of their Financial Services Authority registration, key contacts within the organisation and other relevant assurances.
+
+#### Step 2 - Creating a Software Statement
+This step is likely to be different with differing Trusted Registries, but the purpose will be the same. A software statement must be created for each application that will partake in the ecosystem. When created a Software Statement will created along with all of the items needed to be able to perform Dynamic Client Registration with ApiProviders in the ecosystem. This will include:
+- Transport Keys
+- Signing Keys
+- The ability to produce a Software Statement Assertion (SSA), which is a json web token (jwt) signed by the Trusted Registry. The json payload will contain OAuth 2.0 related information required by the ApiProvider to perform Dynamic Client Registration. This will include items such as Roles, software redirect uris, and critically a jwks_uri that holds the public key that can be used to validate either the transport key or signing key used by the ApiClient. 
+
 
 
 
