@@ -1,7 +1,7 @@
 * [The Secure Api Gateway Documentation](Home)
     * [The Secure Api Gateway Implementation Status](SAPI-G-Implementation-Status)
     * [Understandingthe Secure Api Gateway](Understanding-SAPI-G)
-        * [What isthe Secure Api Gateway?](What-is-SAPI-G%3F)
+        * [What isthe Secure Api Gateway?](What-is-the-Secure-API-Gateway%3F)
             * [Supported Use Cases](Supported-Use-Cases)
             * [Standards](Standards)
         * [Repositories Overview](https://github.com/SecureApiGateway/SecureApiGateway/wiki/Repositories-Overview)
