@@ -10,11 +10,19 @@ https://fapi.openid.net/
 There is no specific FAPI standard covering Dynamic Client Registration, but the UK Open Banking specifications have the following specifications, which work and provide a good framework that can be compliant with both the OAuth 2.0 Dynamic Client Registration rfc, and result in a trusted FAPI compliant OAuth 2.0 client registration within the Authorization Server that protects the API.
 https://openbankinguk.github.io/dcr-docs-pub/v3.3/dynamic-client-registration.html
 
-How it works:
+## How it works
 
-![ApiClient 'Onboarding Process'](https://user-images.githubusercontent.com/1516395/203574150-ef65089e-8e73-477c-9431-5b7887f1161b.jpeg)
+![ApiClient 'Onboarding Process'](https://user-images.githubusercontent.com/1516395/203580979-6ac4dea2-972c-4315-8dda-910fb5f32a62.jpeg)
 
-The above diagram shows the ApiClient and the steps they need to perform to onboard 
+The above diagram shows the steps needed to onboard to use a protected API. 
+
+### Actors
+
+The ApiClientOrganisation - This is the organisation wishing to use the API
+The ApiClient - This is the app team within the ApiOrganisation wishing to use the API
+The Trusted Registry - This is a trusted registry. In the UK this is the Open Banking Directory, or the Open Banking Sandbox Directory. It is trust by both the ApiClient and the ApiProvider
+The ApiProvider - This is the system providing the protected APIs
+
 
 
 
