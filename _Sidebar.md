@@ -1,5 +1,5 @@
 * The Secure Api Gateway Documentation](.)
-    * The Secure Api Gateway Implementation Status](SAPI-G-Implementation-Status)
+    * [The Secure Api Gateway Implementation Status](SAPI-G-Implementation-Status)
     * [Understandingthe Secure Api Gateway](Understanding-SAPI-G)
         * [What isthe Secure Api Gateway?](What-is-SAPI-G%3F)
             * [Supported Use Cases](Supported-Use-Cases)
