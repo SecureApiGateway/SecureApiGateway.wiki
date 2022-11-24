@@ -1,9 +1,9 @@
 Before a Client can use a protected API it is necessary to perform 'Dynamic Client Registration'. This is the process whereby the client of the API (the ApiClient) registers to be able to use the API. In doing so they must prove who they are, and that they can be trusted. 
 
-The Dynamic Client Registration process is specified by the following rfcs:   
+The Dynamic Client Registration process is specified by the following rfcs:    
 [OAuth 2.0 Dynamic Client Registration Protocol](https://www.rfc-editor.org/rfc/rfc7591)  
-[OAuth 2.0 Dynamic Client Registration Management Protocol](https://www.rfc-editor.org/rfc/rfc7592.html)
-[OpenID Connect Dynamic Client Registration 1.0](https://openid.net/specs/openid-connect-registration-1_0.html)
+[OAuth 2.0 Dynamic Client Registration Management Protocol](https://www.rfc-editor.org/rfc/rfc7592.html)  
+[OpenID Connect Dynamic Client Registration 1.0](https://openid.net/specs/openid-connect-registration-1_0.html)  
 
 However, one must also consider the [Financial API Specifications](https://fapi.openid.net/#dev). FAPI is built upon OpenID Connect and OAuth 2.0 specs and "is an industry-led specification of JSON data schemas, security and privacy protocols to support use cases for commercial and investment banking accounts as well as insurance and credit card accounts". In reality, FAPI is a set of guidelines that dictate how to use both OpenID Connect and OAuth 2.0 to achieve an implementation that is secure enough for use when handling any sensitive or private data. 
 
