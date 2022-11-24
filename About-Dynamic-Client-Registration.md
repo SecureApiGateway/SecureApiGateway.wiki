@@ -54,7 +54,7 @@ The Software Statement will be signed by the issuing Trusted registry, and must 
 
 #### Step 5 - Perform Dynamic Client Registration
 
-The ApiClient now has everything required in order to perform Dynamic Client Registration. The URL to which the registration request is made will found in the `.well-known/openid-configuration` endpoint. The URL for this should be published by the ApiProvider in their developer guildelines. 
+The ApiClient now has everything required in order to perform Dynamic Client Registration. The URL to which the registration request is made will found in the ApiProvider's `.well-known/openid-configuration` endpoint. The URL for this should be published in their developer guildelines. 
 
 The form of the request will be dictated by the OAuth 2.0 Dynamic Client Registration request rfc. There is currently no FAPI Dynamic Client Registration specification, but
 
