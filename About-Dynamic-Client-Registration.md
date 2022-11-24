@@ -1,8 +1,8 @@
 Before a Client can use a protected API it is necessary to perform 'Dynamic Client Registration'. This is the process whereby the client of the API (the ApiClient) registers to be able to use the API. In doing so they must prove who they are, and that they can be trusted. 
 
-The Dynamic Client Registration process is specified by the following rfcs: 
-[OAuth 2.0 Dynamic Client Registration Protocol](https://www.rfc-editor.org/rfc/rfc7591)
-[OAuth 2.0 Dynamic Client Registration Management Protocol](https://www.rfc-editor.org/rfc/rfc7592.html)
+The Dynamic Client Registration process is specified by the following rfcs:   
+[OAuth 2.0 Dynamic Client Registration Protocol](https://www.rfc-editor.org/rfc/rfc7591)  
+[OAuth 2.0 Dynamic Client Registration Management Protocol](https://www.rfc-editor.org/rfc/rfc7592.html)  
 
 However, the Financial API specifications, themselves built upon OpenID Connect and OAuth 2.0 specs, have implications that affect how Dynamic Client Registration with a FAPI compliant API can be done. This is because it must be ensured that the ApiClient registration can't end up with a non-FAPI compliant OAuth2 client specified in the Authorization Server that is protecting the API. 
 Relevant FAPI specifications can be found here:
