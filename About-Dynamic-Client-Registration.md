@@ -80,7 +80,8 @@ The Secure API Gateway requires that:
 
 **Note 1**: The Secure API Gateway must be configured for each Trusted Registry. It must be able to:
   - Trust the certs used to create the https connection with any JWKS hosted by the Trusted Registry
-  - Validate the SSAs issued by the Trusted Registry against a pre-configured JWKs holding public certs that can validate the Trusted Registry's signing keys  
+  - Validate the SSAs issued by the Trusted Registry against a pre-configured JWKs holding public certs that can validate the Trusted Registry's signing keys    
+
 **Note 2**: Open Banking issued SSAs don't contain a jwks_uri claim. Instead they contain a claim called `software_jwks_endpoint`. The field of the SSA that the Secure API Gateway will used to obtain the URL of the JWKS can be configured to handle such situations. 
 
 
