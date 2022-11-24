@@ -1,4 +1,4 @@
-Before a Client can use a protected API it is necessary to perform 'Dynamic Client Registration'. This is the process whereby the client of the API (the ApiClient) registers to be able to use the API. In doing so they must prove who they are, and that they can be trusted. 
+Before a Client can use a protected API it is necessary to perform 'Dynamic Client Registration'. This is the process whereby the client of the API (the `ApiClient`) registers to be able to use the API. In doing so they must prove who they are, and that they can be trusted. 
 
 The Dynamic Client Registration process is specified by the following rfcs:    
 [OAuth 2.0 Dynamic Client Registration Protocol](https://www.rfc-editor.org/rfc/rfc7591)  
@@ -7,7 +7,7 @@ The Dynamic Client Registration process is specified by the following rfcs:
 
 However, one must also consider the [Financial API Specifications](https://fapi.openid.net/#dev). FAPI is built upon OpenID Connect and OAuth 2.0 specs and "is an industry-led specification of JSON data schemas, security and privacy protocols to support use cases for commercial and investment banking accounts as well as insurance and credit card accounts". In reality, FAPI is a set of guidelines that dictate how to use both OpenID Connect and OAuth 2.0 to achieve an implementation that is secure enough for use when handling any sensitive or private data. 
 
-The FAPI specs have implications that affect how Dynamic Client Registration with a FAPI compliant API can be done. This is because it must be ensured that the ApiClient registration can't end up with a non-FAPI compliant OAuth2 client specified in the Authorization Server that is protecting the API. 
+The FAPI specs have implications that affect how Dynamic Client Registration with a FAPI compliant API can be done. This is because it must be ensured that the `ApiClient` registration can't end up with a non-FAPI compliant OAuth2 client specified in the Authorization Server that is protecting the API. 
 
 There is no specific FAPI standard covering Dynamic Client Registration, but the UK Open Banking specifications have the following specifications that provide a good framework that can be compliant with the OAuth 2.0 Dynamic Client Registration rfc, and result in a trusted FAPI compliant OAuth 2.0 client registration within the Authorization Server that protects the API.
 
@@ -23,30 +23,30 @@ The above diagram shows the steps needed to onboard to use a protected API.
 
 The **ApiClientOrganisation** - This is the organisation wishing to use the API  
 The **ApiClient** - This is the app team within the ApiOrganisation wishing to use the API  
-The **Trusted Registry** - This is a trusted registry. In the UK this is the Open Banking Directory, or the Open Banking Sandbox Directory. It is trust by both the ApiClient and the ApiProvider. In other eco-systems the registry will be different. In some cases it can be a registry provided by the ApiProvider. For example a US bank wishing to provide protected APIs could create their own Trusted Registry.  
+The **Trusted Registry** - This is a trusted registry. In the UK this is the Open Banking Directory, or the Open Banking Sandbox Directory. It is trust by both the `ApiClient` and the `ApiProvider`. In other eco-systems the registry will be different. In some cases it can be a registry provided by the `ApiProvider`. For example a US bank wishing to provide protected APIs could create their own Trusted Registry.  
 The **ApiProvider** - This is the system providing the protected APIs  
 
 ### The Step in detail
 
 #### Step 1 - Registration with the Trusted Registry
-The ApiClientOrganisation will need to register with the Trusted Registry. This step typically will involve the Trusted Registry asking the ApiClientOrganisation to prove who they are and provide levels of assurance to the Trusted Registry. In the UK Open Banking world, the Open Banking Registry registration process may involve providing details of their Financial Services Authority registration, contacts within the organisation and other relevant assurances.
+The `ApiClientOrganisation` will need to register with the Trusted Registry. This step typically will involve the Trusted Registry asking the `ApiClientOrganisation` to prove who they are and provide levels of assurance to the Trusted Registry. In the UK Open Banking world, the Open Banking Registry registration process may involve providing details of their Financial Services Authority registration, contacts within the organisation and other relevant assurances.
 
 #### Step 2 - Creating a Software Statement
-This step is likely to be different with differing Trusted Registries, but the purpose will be the same. A software statement must be created for each application that will partake in the ecosystem. As an example, an ApiClientOrganisation that intends to offer two Open Banking applications to the market would have a Software Statement registered for each of those application's servers. They may also have other Software Statements relating to Development or Staging systems for each application. When created a Software Statement will created along with all of the items needed to be able to perform Dynamic Client Registration with ApiProviders in the ecosystem. This will include:
+This step is likely to be different with differing Trusted Registries, but the purpose will be the same. A software statement must be created for each application that will partake in the ecosystem. As an example, an `ApiClientOrganisation` that intends to offer two Open Banking applications to the market would have a Software Statement registered for each of those application's servers. They may also have other Software Statements relating to Development or Staging systems for each application. When created a Software Statement will created along with all of the items needed to be able to perform Dynamic Client Registration with `ApiProviders` in the ecosystem. This will include:
 - Transport Certificates
 - Signing Certificates
-- The ability to produce a Software Statement Assertion (SSA), which is a json web token (jwt) signed by the Trusted Registry. The json payload will contain OAuth 2.0 related information required by the ApiProvider to perform Dynamic Client Registration. This will include items such as Roles, software redirect uris, and critically a jwks_uri that holds the public key that can be used to validate either the transport key or signing key used by the ApiClient. There will be a unique jwks_uri for each Software Statement created.
+- The ability to produce a Software Statement Assertion (SSA), which is a json web token (jwt) signed by the Trusted Registry. The json payload will contain OAuth 2.0 related information required by the `ApiProvider` to perform Dynamic Client Registration. This will include items such as Roles, software redirect uris, and critically a `jwks_uri` that holds the public key that can be used to validate either the transport key or signing key used by the `ApiClient`. There will be a unique `jwks_uri` for each Software Statement created.
 
 #### Step 3 - Obtain Transport and Signing Keys
 Each Trusted Registry may have a different mechanism for achieving this step. However, the Open Banking Directory allow multiple ways of creating or associating keys with a Software Statement. 
 
 ##### eIDAS Certificates
-eIDAS certificates (containing the eIDAS public key) may be uploaded to the directory. eIDAS certificates typically only identify an ApiClientOrganisation and it is common for a single eIDAS certificate to be associated with multiple software statements. The Open Banking directory provides the ability to associate and disassociate an eIDAS certificate with Software Statements. There are two types of eIDAS certificates:
-- OBWac: The transport certificate as part of the Mutual Authentication TLS that allows the ApiProvider to validate that the TLS connection has been made by the ApiClient
-- OBSeal which may be used to validate that jwts have been signed by the ApiClient
-Once an eIDAS certificate has been uploaded to the Open Banking Directory it will be added to the jwks_uri that contains all of the certificates associated with a specific software statement. 
+eIDAS certificates (containing the eIDAS public key) may be uploaded to the directory. eIDAS certificates typically only identify an `ApiClientOrganisation` and it is common for a single eIDAS certificate to be associated with multiple software statements. The Open Banking directory provides the ability to associate and disassociate an eIDAS certificate with Software Statements. There are two types of eIDAS certificates:
+- OBWac: The transport certificate as part of the Mutual Authentication TLS that allows the `ApiProvider` to validate that the TLS connection has been made by the `ApiClient`
+- OBSeal which may be used to validate that jwts have been signed by the `ApiClient`
+Once an eIDAS certificate has been uploaded to the Open Banking Directory it will be added to the `jwks_uri` that contains all of the certificates associated with a specific software statement. 
 ##### OB Certificates
-eIDAS certificates are not always available to all participants in the UK Open Banking ecosystem, so the Open Banking directory allows an ApiClient to create public transport and signing certificates, signed by the Trusted Registry by uploading a Certificate Signing Request (CSR). The ApiClient must keep the private key created when the CSR was created safe for later use. The Directory will allow the creation of OBWac certificate for transport and OBSeal certificate used to validate message signing.
+eIDAS certificates are not always available to all participants in the UK Open Banking ecosystem, so the Open Banking directory allows an `ApiClient` to create public transport and signing certificates, signed by the Trusted Registry by uploading a Certificate Signing Request (CSR). The `ApiClient` must keep the private key created when the CSR was created safe for later use. The Directory will allow the creation of OBWac certificate for transport and OBSeal certificate used to validate message signing.
 
 #### Step 4 - Download a Software Statement Assertion
 
