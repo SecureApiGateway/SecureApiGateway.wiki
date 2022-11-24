@@ -65,6 +65,9 @@ Points of note:
 - The following fields are constrained by the FAPI specifications: `id_token_signed_response_alg`, `request_object_signing_alg`, `token_endpoint_auth_signing_alg`, `backchannel_token_delivery_mode` & `backchannel_authentication_request_signing_alg`
 
 
+![DynamicClientRegistrationRequest](https://user-images.githubusercontent.com/1516395/203782180-7ea146ed-0aea-41a3-8d16-9c3ac4d8a2cf.jpeg)
+
+The diagram above shows the form of the registration request.
 
 
 
