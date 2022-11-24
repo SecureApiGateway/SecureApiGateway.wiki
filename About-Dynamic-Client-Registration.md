@@ -2,14 +2,16 @@ Before a Client can use a protected API it is necessary to perform 'Dynamic Clie
 
 The Dynamic Client Registration process is specified by the following rfcs:   
 [OAuth 2.0 Dynamic Client Registration Protocol](https://www.rfc-editor.org/rfc/rfc7591)  
-[OAuth 2.0 Dynamic Client Registration Management Protocol](https://www.rfc-editor.org/rfc/rfc7592.html)  
+[OAuth 2.0 Dynamic Client Registration Management Protocol](https://www.rfc-editor.org/rfc/rfc7592.html)
+[OpenID Connect Dynamic Client Registration 1.0](https://openid.net/specs/openid-connect-registration-1_0.html)
 
-However, the Financial API specifications, themselves built upon OpenID Connect and OAuth 2.0 specs, have implications that affect how Dynamic Client Registration with a FAPI compliant API can be done. This is because it must be ensured that the ApiClient registration can't end up with a non-FAPI compliant OAuth2 client specified in the Authorization Server that is protecting the API. 
-Relevant FAPI specifications can be found here:
-https://fapi.openid.net/
+However, one must also consider the [Financial API Specifications](https://fapi.openid.net/#dev). FAPI is built upon OpenID Connect and OAuth 2.0 specs and "is an industry-led specification of JSON data schemas, security and privacy protocols to support use cases for commercial and investment banking accounts as well as insurance and credit card accounts". In reality, FAPI is a set of guidelines that dictate how to use both OpenID Connect and OAuth 2.0 to achieve an implementation that is secure enough for use when handling any sensitive or private data. 
 
-There is no specific FAPI standard covering Dynamic Client Registration, but the UK Open Banking specifications have the following specifications, which work and provide a good framework that can be compliant with both the OAuth 2.0 Dynamic Client Registration rfc, and result in a trusted FAPI compliant OAuth 2.0 client registration within the Authorization Server that protects the API.
-https://openbankinguk.github.io/dcr-docs-pub/v3.3/dynamic-client-registration.html
+The FAPI specs have implications that affect how Dynamic Client Registration with a FAPI compliant API can be done. This is because it must be ensured that the ApiClient registration can't end up with a non-FAPI compliant OAuth2 client specified in the Authorization Server that is protecting the API. 
+
+There is no specific FAPI standard covering Dynamic Client Registration, but the UK Open Banking specifications have the following specifications that provide a good framework that can be compliant with the OAuth 2.0 Dynamic Client Registration rfc, and result in a trusted FAPI compliant OAuth 2.0 client registration within the Authorization Server that protects the API.
+
+[The Open Banking Dynamic Client Registration Specifications](https://openbankinguk.github.io/dcr-docs-pub/v3.3/dynamic-client-registration.html)
 
 ## How it works
 
@@ -56,7 +58,14 @@ The Software Statement will be signed by the issuing Trusted registry, and must 
 
 The ApiClient now has everything required in order to perform Dynamic Client Registration. The URL to which the registration request is made will found in the ApiProvider's `.well-known/openid-configuration` endpoint. The URL for this should be published in their developer guildelines. 
 
-The form of the request will be dictated by the OAuth 2.0 Dynamic Client Registration request rfc. There is currently no FAPI Dynamic Client Registration specification, but
+The form of the request will be dictated by the OAuth 2.0 Dynamic Client Registration request rfc and the OpenID Connect Dynamic Client Registration 1.0 specifications. As previously mentioned, there is currently no FAPI Dynamic Client Registration specification, but there is a [UK Open Banking Dynamic Client Registration specification](https://openbankinguk.github.io/dcr-docs-pub/v3.3/dynamic-client-registration.html) that may be followed to ensure that we end up with a FAPI compliant OAuth 2.0 client registration in the ApiProvider's Authorization Server. 
+Points of note:
+- Provision of a software statement is mandated. 
+- token_endpoint_auth_method is mandatory, but allows values that are Non-FAPI compliant, although the enhanced definition states that "It should be noted that only tls_client_auth and private_key_jwt are FAPI compliant."
+- The following fields are constrained by the FAPI specifications: `id_token_signed_response_alg`, `request_object_signing_alg`, `token_endpoint_auth_signing_alg`, `backchannel_token_delivery_mode` & `backchannel_authentication_request_signing_alg`
+
+
+
 
 
 
