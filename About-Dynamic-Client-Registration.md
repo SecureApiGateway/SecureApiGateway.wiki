@@ -76,8 +76,7 @@ The Secure API Gateway requires that:
 - the registration request object has been signed using the signing key associated with the signing certificate that is associated with the Software Statement created by the ApiClient in the Trusted Registry. 
 - the Software Statement must conform to the relevant sections of the OAuth 2.0 Dynamic Client Registration specification, i.e. [section 2.3](https://www.rfc-editor.org/rfc/rfc7591#section-2.3) and contain claims specified in accordance with the client metadata specification found in [section 2](https://www.rfc-editor.org/rfc/rfc7591#section-2)
 - the Software Statement Assertion has been signed by a Trusted Registry that is trusted by the Secure API Gateway (see Note 1 below)
-- the jwks_uri claim must be present in the software statement. It must point to the JWKS that was created by the Trusted Directory 
-- 
+- the jwks_uri claim must be present in the software statement. It must point to the JWKS that was created by the Trusted Directory to hold the public keys associated with the Software Statement
 
 
 
