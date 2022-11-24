@@ -50,7 +50,13 @@ eIDAS certificates are not always available to all participants in the UK Open B
 
 As previously mentioned the Software Statement Assertion is a jwt containing a json representation of the software statement signed or MACed using a JWE (Json Web Encryption) signature. More can be read about the Software Statement in the [OAuth 2.0 Dynamic Client Registration Protocol](https://www.rfc-editor.org/rfc/rfc7591#section-2.3)
 
-The Software Statement will be signed by the issuing Trusted registry, and must be able to be validated by public keys found in that trusted registry's jwks_uri. This jwks_uri holds the public keys used by the Trusted Registry and should not be confused with the jwks_uri that is created by the Trusted Registry for each Software Statement. 
+The Software Statement will be signed by the issuing Trusted registry, and must be able to be validated by public keys found in that trusted registry's jwks_uri. This jwks_uri holds the public keys used by the Trusted Registry and should not be confused with the jwks_uri that is created by the Trusted Registry for each Software Statement.
+
+#### Step 5 - Perform Dynamic Client Registration
+
+The ApiClient now has everything required in order to perform Dynamic Client Registration. The URL to which the registration request is made will found in the `.well-known/openid-configuration` endpoint. The URL for this should be published by the ApiProvider in their developer guildelines. 
+
+The form of the request will be dictated by the OAuth 2.0 Dynamic Client Registration request rfc. There is currently no FAPI Dynamic Client Registration specification, but
 
 
 
