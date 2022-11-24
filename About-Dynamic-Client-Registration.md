@@ -29,7 +29,7 @@ The **ApiProvider** - This is the system providing the protected APIs
 ### The Step in detail
 
 #### Step 1 - Registration with the Trusted Registry
-The ApiClientOrganisation will need to register with the Trusted Registry. This step typically will involve the Trusted Registry asking the ApiClientOrganisation to prove who they are an provide levels of assurance to the Trusted Registry. In the UK Open Banking world, the Open Banking Registry registration process may involve providing details of their Financial Services Authority registration, contacts within the organisation and other relevant assurances.
+The ApiClientOrganisation will need to register with the Trusted Registry. This step typically will involve the Trusted Registry asking the ApiClientOrganisation to prove who they are and provide levels of assurance to the Trusted Registry. In the UK Open Banking world, the Open Banking Registry registration process may involve providing details of their Financial Services Authority registration, contacts within the organisation and other relevant assurances.
 
 #### Step 2 - Creating a Software Statement
 This step is likely to be different with differing Trusted Registries, but the purpose will be the same. A software statement must be created for each application that will partake in the ecosystem. When created a Software Statement will created along with all of the items needed to be able to perform Dynamic Client Registration with ApiProviders in the ecosystem. This will include:
