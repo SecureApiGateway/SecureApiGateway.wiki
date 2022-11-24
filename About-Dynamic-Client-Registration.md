@@ -72,11 +72,16 @@ The diagram above shows the form of the registration request.
 ## How does the Secure API Gateway handle registration requests?
 
 The Secure API Gateway requires that:
-- the registration request object contains the software_statement claim
+- the registration request object contains the `software_statement` claim
 - the registration request object has been signed using the signing key associated with the signing certificate that is associated with the Software Statement created by the ApiClient in the Trusted Registry. 
 - the Software Statement must conform to the relevant sections of the OAuth 2.0 Dynamic Client Registration specification, i.e. [section 2.3](https://www.rfc-editor.org/rfc/rfc7591#section-2.3) and contain claims specified in accordance with the client metadata specification found in [section 2](https://www.rfc-editor.org/rfc/rfc7591#section-2)
 - the Software Statement Assertion has been signed by a Trusted Registry that is trusted by the Secure API Gateway (see Note 1 below)
-- the jwks_uri claim must be present in the software statement. It must point to the JWKS that was created by the Trusted Directory to hold the public keys associated with the Software Statement
+- the jwks_uri claim must be present in the software statement. It must point to the JWKS that was created by the Trusted Directory to hold the public keys associated with the Software Statement (see Note 2 below)
+
+**Note 1**: The Secure API Gateway must be configured for each Trusted Registry. It must be able to:
+  - Trust the certs used to create the https connection with any JWKS hosted by the Trusted Registry
+  - Validate the SSAs issued by the Trusted Registry against a pre-configured JWKs holding public certs that can validate the Trusted Registry's signing keys
+**Note 2**: Open Banking issued SSAs don't contain a jwks_uri claim. Instead they contain a claim called `software_jwks_endpoint`. The field of the SSA that the Secure API Gateway will used to obtain the URL of the JWKS can be configured to handle such situations. 
 
 
 
