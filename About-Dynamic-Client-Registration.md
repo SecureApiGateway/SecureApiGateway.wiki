@@ -1,17 +1,4 @@
-Before a Client can use a protected API it is necessary to perform 'Dynamic Client Registration'. This is the process whereby the client of the API (the `ApiClient`) registers to be able to use the API. In doing so they must prove who they are, and that they can be trusted. 
-
-The Dynamic Client Registration process is specified by the following rfcs:    
-[OAuth 2.0 Dynamic Client Registration Protocol](https://www.rfc-editor.org/rfc/rfc7591)  
-[OAuth 2.0 Dynamic Client Registration Management Protocol](https://www.rfc-editor.org/rfc/rfc7592.html)  
-[OpenID Connect Dynamic Client Registration 1.0](https://openid.net/specs/openid-connect-registration-1_0.html)  
-
-However, one must also consider the [Financial API Specifications](https://fapi.openid.net/#dev). FAPI is built upon OpenID Connect and OAuth 2.0 specs and "is an industry-led specification of JSON data schemas, security and privacy protocols to support use cases for commercial and investment banking accounts as well as insurance and credit card accounts". In reality, FAPI is a set of guidelines that dictate how to use both OpenID Connect and OAuth 2.0 to achieve an implementation that is secure enough for use when handling any sensitive or private data. 
-
-The FAPI specs have implications that affect how Dynamic Client Registration with a FAPI compliant API can be done. This is because it must be ensured that the `ApiClient` registration can't end up with a non-FAPI compliant OAuth2 client specified in the Authorization Server that is protecting the API. 
-
-There is no specific FAPI standard covering Dynamic Client Registration, but the UK Open Banking specifications have the following specifications that provide a good framework that can be compliant with the OAuth 2.0 Dynamic Client Registration rfc, and result in a trusted FAPI compliant OAuth 2.0 client registration within the Authorization Server that protects the API.
-
-[The Open Banking Dynamic Client Registration Specifications](https://openbankinguk.github.io/dcr-docs-pub/v3.3/dynamic-client-registration.html)
+In this article we are going to examine how a FinTec company can sign up to use a protected API, and how the Secure API Gateway supports this process using Dynamic Client Registration (DCR). 
 
 ## How it works
 
@@ -55,6 +42,21 @@ As previously mentioned the Software Statement Assertion is a jwt containing a j
 The Software Statement will be signed by the issuing Trusted registry, and must be able to be validated by public keys found in that trusted registry's jwks_uri. This jwks_uri holds the public keys used by the Trusted Registry and should not be confused with the jwks_uri that is created by the Trusted Registry for each Software Statement.
 
 #### Step 5 - Perform Dynamic Client Registration
+
+Before a Client can use a protected API it is necessary to perform 'Dynamic Client Registration'. This is the process whereby the `ApiClient` registers programmatically, via an API, to be able to use the protected APIs. In doing so they must prove who they are, and that they are trusted by a Trusted Registry. 
+
+The Dynamic Client Registration process is specified by the following rfcs:    
+[OAuth 2.0 Dynamic Client Registration Protocol](https://www.rfc-editor.org/rfc/rfc7591)  
+[OAuth 2.0 Dynamic Client Registration Management Protocol](https://www.rfc-editor.org/rfc/rfc7592.html)  
+[OpenID Connect Dynamic Client Registration 1.0](https://openid.net/specs/openid-connect-registration-1_0.html)  
+
+It is not enough to simply consider those specifications though, one must also consider the [Financial API Specifications](https://fapi.openid.net/#dev). FAPI is built upon OpenID Connect and OAuth 2.0 specs and "is an industry-led specification of JSON data schemas, security and privacy protocols to support use cases for commercial and investment banking accounts as well as insurance and credit card accounts". In reality, FAPI is a set of guidelines that dictate how to use both OpenID Connect and OAuth 2.0 to achieve an implementation that is secure enough for use when handling any sensitive or private data. 
+
+The FAPI specs have implications that affect how Dynamic Client Registration with a FAPI compliant API can be done. This is because it must be ensured that the `ApiClient` registration can't end up with a non-FAPI compliant OAuth2 client specified in the Authorization Server that is protecting the API. 
+
+There is no specific FAPI standard covering Dynamic Client Registration, but the UK Open Banking specifications have the following specifications that provide a good framework that can be compliant with the OAuth 2.0 Dynamic Client Registration rfc, and result in a trusted FAPI compliant OAuth 2.0 client registration within the Authorization Server that protects the API.
+
+[The Open Banking Dynamic Client Registration Specifications](https://openbankinguk.github.io/dcr-docs-pub/v3.3/dynamic-client-registration.html)
 
 The ApiClient now has everything required in order to perform Dynamic Client Registration. The URL to which the registration request is made will found in the ApiProvider's `.well-known/openid-configuration` endpoint. The URL for this should be published in their developer guildelines. 
 
