@@ -10,7 +10,7 @@ The above diagram shows the steps needed to onboard to use a protected API.
 
 The **ApiClientOrganisation** - This is the organisation wishing to use the API  
 The **ApiClient** - This is the app team within the ApiOrganisation wishing to use the API  
-The **Trusted Registry** - This is a trusted registry. In the UK this is the Open Banking Directory, or the Open Banking Sandbox Directory. It is trust by both the `ApiClient` and the `ApiProvider`. In other eco-systems the registry will be different. In some cases it can be a registry provided by the `ApiProvider`. For example a bank wishing to provide innovative new custom APIs outside of a regulated system could create their own Trusted Registry.  
+The **Trusted Registry** - This is a trusted registry. In the UK this is the Open Banking Directory, or the Open Banking Sandbox Directory. It is trusted by both the `ApiClient` and the `ApiProvider`. In other eco-systems the registry will be different. In some cases it can be a registry provided by the `ApiProvider`. For example a bank wishing to provide innovative new custom APIs outside of a regulated system could create their own Trusted Registry.  
 The **ApiProvider** - This is the system providing the protected APIs  
 
 ### The Steps in detail
