@@ -82,7 +82,7 @@ The Secure API Gateway requires that:
 
 **Note 1**: The Secure API Gateway must be configured for each Trusted Registry. It must be able to:
   - Trust the certs used to create the https connection with any JWKS hosted by the Trusted Registry
-  - Validate the SSAs issued by the Trusted Registry against a pre-configured JWKs holding public certs that can validate the Trusted Registry's signing keys    
+  - Validate the SSAs issued by the Trusted Registry against a pre-configured JWKS holding public certs that can validate the Trusted Registry's signing keys    
 
 **Note 2**: Open Banking issued SSAs don't contain a jwks_uri claim. Instead they contain a claim called `software_jwks_endpoint`. The field of the SSA that the Secure API Gateway will used to obtain the URL of the JWKS can be configured to handle such situations. 
 
@@ -91,14 +91,16 @@ The Secure API Gateway requires that:
 
 To validate the DCR request the Secure API Gateway will perform the following steps:
 
-- Obtain the SSA from the software_statement claim in the request jwt that is sent as the body of the POST request to the /register endpoint.
+- Obtain the SSA from the software_statement claim in the registration request jwt that is sent as the body of the POST request to the /register endpoint.
 - Validate the SSA signature using the JWKS of the Trusted Registries it has been configured to trust
 - Obtain the JWKS for the Software Statement from the SSA claims (default is the jwks_uri claim, but this can be overridden for different Trusted Registries)
-- Validate the request jwt using the Software Statement JWKS obtained from the SSA
+- Validate the request jwt signature using the Software Statement JWKS obtained from the SSA
 - Perform checks on the SSA/Request JWT as described by the relevant Dynamic Client Registration Specifications
 - Ensure the request is FAPI compliant
 - Create the OAuth2 Client registration and provide the response to the `ApiClient`
 
 ## Summing up
 
-Hopefully this article has given an overview of the process by which a Client (e.g. a FinTec) can register securely to use a protected API. In cases such as the UK Open Banking there is a central Trusted Registry run by a governing body, and in other cases the provider of the API may themselves choose to run such a registry. In all cases there will be a 'vetting process' during which the Api Client will need to prove their suitability and trustworthiness to join the API ecosystem. The Secure API Gateway uses certificates and software statements issued by the Trusted Registry to determine if the Client attempting to perform Dynamic Client Registration is trustworthy enough to be given access to the secured APIs. 
+Hopefully this article has given an overview of the process by which a Client (e.g. a FinTech) can register securely to use a protected API. In cases such as the UK Open Banking, there is a central Trusted Registry run by a governing body, and in other cases the provider of the API may themselves choose to run such a registry. In all cases there will be a 'vetting process' during which the `ApiClient` will need to prove their suitability and trustworthiness to join the API ecosystem. 
+
+The Secure API Gateway uses certificates and software statements issued by the Trusted Registry to determine if the `ApiClient` attempting to perform Dynamic Client Registration is trustworthy enough to be given access to the secured APIs. 
