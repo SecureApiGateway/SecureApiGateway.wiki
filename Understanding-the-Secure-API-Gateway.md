@@ -5,4 +5,4 @@
 * [Open Banking Flows](Open-Banking-Flows)
 
 # Technical Overviews
-* [Supporting Dynamic Client Registration](About-Dynamic-Client-Registration)
+* [Implementing Dynamic Client Registration](About-Dynamic-Client-Registration)
