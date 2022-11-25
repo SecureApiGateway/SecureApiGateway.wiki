@@ -85,5 +85,15 @@ The Secure API Gateway requires that:
 **Note 2**: Open Banking issued SSAs don't contain a jwks_uri claim. Instead they contain a claim called `software_jwks_endpoint`. The field of the SSA that the Secure API Gateway will used to obtain the URL of the JWKS can be configured to handle such situations. 
 
 
+### Validation of the request
 
+To validate the DCR request the Secure API Gateway will perform the following steps:
+
+- Obtain the SSA from the software_statement claim in the request jwt that is sent as the body of the POST request to the /register endpoint.
+- Validate the SSA signature using the JWKS of the Trusted Registries it has been configured to trust
+- Obtain the JWKS for the Software Statement from the SSA claims (default is the jwks_uri claim, but this can be overridden for different Trusted Registries)
+- Validate the request jwt using the Software Statement JWKS obtained from the SSA
+- Perform checks on the SSA/Request JWT as described by the relevant Dynamic Client Registration Specifications
+- Ensure the request is FAPI compliant
+- Create the OAuth2 Client registration and provide the response to the `ApiClient`
 
