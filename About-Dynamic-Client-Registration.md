@@ -1,4 +1,4 @@
-In this article we are going to examine how a FinTec company can sign up to use a protected API, and how the Secure API Gateway supports this process using Dynamic Client Registration (DCR). 
+In this article we are going to examine how a FinTec company can sign up to use a protected API, and how the Secure API Gateway supports this process using Dynamic Client Registration (DCR).
 
 ## How it works
 
@@ -13,7 +13,7 @@ The **ApiClient** - This is the app team within the ApiOrganisation wishing to u
 The **Trusted Registry** - This is a trusted registry. In the UK this is the Open Banking Directory, or the Open Banking Sandbox Directory. It is trust by both the `ApiClient` and the `ApiProvider`. In other eco-systems the registry will be different. In some cases it can be a registry provided by the `ApiProvider`. For example a US bank wishing to provide protected APIs could create their own Trusted Registry.  
 The **ApiProvider** - This is the system providing the protected APIs  
 
-### The Step in detail
+### The Steps in detail
 
 #### Step 1 - Registration with the Trusted Registry
 The `ApiClientOrganisation` will need to register with the Trusted Registry. This step typically will involve the Trusted Registry asking the `ApiClientOrganisation` to prove who they are and provide levels of assurance to the Trusted Registry. In the UK Open Banking world, the Open Banking Registry registration process may involve providing details of their Financial Services Authority registration, contacts within the organisation and other relevant assurances.
@@ -99,3 +99,6 @@ To validate the DCR request the Secure API Gateway will perform the following st
 - Ensure the request is FAPI compliant
 - Create the OAuth2 Client registration and provide the response to the `ApiClient`
 
+## Summing up
+
+Hopefully this article has given an overview of the process by which a Client (e.g. a FinTec) can register securely to use a protected API. In cases such as the UK Open Banking there is a central Trusted Registry run by a governing body, and in other cases the provider of the API may themselves choose to run such a registry. In all cases there will be a 'vetting process' during which the Api Client will need to prove their suitability and trustworthiness to join the API ecosystem. The Secure API Gateway uses certificates and software statements issued by the Trusted Registry to determine if the Client attempting to perform Dynamic Client Registration is trustworthy enough to be given access to the secured APIs. 
