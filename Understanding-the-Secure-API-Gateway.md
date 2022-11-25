@@ -3,3 +3,6 @@
 * [Architecture](Architecture)
 * [Components Overview](Components)
 * [Open Banking Flows](Open-Banking-Flows)
+
+# Technical Overviews
+* [About Dynamic Client Registration](About-Dynamic-Client-Registration)
