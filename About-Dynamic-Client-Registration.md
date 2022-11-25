@@ -1,4 +1,4 @@
-In this article we are going to examine how a FinTec company can sign up to use a protected API, and how the Secure API Gateway supports this process using Dynamic Client Registration (DCR).
+In this article we are going to examine how a FinTech company can sign up to use a protected API, and how the Secure API Gateway supports this process using Dynamic Client Registration (DCR).
 
 ## How it works
 
