@@ -542,23 +542,6 @@ The prebuilt routes fall into the following categories:
 | [AuditConsent](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-ScriptableFilters#AuditConsent)                                                                           | Scriptable | Request    | Prepares the consent audit trail in JSON format                                                 |
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/HeaderFilter.html)                                                                                                                   | OOTB       | Request    | Adds host header for downstream resource server                                                 |
 
-## Token endpoint
-
-### 54 - Open Banking OAuth 2.0 Token Endpoint
-
-* Protected system: Identity Cloud or AM
-* Resources protected by the route: `/access_token`
-* Filters chain:
-
-| Filter name                                                                                                                                           | Type       | Applies on | Description                                                                                                              |
-|-------------------------------------------------------------------------------------------------------------------------------------------------------|------------|------------|--------------------------------------------------------------------------------------------------------------------------|
-| [ObResponseCheck](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-ScriptableFilters#ObResponseCheck)                 | Scriptable | Response   | Ensures the response is compliant with the Open Banking specifications                                                   |
-| [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/HeaderFilter.html)                                                               | OOTB       | Request    | Adds host header to downstream request                                                                                   |
-| [CertificateThumbprintFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/CertificateThumbprintFilter.html)                                 | OOTB       | Request    | Extracts the client certificate thumbprint for use in certificate bound access tokens                                    |
-| [AddCnf](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-ScriptableFilters#AddCnf)                                   | Scriptable | Request    | Adds the extracted certificate thumbprint to the token request                                                           |
-| [ClientCredentialsOAuth2ClientFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/ClientCredentialsOAuth2ClientFilter.html)                 | OOTB       | Request    | Adds the gateway access token to the request (custom AT modification script checks access token to enforce route via IG) |
-| [AddGatewayAuthorization](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-ScriptableFilters#AddGatewayAuthorization) | Scriptable | Request    | Adds gateway access token to downstream request                                                                          |
-
 ### 55 - Open Banking International Standing Order Consent
 
 * Protected system: Identity Cloud or IDM
@@ -674,7 +657,7 @@ This route is used to patch IDM with the content of the JSON / XML file payment 
 | [Validate File](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-ScriptableFilters#validatefileconsent) | Scriptable | Request    | Sends an asynchronous request to the RS backend in order to validate the XML or JSON file payment file content                                  | 
 | [Patch File Consent](https://github.com/SecureApiGateway/SecureApiGateway/wiki/patchfileconsent) | Scriptable | Request    | Sends an asynchronous request to Identity Cloud or IDM to patch a file payment consent with the status AwaitingAuthorisation                                  | 
 
-### 60 - Open Banking File Payments Submission
+### 60 - Open Banking File Payment Submission
 * Protected system: Resource Server
 * Resources protected by the route: `/pisp/file-payments$`
 * Filters chain:
@@ -721,6 +704,7 @@ This route is used to patch IDM with the content of the JSON / XML file payment 
 | [AuditConsent](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-ScriptableFilters#AuditConsent)                                   | Scriptable | Request    | Prepares the consent audit trail in JSON format                                                 |
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/HeaderFilter.html)                                                                           | OOTB       | Request    | Adds host header for downstream resource server                                                 |
 
+
 ### 62 - Open Banking Domestic VRP Consent
 
 * Protected system: Identity Cloud or IDM
@@ -743,9 +727,9 @@ This route is used to patch IDM with the content of the JSON / XML file payment 
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/HeaderFilter.html)                                                                           | OOTB       | Request    | Adds host header for downstream resource server                                                                                                               |
 | [ClientCredentialsOAuth2ClientFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/ClientCredentialsOAuth2ClientFilter.html)                             | OOTB       | Request    | Adds the access token to the Identity Cloud or IDM request                                                                                                    |
 
-### 62 - Open Banking RS Domestic VRP Consent Funds Confirmation
+### 63 - Open Banking RS Domestic VRP Consent Funds Confirmation
 * Protected system: Resource Server
-* Resources protected by the route: /pisp/domestic-vrp-consents/.*/funds-confirmation$
+* Resources protected by the route: `/pisp/domestic-vrp-consents/.*/funds-confirmation$`
 * Filters chain:
 
 | Filter name                                                                                                                                                                                               | Type       | Applies on | Description                                                                                     |
@@ -764,6 +748,22 @@ This route is used to patch IDM with the content of the JSON / XML file payment 
 | [AuditConsent](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-ScriptableFilters#AuditConsent)                                                                           | Scriptable | Request    | Prepares the consent audit trail in JSON format                                                 |
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/HeaderFilter.html)                                                                                                                   | OOTB       | Request    | Adds host header for downstream resource server  
 
+## Token endpoint
+
+### 54 - Open Banking OAuth 2.0 Token Endpoint
+
+* Protected system: Identity Cloud or AM
+* Resources protected by the route: `/access_token`
+* Filters chain:
+
+| Filter name                                                                                                                                           | Type       | Applies on | Description                                                                                                              |
+|-------------------------------------------------------------------------------------------------------------------------------------------------------|------------|------------|--------------------------------------------------------------------------------------------------------------------------|
+| [ObResponseCheck](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-ScriptableFilters#ObResponseCheck)                 | Scriptable | Response   | Ensures the response is compliant with the Open Banking specifications                                                   |
+| [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/HeaderFilter.html)                                                               | OOTB       | Request    | Adds host header to downstream request                                                                                   |
+| [CertificateThumbprintFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/CertificateThumbprintFilter.html)                                 | OOTB       | Request    | Extracts the client certificate thumbprint for use in certificate bound access tokens                                    |
+| [AddCnf](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-ScriptableFilters#AddCnf)                                   | Scriptable | Request    | Adds the extracted certificate thumbprint to the token request                                                           |
+| [ClientCredentialsOAuth2ClientFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/ClientCredentialsOAuth2ClientFilter.html)                 | OOTB       | Request    | Adds the gateway access token to the request (custom AT modification script checks access token to enforce route via IG) |
+| [AddGatewayAuthorization](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-ScriptableFilters#AddGatewayAuthorization) | Scriptable | Request    | Adds gateway access token to downstream request                                                                          |
 
 ## Internal repo
 
