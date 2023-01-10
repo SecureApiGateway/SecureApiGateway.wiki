@@ -9,6 +9,7 @@
         * [Components](Components)
             * [IG Routes](IG-Routes)
             * [IG Scripts](IG-Scripts)
+            * [IG Extensions Java Module](IG-Extensions-Java-Module)
             * [Test Certificate Authority](Test-Certificate-Authority)
         * [Open Banking Flows](Open-Banking-Flows)
             * [Dynamic client registration flow](Dynamic-client-registration-flow)
