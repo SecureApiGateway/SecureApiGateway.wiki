@@ -26,7 +26,39 @@ Therefore, it is the task of the filters later in the chain to implement DCR and
 
 If the filter determines that the request is valid then it will pass it on to the next in the chain, otherwise it will return with a HTTP error response.
 
-#### Config
+#### Usage
+```
+{
+          "name": string,   
+          "type": "FAPIAdvancedDCRValidationFilter",
+          "config": {
+            "clientTlsCertHeader": string,
+            "supportedSigningAlgorithms": [ string, ... ],
+            "supportedTokenEndpointAuthMethods": [ string, ... ],
+            "registrationObjectSigningFieldNames": [ string, ... ]
+          }
+}
+```
+#### Configuration
+##### "clientTlsCertHeader": string, required
+
+The name of the header in which the client's TLS certificate can be found. The cert should be a x509 cert which is PEM encoded then URL 
+encoded. 
+The `ssl-client-cert` value used in our example, is the header that nginx will add the client cert to
+
+##### "supportedSigningAlgorithms": array of string, optional
+The JWS algorithms supported for messaging signing.
+Default value: `["PS256", "ES256"]`
+
+##### "supportedTokenEndpointAuthMethods": array of string, optional
+The DCR token_endpoint_auth_methods supported.
+Default value: `["tls_client_auth", "self_signed_tls_client_auth", "private_key_jwt"]`
+
+##### "registrationObjectSigningFieldNames": array of string, optional
+The fields within the registration request object to validate against the supportedSigningAlgorithms.
+Default value: `["token_endpoint_auth_signing_alg", "id_token_signed_response_alg", "request_object_signing_alg"]`
+
+#### Example
 Minimum configuration to use the Filter:
 ```
 {
@@ -51,16 +83,6 @@ Filter configuration for Open Banking UK:
           }
 }
 ```
-
-| config option                       | type     | description                                                                                                                                                                                                                                                   | default                                                                                           | Open Banking UK                                                                                        |
-|-------------------------------------|----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------|
-| clientTlsCertHeader                 | string   | The name of the header in which the client's TLS certificate can be found.<br/>The cert should be a x509 cert which is PEM encoded then URL encoded<br/>The `ssl-client-cert` value used in our example, is the header that nginx will add the client cert to | None, this must be configured                                                                     | Must be configured                                                                                     |
-| supportedSigningAlgorithms          | string[] | The JWS algorithms supported for messaging signing                                                                                                                                                                                                            | ["PS256", "ES256"]                                                                                | ["PS256"]<br/>OB is more restrictive and only permits the use of PS256                                 |
-| supportedTokenEndpointAuthMethods   | string[] | The DCR token_endpoint_auth_methods supported                                                                                                                                                                                                                 | ["tls_client_auth", "self_signed_tls_client_auth", "private_key_jwt"]                             | ["tls_client_auth", "private_key_jwt"]<br/>Or just one of these methods if the ASPSP only supports one |
-| registrationObjectSigningFieldNames | string[] | The fields within the registration request object to validate against the supportedSigningAlgorithms                                                                                                                                                          | ["token_endpoint_auth_signing_alg", "id_token_signed_response_alg", "request_object_signing_alg"] | As per the default                                                                                     |
-
-
-
 ### FetchApiClientFilter
 TBC
 ### FetchTrustedDirectoryFilter
