@@ -24,6 +24,8 @@ The Filter should be configured in the chain before the filters which actually i
 The Filter only does validation and is agnostic of the particular API for which DCR is being done, such as Open Banking UK.
 Therefore, it is the task of the filters later in the chain to implement DCR and API specific validations.
 
+If the filter determines that the request is valid then it will pass it on to the next in the chain, otherwise it will return with a HTTP error response.
+
 #### Config
 Minimum configuration to use the Filter:
 ```
