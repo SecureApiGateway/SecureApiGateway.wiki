@@ -187,6 +187,7 @@ See [RestJwkSetService](#RestJwkSetService) and [CaffeineCachingJwkSetService](#
 TBC
 
 ## Services
+These are classes which provide functionality that is used by the Filters above and/or the IG Scripts.
 ### RestJwkSetService
 This service provides functionality for retrieving JWKS (JWK Sets) via a REST API call.
 See detailed documentation:
