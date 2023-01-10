@@ -151,7 +151,37 @@ of the software statement of the ApiClient.
 }
 ```
 ### FetchApiClientJwksFilter
-TBC
+Retrieves the JWKS (JWK Set) containing the keys for an ApiClient that are registered with a TrustedDirectory.
+
+The data is then made available as a `org.forgerock.json.jose.jwk.JWKSet` via key: `"apiClientJwkSet"` of the AttributesContext.
+
+This filter relies on both ApiClient and TrustedDriectory data being available in the attributes context, therefore needs to be installed after filters which set these attributes, typically: (FetchApiClientFilter)[#FetchApiClientFilter] and (FetchTrustedDirectoryFilter)[#FetchTrustedDirectoryFilter]
+
+#### Usage
+```
+{
+          "name": string,   
+          "type": "FetchApiClientJwksFilter",
+          "config": {
+            "jwkSetService": JwkSetService reference,
+          }
+}
+```
+#### Configuration
+##### "jwkSetService": JwkSetService reference, required
+Reference to a JwkSetService instance. This service will be used to fetch remote JWKS by URI i.e. when the software statement defines a jwks_uri claim.
+See [RestJwkSetService](#RestJwkSetService) and [CaffeineCachingJwkSetService](#CaffeineCachingJwkSetService)
+
+#### Example
+```
+{
+            "name": "FetchApiClientJwksFilter",
+            "type": "FetchApiClientJwksFilter",
+            "config": {
+              "jwkSetService": "OBJwkSetService"
+            }
+}
+```
 ### TransportCertValidationFilter
 TBC
 
