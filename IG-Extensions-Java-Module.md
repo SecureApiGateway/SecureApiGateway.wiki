@@ -9,8 +9,8 @@ Overview of functionality provided:
 * Services
   * Classes which provide functionality that can be reused in Filters and Scripts, example: RsaJwtSignatureValidator (which validates a SignedJwt)
 * Data model objects
-  * Classes which model data types used by SAPI-G to implement functionality, such as ApiClient class which models the apiClient managed object in IDM and TrustedDirectory which models the configuration of a Trusted Directory instance (such as the Open Banking Directory) to allow registration and validation functionality to be built in a generic fashion.
-* Util methods
+  * ApiClient - models an apiClient object in IDM; this contains all of the data relating to an individual OAuth 2 client registration
+  * TrustedDirectory - models Trusted Directory configuration, which allows DCR registration logic and Secure API access validation logic to be built in a generic way
 
 Documentation for individual Filters and Services will be provided in subsequent sections.
 
