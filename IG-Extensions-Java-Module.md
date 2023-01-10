@@ -144,7 +144,7 @@ See [TrustedDirectoryService](#TrustedDirectoryService)
 #### Example
 ```
 {
-           "name": "FetchTrustedDirectoryFilter",
+            "name": "FetchTrustedDirectoryFilter",
             "type": "FetchTrustedDirectoryFilter",
             "config": {
               "trustedDirectoryService": "TrustedDirectoriesService"
