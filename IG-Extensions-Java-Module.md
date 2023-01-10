@@ -73,7 +73,6 @@ Minimum configuration to use the Filter:
 Filter configuration for Open Banking UK:
 ```
 {
-          "comment": "Validate that the request will result in an OAuth2 client that is FAPI compliant",
           "name": "FAPIAdvancedDCRValidationFilter",
           "type": "FAPIAdvancedDCRValidationFilter",
           "config": {
@@ -84,7 +83,44 @@ Filter configuration for Open Banking UK:
 }
 ```
 ### FetchApiClientFilter
-TBC
+Retrieves ApiClient data from IDM using the `client_id` from the access_token provided with this request.
+
+The ApiClient object is then made accessible to subsequent filters in the chain via AttributesContext as key: `"apiClient"`
+
+This filter relies on the OAuth2Context being present, as this ensures that request has been authenticated and that the access token is valid, the client_id is extracted from this context. Therefore, this filter must be installed after a filter which adds the context, such as: [OAuth2ResourceServerFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/Filters.html#OAuth2ResourceServerFilter)
+
+#### Usage
+```
+{
+          "name": string,   
+          "type": "FetchApiClientFilter",
+          "config": {
+            "idmGetApiClientBaseUri": string,
+            "clientHandler": Handler reference
+          }
+}
+```
+#### Configuration
+##### "idmGetApiClientBaseUri": string, required
+Base uri of the apiClient managed object REST operation, for example: `https://idm/openidm/managed/apiClient`.
+
+The client_id will then be appended to this uri to produce the GET request.
+
+##### "clientHandler": Handler reference, required
+Reference of the Handler to use to call IDM, this handler must be configured to provide the correct credentials to IDM to get apiClient managed objects
+
+#### Example
+Minimum configuration to use the Filter:
+```
+{
+           "name": "FetchApiClientFilter",
+           "type": "FetchApiClientFilter",
+           "config": {
+             "idmGetApiClientBaseUri": "https://&{identity.platform.fqdn}/openidm/managed/apiClient",
+             "clientHandler": "IDMClientHandler"
+            }
+}
+```
 ### FetchTrustedDirectoryFilter
 TBC
 ### FetchApiClientJwksFilter
