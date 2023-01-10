@@ -139,6 +139,7 @@ This filter must be installed after a filter which adds the ApiClient context, t
 ##### "trustedDirectoryService": TrustedDirectoryService reference, required
 Reference to a TrustedDirectoryService instance. This service will be used to query the TrustedDirectory configuration based on the issuer
 of the software statement of the ApiClient.
+See [TrustedDirectoryService](#TrustedDirectoryService)
 
 #### Example
 ```
