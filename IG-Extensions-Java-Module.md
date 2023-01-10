@@ -155,7 +155,7 @@ Retrieves the JWKS (JWK Set) containing the keys for an ApiClient that are regis
 
 The data is then made available as a `org.forgerock.json.jose.jwk.JWKSet` via key: `"apiClientJwkSet"` of the AttributesContext.
 
-This filter relies on both ApiClient and TrustedDriectory data being available in the attributes context, therefore needs to be installed after filters which set these attributes, typically: (FetchApiClientFilter)[#FetchApiClientFilter] and (FetchTrustedDirectoryFilter)[#FetchTrustedDirectoryFilter]
+This filter relies on both ApiClient and TrustedDriectory data being available in the attributes context, therefore needs to be installed after filters which set these attributes, typically: [FetchApiClientFilter](#FetchApiClientFilter) and [FetchTrustedDirectoryFilter](#FetchTrustedDirectoryFilter)
 
 #### Usage
 ```
