@@ -110,7 +110,6 @@ The client_id will then be appended to this uri to produce the GET request.
 Reference of the Handler to use to call IDM, this handler must be configured to provide the correct credentials to IDM to get apiClient managed objects
 
 #### Example
-Minimum configuration to use the Filter:
 ```
 {
            "name": "FetchApiClientFilter",
@@ -122,7 +121,35 @@ Minimum configuration to use the Filter:
 }
 ```
 ### FetchTrustedDirectoryFilter
-TBC
+Retrieves TrustedDirectory configuration from a TrustedDirectoryService and adds this configuration to the AttributesContext so that it can be used by subsequent filters. The configuration is available via the `"trustedDirectory"` key of the AttributesContext
+
+This filter must be installed after a filter which adds the ApiClient context, typically: [FetchApiClientFilter](#fetchapiclientfilter)
+
+#### Usage
+```
+{
+          "name": string,   
+          "type": "FetchTrustedDirectoryFilter",
+          "config": {
+            "trustedDirectoryService": TrustedDirectoryService reference,
+          }
+}
+```
+#### Configuration
+##### "trustedDirectoryService": TrustedDirectoryService reference, required
+Reference to a TrustedDirectoryService instance. This service will be used to query the TrustedDirectory configuration based on the issuer
+of the software statement of the ApiClient.
+
+#### Example
+```
+{
+           "name": "FetchTrustedDirectoryFilter",
+            "type": "FetchTrustedDirectoryFilter",
+            "config": {
+              "trustedDirectoryService": "TrustedDirectoriesService"
+            }
+}
+```
 ### FetchApiClientJwksFilter
 TBC
 ### TransportCertValidationFilter
