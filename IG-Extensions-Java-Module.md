@@ -184,7 +184,45 @@ See [RestJwkSetService](#RestJwkSetService) and [CaffeineCachingJwkSetService](#
 }
 ```
 ### TransportCertValidationFilter
-TBC
+Validates that the client's MTLS transport certificate is valid for use by this client.
+
+This filter depends on the ApiClient's JWKSet being available in the AttributesContext. Therefore, it must be installed after a filter which sets this, typically: [FetchApiClientJwksFilter](#FetchApiClientJwksFilter).
+
+#### Usage
+```
+{
+          "name": string,   
+          "type": "TransportCertValidationFilter",
+          "config": {
+            "clientTlsCertHeader": string,
+            "transportCertValidator": TransportCertValidator reference
+          }
+}
+```
+#### Configuration
+##### "clientTlsCertHeader": string, required
+
+The name of the header in which the client's TLS certificate can be found. The cert should be a x509 cert which is PEM encoded then URL 
+encoded. 
+The `ssl-client-cert` value used in our example, is the header that nginx will add the client cert to
+
+##### "transportCertValidator": TransportCerValidator reference, required
+Reference to a TransportCertValidator instance.
+This validator implements the logic to determine if a certificate is valid for use as a transport certificate for a JWKSet, the JWKSet passed to the validator will be the one belonging to the ApiClient.
+
+See [DefaultTransportCertValidator](#DefaultTransportCertValidator)
+
+#### Example
+```
+{
+            "name": "TransportCertValidationFilter",
+            "type": "TransportCertValidationFilter",
+            "config": {
+              "clientTlsCertHeader": "ssl-client-cert",
+              "transportCertValidator": "TransportCertValidator"
+            }
+}
+```
 
 ## Services
 These are classes which provide functionality that is used by the Filters above and/or the IG Scripts.
