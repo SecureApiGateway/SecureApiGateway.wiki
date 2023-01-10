@@ -16,12 +16,48 @@ Documentation for individual Filters and Services will be provided in subsequent
 
 ## Filters
 ### FAPIAdvancedDCRValidationFilter
-This filter can be used as part of DCR routes to validate that the DCR request will produce an OAuth 2 client that is FAPI compliant.
-The filter only does validation, it does not implement any registration functionality. 
+This Filter can be used as part of an OAuth2 filter chain to validate that the OAuth2 DCR request will produce a FAPI compliant OAuth2 client. 
+Specifically, the filter is applying  validation rules as per the [FAPI1 Advanced spec](https://openid.net/specs/openid-financial-api-part-2-1_0.html)
 
-If validation passes then the filter hands the request to the next in the chain, otherwise it returns an appropriate HTTP error response.
+The Filter should be configured in the chain before the filters which actually implement DCR. This means that typically the filter should go near the start of the chain.
 
-See detailed documentation: [FAPIAdvancedDCRValidationFilter](https://github.com/SecureApiGateway/securebanking-openbanking-uk-gateway/tree/master/secure-api-gateway-ig-extensions#fapiadvanceddcrvalidationfilter)
+The Filter only does validation and is agnostic of the particular API for which DCR is being done, such as Open Banking UK.
+Therefore, it is the task of the filters later in the chain to implement DCR and API specific validations.
+
+#### Config
+Minimum configuration to use the Filter:
+```
+{
+          "comment": "Validate that the request will result in an OAuth2 client that is FAPI compliant,
+          "name": "FAPIAdvancedDCRValidationFilter",
+          "type": "FAPIAdvancedDCRValidationFilter",
+          "config": {
+            "clientTlsCertHeader": "ssl-client-cert"
+          }
+}
+```
+Filter configuration for Open Banking UK:
+```
+{
+          "comment": "Validate that the request will result in an OAuth2 client that is FAPI compliant",
+          "name": "FAPIAdvancedDCRValidationFilter",
+          "type": "FAPIAdvancedDCRValidationFilter",
+          "config": {
+            "clientTlsCertHeader": "ssl-client-cert",
+            "supportedSigningAlgorithms": ["PS256"],
+            "supportedTokenEndpointAuthMethods": ["tls_client_auth", "private_key_jwt"]
+          }
+}
+```
+
+| config option                       | type     | description                                                                                                                                                                                                                                                   | default                                                                                           | Open Banking UK                                                                                        |
+|-------------------------------------|----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------|
+| clientTlsCertHeader                 | string   | The name of the header in which the client's TLS certificate can be found.<br/>The cert should be a x509 cert which is PEM encoded then URL encoded<br/>The `ssl-client-cert` value used in our example, is the header that nginx will add the client cert to | None, this must be configured                                                                     | Must be configured                                                                                     |
+| supportedSigningAlgorithms          | string[] | The JWS algorithms supported for messaging signing                                                                                                                                                                                                            | ["PS256", "ES256"]                                                                                | ["PS256"]<br/>OB is more restrictive and only permits the use of PS256                                 |
+| supportedTokenEndpointAuthMethods   | string[] | The DCR token_endpoint_auth_methods supported                                                                                                                                                                                                                 | ["tls_client_auth", "self_signed_tls_client_auth", "private_key_jwt"]                             | ["tls_client_auth", "private_key_jwt"]<br/>Or just one of these methods if the ASPSP only supports one |
+| registrationObjectSigningFieldNames | string[] | The fields within the registration request object to validate against the supportedSigningAlgorithms                                                                                                                                                          | ["token_endpoint_auth_signing_alg", "id_token_signed_response_alg", "request_object_signing_alg"] | As per the default                                                                                     |
+
+
 
 ### FetchApiClientFilter
 TBC
