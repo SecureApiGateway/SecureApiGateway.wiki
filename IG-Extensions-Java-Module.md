@@ -16,7 +16,13 @@ Documentation for individual Filters and Services will be provided in subsequent
 
 ## Filters
 ### FAPIAdvancedDCRValidationFilter
-TBC
+This filter can be used as part of DCR routes to validate that the DCR request will produce an OAuth 2 client that is FAPI compliant.
+The filter only does validation, it does not implement any registration functionality. 
+
+If validation passes then the filter hands the request to the next in the chain, otherwise it returns an appropriate HTTP error response.
+
+See detailed documentation: [FAPIAdvancedDCRValidationFilter](https://github.com/SecureApiGateway/securebanking-openbanking-uk-gateway/tree/master/secure-api-gateway-ig-extensions#fapiadvanceddcrvalidationfilter)
+
 ### FetchApiClientFilter
 TBC
 ### FetchTrustedDirectoryFilter
@@ -28,9 +34,13 @@ TBC
 
 ## Services
 ### RestJwkSetService
-TBC
+This service provides functionality for retrieving JWKS (JWK Sets) via a REST API call.
+See detailed documentation:
+[jwks-caching-support](https://github.com/SecureApiGateway/securebanking-openbanking-uk-gateway/tree/master/secure-api-gateway-ig-extensions#jwks-caching-support)
 ### CaffeineCachingJwkSetService
-TBC
+This service wraps a RestJwkSetService and provides caching support.
+See detailed documentation:
+[jwks-caching-support](https://github.com/SecureApiGateway/securebanking-openbanking-uk-gateway/tree/master/secure-api-gateway-ig-extensions#jwks-caching-support)
 ### RsaJwtSignatureValidator
 TBC
 ### TrustedDirectoryService
