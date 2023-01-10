@@ -11,7 +11,7 @@ See [Architecture](Architecture) for further information on how these components
 
 Identity Gateway (IG) acts as the enforcement point for the Open Banking security profile; for both the OAuth 2.0 provider services and Open Banking APIs.
 
-The Secure API Gateway provides a prebuilt set of [routes](IG-Routes), [ScriptableFilters](IG-Scripts/#ScriptableFilters) and [ScriptableHandlers](IG-Scripts/#ScriptableHandlers) for IG that meet the requirements of the Open Banking specification. It also includes a [test Certificate Authority](Test-Certificate-Authority).
+The Secure API Gateway provides a prebuilt set of [routes](IG-Routes), [ScriptableFilters](IG-Scripts/#ScriptableFilters), [ScriptableHandlers](IG-Scripts/#ScriptableHandlers) and [Java Extensions](IG-Extensions-Java-Module) for IG that meet the requirements of the Open Banking specification. It also includes a [test Certificate Authority](Test-Certificate-Authority).
 
 See [Identity Gateway (IG)](Identity-Gateway) for further information on deploying and configuring this component.
 
