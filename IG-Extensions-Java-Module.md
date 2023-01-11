@@ -1,7 +1,7 @@
 # Overview
 IG Extensions Java Module: [secure-api-gateway-ig-extensions]( https://github.com/SecureApiGateway/securebanking-openbanking-uk-gateway/tree/master/secure-api-gateway-ig-extensions)
 
-This module extends IG to provide functionality required by a Secure API Gateway. The aim is to provide reusable and configurable components which allow a Secure API Gateway to be built for different use cases (rather than Open Banking specific). For example, provide functionality relating to the [FAPI (Financial Grade Api) standard](https://openid.net/wg/fapi/), provide a generic Trusted Directory implementation and so forth (as described here in this article: [About Dynamic Client Registration](About-Dynamic-Client-Registration))
+This module extends IG to provide functionality required by a Secure API Gateway. The aim is to provide reusable and configurable components which allow a Secure API Gateway to be built for different use cases (rather than Open Banking specific). For example, provide functionality relating to the [FAPI (Financial Grade Api) standard](https://openid.net/wg/fapi/), provide a generic Trusted Directory implementation (as described here in this article: [About Dynamic Client Registration](About-Dynamic-Client-Registration)) and so forth.
 
 Overview of functionality provided:
 * Filters
