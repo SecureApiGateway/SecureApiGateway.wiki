@@ -222,12 +222,85 @@ See [DefaultTransportCertValidator](#DefaultTransportCertValidator)
 These are classes which provide functionality that is used by the Filters above and/or the IG Scripts.
 ### RestJwkSetService
 This service provides functionality for retrieving JWKS (JWK Sets) via a REST API call.
-See detailed documentation:
-[jwks-caching-support](https://github.com/SecureApiGateway/securebanking-openbanking-uk-gateway/tree/master/secure-api-gateway-ig-extensions#jwks-caching-support)
+Implements the `com.forgerock.sapi.gateway.jwks.JwkSetService` interface, can be used whenever an instance of this interface is required.
+
+#### Usage
+```
+{
+      "name": string,
+      "type": "RestJwkSetService",
+      "config": {
+        "handler": Handler reference
+      }
+}
+```
+#### Configuration
+##### "handler": Handler reference, optional
+Reference to the Handler instance to use when making the HTTP REST calls.
+
+Defaults to: "clientHandler" which is the default ClientHandler name.
+
+#### Example
+```
+{
+      "name": "OBJwkSetService",
+      "type": "RestJwkSetService",
+      "config": {
+        "handler": "OBClientHandler"
+      }
+}
+```
+
 ### CaffeineCachingJwkSetService
-This service wraps a RestJwkSetService and provides caching support.
-See detailed documentation:
-[jwks-caching-support](https://github.com/SecureApiGateway/securebanking-openbanking-uk-gateway/tree/master/secure-api-gateway-ig-extensions#jwks-caching-support)
+This service wraps a RestJwkSetService and provides caching support by utilising the [caffeine](https://github.com/ben-manes/caffeine) library. Note: this does not introduce an additional dependency, as caffeine is already used by IG.
+
+Implements the `com.forgerock.sapi.gateway.jwks.JwkSetService` interface, can be used whenever an instance of this interface is required.
+
+#### Usage
+```
+{
+      "name": string,
+      "type": "CaffeineCachingJwkSetService",
+      "config": {
+        "handler": Handler reference,
+        "maxCacheEntries": long,
+        "expireAfterWriteDuration": duration
+      }
+}
+```
+#### Configuration
+##### "handler": Handler reference, optional
+Reference to the Handler instance to use when making the HTTP REST calls.
+
+Defaults to: "clientHandler" which is the default ClientHandler name.
+
+##### "maxCacheEntries": long, optional
+Max number of entries in the cache, when this limit is exceeded then entries are evicted using the LRU algorithm.
+
+Defaults to: 100
+
+##### "expireAfterWriteDuration": duration, optional
+
+Specifies that each entry should be automatically removed from the cache once a fixed duration has elapsed after the entry's creation, or the most recent replacement of its value.
+
+The [duration](https://backstage.forgerock.com/docs/ig/7.2/reference/preface.html#definition-duration) type is a lapse of time expressed in English.
+
+Defaults to: "5 minutes"
+
+#### Example
+```
+{
+      "name": "OBJwkSetService",
+      "type": "CaffeineCachingJwkSetService",
+      "config": {
+        "handler": "OBClientHandler",
+        "maxCacheEntries": 500,
+        "expireAfterWriteDuration": "24 hours"
+      }
+}
+```
+
+
 ### RsaJwtSignatureValidator
 TBC
 ### TrustedDirectoryService
