@@ -5,7 +5,7 @@ This module extends IG to provide functionality required by the Secure API Gatew
 
 ## Filters
 ### FAPIAdvancedDCRValidationFilter
-This Filter can be used as part of an OAuth2 filter chain to validate that the OAuth2 DCR request will produce a FAPI compliant OAuth2 client. 
+This Filter can be used in a route which implements OAuth2 DCR (Dynamic Client Registration) to validate that the request will produce a FAPI compliant OAuth2 client. 
 Specifically, the filter is applying  validation rules as per the [FAPI1 Advanced spec](https://openid.net/specs/openid-financial-api-part-2-1_0.html)
 
 The Filter should be configured in the chain before the filters which actually implement DCR. This means that typically the filter should go near the start of the chain.
