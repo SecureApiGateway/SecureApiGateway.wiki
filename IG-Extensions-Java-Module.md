@@ -362,7 +362,41 @@ Defaults to null.
 ```
 
 ### DefaultTransportCertValidator
-TBC
+Validates that the client certificate provided is valid for use as a transport certificate for the ApiClient's JWKS.
+
+When validating a transport certificate the key id (kid) is unknown. The validator determines if a JWK in the JWKS matches the cert by transforming it into a JWK and comparing the x5c[0] value. The x5c[0] represents the base64 encoded DER PKIX certificate value. The first item in the x5c array must be the certificate, therefore we only check this entry and not the full chain.
+
+Spec for JWK.x5c field: https://www.rfc-editor.org/rfc/rfc7517#section-4.7
+
+#### Usage
+```
+{
+      "name": string,
+      "type": "DefaultTransportCertValidator",
+      "config": {
+        "validKeyUse": string
+      }
+}
+```
+#### Configuration
+##### "validKeyUse": string, optional
+Tests the JWK.use field of a matching JWK to see if the use is correct for a transport cert.
+
+Note: for Open Banking the use will be `tls`. This is a custom Open Banking use value; it does not form part of the JWK spec.
+
+Defaults to null, which skips validating the use.
+
+#### Example
+This example is for a validator of Open Banking Transport Certs.
+```
+{
+      "name": "OBTransportCertValidator",
+      "type": "DefaultTransportCertValidator",
+      "config": {
+        "validKeyUse": "tls"
+      }
+}
+```
 
 ## Data Model
 ### ApiClient
