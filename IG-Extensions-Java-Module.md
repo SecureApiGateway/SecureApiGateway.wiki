@@ -106,11 +106,11 @@ Reference of the Handler to use to call IDM, this handler must be configured to 
            "config": {
              "idmGetApiClientBaseUri": "https://&{identity.platform.fqdn}/openidm/managed/apiClient",
              "clientHandler": "IDMClientHandler"
-            }
+           }
 }
 ```
 ### FetchTrustedDirectoryFilter
-Retrieves TrustedDirectory configuration from a TrustedDirectoryService and adds this configuration to the AttributesContext so that it can be used by subsequent filters. The configuration is available via the `"trustedDirectory"` key of the AttributesContext
+Retrieves TrustedDirectory configuration from a [TrustedDirectoryService](#TrustedDirectoryService) and adds this configuration to the AttributesContext so that it can be used by subsequent filters. The configuration is available via the `"trustedDirectory"` key of the AttributesContext
 
 This filter must be installed after a filter which adds the ApiClient context, typically: [FetchApiClientFilter](#fetchapiclientfilter)
 
