@@ -234,3 +234,9 @@ TBC
 TBC
 ### DefaultTransportCertValidator
 TBC
+
+## Data Model
+### ApiClient
+TBC
+### TrustedDirectory
+TBC
