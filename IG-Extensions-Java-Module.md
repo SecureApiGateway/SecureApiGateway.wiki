@@ -72,9 +72,9 @@ Filter configuration for Open Banking UK:
 }
 ```
 ### FetchApiClientFilter
-Retrieves ApiClient data from IDM using the `client_id` from the access_token provided with this request.
+Retrieves [ApiClient](#ApiClient) data from IDM using the `client_id` from the access_token provided with this request.
 
-The ApiClient object is then made accessible to subsequent filters in the chain via AttributesContext as key: `"apiClient"`
+The [ApiClient](#ApiClient) object is then made accessible to subsequent filters in the chain via [AttributesContext](https://backstage.forgerock.com/docs/ig/7.2/reference/AttributesContext.html) as key: `"apiClient"`
 
 This filter relies on the OAuth2Context being present, as this ensures that request has been authenticated and that the access token is valid, the client_id is extracted from this context. Therefore, this filter must be installed after a filter which adds the context, such as: [OAuth2ResourceServerFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/Filters.html#OAuth2ResourceServerFilter)
 
@@ -110,7 +110,7 @@ Reference of the Handler to use to call IDM, this handler must be configured to 
 }
 ```
 ### FetchTrustedDirectoryFilter
-Retrieves TrustedDirectory configuration from a [TrustedDirectoryService](#TrustedDirectoryService) and adds this configuration to the AttributesContext so that it can be used by subsequent filters. The configuration is available via the `"trustedDirectory"` key of the AttributesContext
+Retrieves [TrustedDirectory](#TrustedDirectory) configuration from a [TrustedDirectoryService](#TrustedDirectoryService) and adds this configuration to the [AttributesContext](https://backstage.forgerock.com/docs/ig/7.2/reference/AttributesContext.html) so that it can be used by subsequent filters. The configuration is available via the `"trustedDirectory"` key of the AttributesContext
 
 This filter must be installed after a filter which adds the ApiClient context, typically: [FetchApiClientFilter](#fetchapiclientfilter)
 
@@ -126,9 +126,7 @@ This filter must be installed after a filter which adds the ApiClient context, t
 ```
 #### Configuration
 ##### "trustedDirectoryService": TrustedDirectoryService reference, required
-Reference to a TrustedDirectoryService instance. This service will be used to query the TrustedDirectory configuration based on the issuer
-of the software statement of the ApiClient.
-See [TrustedDirectoryService](#TrustedDirectoryService)
+Reference to a [TrustedDirectoryService](#TrustedDirectoryService) instance. This service will be used to query the [TrustedDirectory](#TrustedDirectory) configuration based on the issuer of the software statement of the ApiClient.
 
 #### Example
 ```
@@ -141,9 +139,9 @@ See [TrustedDirectoryService](#TrustedDirectoryService)
 }
 ```
 ### FetchApiClientJwksFilter
-Retrieves the JWKS (JWK Set) containing the keys for an ApiClient that are registered with a TrustedDirectory.
+Retrieves the [JWKS](https://www.rfc-editor.org/rfc/rfc7517) (JWK Set) containing the keys for an ApiClient that are registered with a TrustedDirectory.
 
-The data is then made available as a `org.forgerock.json.jose.jwk.JWKSet` via key: `"apiClientJwkSet"` of the AttributesContext.
+The data is then made available as a `org.forgerock.json.jose.jwk.JWKSet` via key: `"apiClientJwkSet"` of the [AttributesContext](https://backstage.forgerock.com/docs/ig/7.2/reference/AttributesContext.html).
 
 This filter relies on both ApiClient and TrustedDriectory data being available in the attributes context, therefore needs to be installed after filters which set these attributes, typically: [FetchApiClientFilter](#FetchApiClientFilter) and [FetchTrustedDirectoryFilter](#FetchTrustedDirectoryFilter)
 
