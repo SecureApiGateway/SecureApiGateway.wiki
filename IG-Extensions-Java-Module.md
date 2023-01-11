@@ -173,7 +173,12 @@ See [RestJwkSetService](#RestJwkSetService) and [CaffeineCachingJwkSetService](#
 }
 ```
 ### TransportCertValidationFilter
-Validates that the client's MTLS transport certificate is valid for use by this client.
+Validates that the client's TLS certificate is valid for use by this client.
+
+This filter will return a HTTP error response if one of the following conditions is true:
+* No client TLS certificate is found or the value is malformed
+* client TLS certificate has expired (or is not valid yet)
+* the certificate does not match a certificate in the ApiClient's JWKS or it a matching certificate is not valid for use as a transport certificate.
 
 This filter depends on the ApiClient's JWKSet being available in the AttributesContext. Therefore, it must be installed after a filter which sets this, typically: [FetchApiClientJwksFilter](#FetchApiClientJwksFilter).
 
