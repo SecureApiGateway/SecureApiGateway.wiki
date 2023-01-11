@@ -437,11 +437,12 @@ The value that can be expected to be found in the issuer field of Software State
 The URI of the JWKS that can be used to validate software statement assertions (SSAs) issued by this directory. 
 ##### softwareStatementHoldsJwksUri: boolean
 true if the software statement contains a claim which is the URI of the JWKS belonging to a software statement.
+
 false if the JWKS is embedded directly into the software statement.
 ##### softwareStatementJwksUriClaimName: String
 The software statement claim that represents URI of the JWKS that can be used to validate JWS signatures for JWS objects signed by the software.
 ##### softwareStatementJwksClaimName: String
-The software statement claim that contains the embedded JWKS object.
+The software statement claim that contains the embedded JWKS object that can be used to validate JWS signatures for JWS objects signed by the software.
 ##### softwareStatementOrgIdClaimName: String
 The software statement claim that contains the Organisation Id of the Organisation which owns the software.
 ##### softwareStatementSoftwareIdClaimName: String
