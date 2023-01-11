@@ -302,7 +302,28 @@ Defaults to: "5 minutes"
 
 
 ### RsaJwtSignatureValidator
-TBC
+This validator validates that a SignedJWT has been signed by an RSA key belonging to a JWKSet. The particular key in the JWKSet is matched on kid (key id) specified in the JWT header.
+
+If the signature is valid then the validateSignature method returns normally, otherwise it throws a SignatureException providing an error message with details as to why validation failed.
+
+Signature validation cases:
+* `kid` missing from JWT header
+* JWT header `alg` is not one of `[PS256, PS384, PS512]`
+* No JWK exists in the JWKSet with matching kid
+* Matching JWK is not an RsaJWK
+* Matching JWK does not have `sig` use
+* JWT signature does not validate against the public key for the matching JWK
+
+The validator has no configuration options, it can be created as per the below example.
+
+#### Example
+```
+{
+      "name": "RsaJwtSignatureValidator",
+      "type": "RsaJwtSignatureValidator"
+}
+```
+
 ### TrustedDirectoryService
 TBC
 ### DefaultTransportCertValidator
