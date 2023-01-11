@@ -400,6 +400,49 @@ This example is for a validator of Open Banking Transport Certs.
 
 ## Data Model
 ### ApiClient
-TBC
+ApiClient represents a registered OAuth2 client of SAPI-G.
+
+The ApiClient data store is currently IDM, the FetchApiClientFilter can be used in routes to retrieve this data for the client making the request.
+
+#### Fields
+##### oauth2ClientId: String
+The OAuth2 Client ID for this client. This is generated and assigned at registration.
+
+This ID can uniquely identify the ApiClient.
+
+##### softwareClientId: String
+The Client ID for this client as defined in the software statement used to at registration (not necessarily unique).
+
+##### clientName: String
+Name of the client
+
+##### jwksUri: URI
+The URI of the JWKS which contains the keys which can be used by this ApiClient for transport and signing purposes.
+
+##### softwareStatementAssertion: SignedJwt
+The Software Statement Assertions (SSA), which is a signed JWT containing the Software Statement registered by this client. The JWT will have been signed by the [TrustedDirectory](#TrustedDirectory) that issued the software statement.
+
+The `iss` claim of the SSA will match the TrustedDirectory.issuer value
+
+##### organisation: ApiClientOrganisation
+The organisation that owns this ApiClient (and the registered SSA).
+
 ### TrustedDirectory
-TBC
+A Trusted Directory is an external 'trust anchor' that the Secure API Gateway should trust to be the issuer of software statements and the certificates associated with those statements. These directories are trusted by both the ApiClient and ApiProvider.
+
+#### Fields
+##### issuer: String
+The value that can be expected to be found in the issuer field of Software Statements issued by this directory.
+##### directoryJwksUri: String
+The URI of the JWKS that can be used to validate software statement assertions (SSAs) issued by this directory. 
+##### softwareStatementHoldsJwksUri: boolean
+true if the software statement contains a claim which is the URI of the JWKS belonging to a software statement.
+false if the JWKS is embedded directly into the software statement.
+##### softwareStatementJwksUriClaimName: String
+The software statement claim that represents URI of the JWKS that can be used to validate JWS signatures for JWS objects signed by the software.
+##### softwareStatementJwksClaimName: String
+The software statement claim that contains the embedded JWKS object.
+##### softwareStatementOrgIdClaimName: String
+The software statement claim that contains the Organisation Id of the Organisation which owns the software.
+##### softwareStatementSoftwareIdClaimName: String
+The software statement claim that contains the unique Id of the software.
