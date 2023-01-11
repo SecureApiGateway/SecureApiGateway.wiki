@@ -325,7 +325,42 @@ The validator has no configuration options, it can be created as per the below e
 ```
 
 ### TrustedDirectoryService
-TBC
+Retrieves [TrustedDirectory](#TrustedDirectory) configuration for an issuer name.
+
+This implementation supports configuration for the `Open Banking Test Trusted Directory` and (optionally) `IG Test Trusted Directory`. The IG Test dir is hosted by the IG instance, and can be used for testing purposes.
+
+#### Usage
+```
+ {
+      "name": string,
+      "type": "TrustedDirectoriesService",
+      "config": {
+        "enableIGTestTrustedDirectory": boolean,
+        "SecureApiGatewayJwksUri": string
+      }
+}
+```
+#### Configuration
+##### "enableIGTestTrustedDirectory": boolean, optional
+Whether configuration for the IG Test Trusted Directory should be enabled.
+Defaults to false
+
+##### "SecureApiGatewayJwksUri": string, optional
+URI of the JWKS against which SSAs issued by the IG Test Trusted Directory can be validated.
+Defaults to null.
+
+#### Example
+```
+{
+      "name": "TrustedDirectoriesService",
+      "type": "TrustedDirectoriesService",
+      "config": {
+        "enableIGTestTrustedDirectory": true,
+        "SecureApiGatewayJwksUri": "https://&{ig.fqdn}/jwkms/apiclient/jwks"
+      }
+    }
+```
+
 ### DefaultTransportCertValidator
 TBC
 
