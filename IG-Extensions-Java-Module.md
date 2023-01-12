@@ -1,7 +1,23 @@
-# Overview
 IG Extensions Java Module: [secure-api-gateway-ig-extensions]( https://github.com/SecureApiGateway/securebanking-openbanking-uk-gateway/tree/master/secure-api-gateway-ig-extensions)
 
 This module extends IG to provide functionality required by the Secure API Gateway, it is comprised of a collection of reusable and configurable components which can be used in IG routes to implement secure access to different APIs. For example: implementing functionality relating to the [FAPI (Financial Grade API) standard](https://openid.net/wg/fapi/), providing a generic Trusted Directory implementation (as described here in this article: [About Dynamic Client Registration](About-Dynamic-Client-Registration)) and so forth.
+
+## Table of contents
+- [Filters](#filters)
+  - [FAPIAdvancedDCRValidationFilter](#fapiadvanceddcrvalidationfilter)
+  - [FetchApiClientFilter](#fetchapiclientfilter)
+  - [FetchTrustedDirectoryFilter](#fetchtrusteddirectoryfilter)
+  - [FetchApiClientJwksFilter](#fetchapiclientjwksfilter)
+  - [TransportCertValidationFilter](#transportcertvalidationfilter)
+- [Services](#services)
+  - [RestJwkSetService](#restjwksetservice)
+  - [CaffeineCachingJwkSetService](#caffeinecachingjwksetservice)
+  - [RsaJwtSignatureValidator](#rsajwtsignaturevalidator)
+  - [TrustedDirectoryService](#trusteddirectoryservice)
+  - [DefaultTransportCertValidator](#defaulttransportcertvalidator)
+- [Data Model](#data-model)
+  - [ApiClient](#apiclient)
+  - [TrustedDirectory](#trusteddirectory)
 
 ## Filters
 ### FAPIAdvancedDCRValidationFilter
