@@ -1,5 +1,9 @@
 # Overview
-`tls_client_auth` is one of the FAPI compliant OAuth 2.0 client authentication methods (token_endpoint_auth_method).
+`tls_client_auth` is one of the FAPI compliant OAuth 2.0 client authentication methods.
+
+To support this method of authentication, AM needs to know which certificate authorities to trust for this purpose. Further information on this topic: https://backstage.forgerock.com/docs/am/7.2/oauth2-guide/client-auth-mtls.html#pki-mtls
+
+The rest of this document will detail how to configure AM, running as part of an FR Identity Cloud deployment, to support tls_client_auth.
 
 # Configuring Identity Cloud
 Identity Cloud supports configuring Environment Secrets and Variables (ESVs), see documentation: https://backstage.forgerock.com/docs/idcloud/latest/tenants/esvs.html
