@@ -6,12 +6,6 @@ These [ScriptableFilters](#ScriptableFilters) and [ScriptableHandlers](#Scriptab
 
 ## ScriptableFilters
 
-### AddCnf
-
-This filter adds the extracted certificate thumbprint to the token request.
-* Filter source: [AddCnfKey.groovy](https://github.com/SecureApiGateway/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/AddCnfKey.groovy)
-* Process type: **REQUEST**
-
 ### AddDetachedSig
 
 This filter adds a detached signature to the HTTP response.
