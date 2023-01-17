@@ -27,7 +27,8 @@ curl -X PUT -H "Authorization: Bearer ${access_token}" \
 ```
 
 ## Configure the initializer
-Once the secret is in place for the tenant, then the initializer can be configured to make AM use the secret for the purpose of OAuth 2.0 `tls_client_auth` trust.
+
+Once the secret is in place for the tenant, then the [initializer](https://github.com/SecureApiGateway/securebanking-openbanking-uk-fidc-initializer) can be configured to make AM use the secret for the purpose of OAuth 2.0 `tls_client_auth` trust.
 
 This is done by setting the following environment variables within the initializer container:
 ```
