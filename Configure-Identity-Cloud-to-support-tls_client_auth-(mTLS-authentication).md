@@ -15,8 +15,8 @@ Once the trusted set of certificates has been determined, and concatenated into 
 ## Example curl command
 Variables:
 * ${access_token} - this needs to be set to an OAuth 2.0 access_token with scope: "fr:idc:esv:update" or "fr:idc:esv:*", the following guide details how to obtain an access token: https://backstage.forgerock.com/docs/idcloud/latest/developer-docs/authenticate-to-rest-api-with-access-token.html
-* ${base64_enc_secret} - base64 encoded PEM, which contains the certificate chains that we wish to trust
-* ${tenant_env_fqdn} - the FQDN of your cloud tenant
+* ${base64_enc_secret} - base64 encoded PEM, which contains the certificate chains to trust
+* ${tenant_env_fqdn} - the FQDN of the cloud tenant to configure
 * ${secret_name} - name of the secret to create e.g. `esv-am-oauth2-ca-certs`
 ```
 curl -X PUT -H "Authorization: Bearer ${access_token}" \
@@ -34,17 +34,20 @@ This is done by setting the following environment variables within the initializ
 IDENTITY.GOOGLE_SECRET_STORE_NAME: ESV
 IDENTITY.GOOGLE_SECRET_STORE_OAUTH2_CA_CERTS_SECRET_NAME: esv-am-oauth2-ca-certs
 ```
-NOTE: the store name "ESV" is the default name of the Environment Secrets and Variables store that comes pre-configured with the tenant.
+NOTE: the store name "ESV" is the default name of the Environment Secrets and Variables store that comes pre-configured with a cloud tenant
+
 NOTE: The secret name must match the name of the secret created in the previous step
 
 ## Run the initializer
 Once the initializer configuration has been updated then it is ready to be run.
 
 ### Verify secret has been mapped
-* To verify: Login to the tenant admin UI, then navigate to the Access Management native console.
-* Then select the realm that you have configured using the initializer (typically: alpha).
-* Then select Secret Stores from the left menu, ESV, then the Mappings tab.
-* Once on the mappings tab you should see a mapping for the `am.services.oauth2.tls.client.cert.authentication` secret id to the name of the secret created in ESV.
+* Login to the tenant admin UI
+* Navigate to the Access Management native console.
+* Select the realm that has been configured by the initializer (typically: alpha).
+* Select Secret Stores from the left menu, then ESV, then the Mappings tab.
+
+The store should contain a mapping for the `am.services.oauth2.tls.client.cert.authentication` secret id to the name of the secret created in ESV, see below screenshot:
 ![fidc-tls-client-auth-secret-mapping](https://user-images.githubusercontent.com/106093201/212846747-5b71813a-85d6-4f0f-afd8-3e23df7c293a.png)
 
 
