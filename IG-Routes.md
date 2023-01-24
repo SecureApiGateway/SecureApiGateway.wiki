@@ -901,7 +901,7 @@ This route is used to patch IDM with the content of the JSON / XML file payment 
 ### 75 - JWK Set Service for Test JWT Issuer
 
 * Protected system: N/A (static response route)
-* Resources protected by the route: `/jwkms/apiclient/jwks`
+* Resources protected by the route: `/jwkms/testdirectory/jwks`
 * Associated handlers: 
 
 | Handler name                                                                              | Type | Applies on | Description                                                     |
