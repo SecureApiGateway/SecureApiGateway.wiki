@@ -1,5 +1,5 @@
 # Overview
-The article: [About Dynamic Client Registration](About-Dynamic-Client-Registration) outlines the concept of a Trusted Directory. In this document we will discuss how to configure a Trusted Directory in Secure API Gateway.
+The article: [About Dynamic Client Registration](About-Dynamic-Client-Registration) outlines the concept of a Trusted Directory. In this document we will discuss how to configure the Trusted Directories supported by the Secure API Gateway.
 
 # Configure TLS Trust
 ## Configure IG
