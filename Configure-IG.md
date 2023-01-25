@@ -7,10 +7,13 @@ The truststore will be used by IG to verify TLS certificates presented by server
 
 It is built on top of the default java truststore, which is itself built from the /etc/ssl/certs/ca-certificates.crt that are configured in the IG docker image.
 
-The docker image contains a script `/home/forgerock/import-pem-certs.sh` that can be run to add extra certs to the truststore.
+##### import-pem-certs.sh scirpt
+The docker image contains a script `/home/forgerock/import-pem-certs.sh` that can be used to add extra certs to the truststore.
 
-##### import-pem-certs.sh Environment Variables
-The following environment variables can be used to control the behaviour of the script
+The script takes a single PEM file which contains one or more certs to add to the truststore, if an error occurs the script exits with a non zero error code.
+
+The following environment variables can be used to control the behaviour of the script.
+
 | Environment Variable  | Purpose                                                                                                                                                              | Default                                                                 |
 |-----------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------|
 | IG_PEM_TRUSTSTORE     | Path to a PEM file representing a truststore. The PEM can contain 1 or more X509 certificates, each of which will get added to the truststore created by this script | No default, if not supplied then the script exits with an error code -1 |
