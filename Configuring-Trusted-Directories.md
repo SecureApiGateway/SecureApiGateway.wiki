@@ -24,7 +24,7 @@ For our internal development purposes, we use Let's Encrypt issued certs. The Le
 
 This is required if you want to allow API clients to use `tls_client_auth` OAuth 2.0 token endpoint auth method for this Trusted Directory. 
 
-Note: to support `private_key_jwt` token endpoint auth method, no additional configuration is required.
+Note: No additional configuration is required to support `private_key_jwt` token endpoint auth method, support for this comes as standard.
 
 Steps to achieve this are document here: [Configuring Identity Cloud to support tls_client_auth](Configure-Identity-Cloud-to-support-tls_client_auth-(mTLS-authentication))
 
