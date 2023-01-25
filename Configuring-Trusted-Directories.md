@@ -17,8 +17,8 @@ This is required to allow IG to make connections to the Trusted Directory, for i
 
 Each trusted directory must have their CA cert chain installed into the IG truststore, for steps to achieve this see: [Configuring the IG truststore](Configure-IG#configure-the-truststore).
 
-For the Test Trusted Directory typically nothing needs to be configured in the IG truststore. Connections from IG should be able to trust the certificate that is terminating TLS (as it is hosted by IG). 
-For development purposes we use Let's Encrypt issued certs, these are trusted as standard by the linux distro that the IG image is built on.
+For the Test Trusted Directory, typically nothing needs to be configured in the IG truststore. Connections from IG should be able to trust the certificate that is terminating TLS (as it is hosted by IG). 
+For our internal development purposes, we use Let's Encrypt issued certs. The Let's Encrypt CA is trusted as standard by the linux distro that the IG image is built on.
 
 ## Configure Identity Cloud
 
