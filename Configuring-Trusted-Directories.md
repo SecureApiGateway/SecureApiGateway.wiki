@@ -38,10 +38,16 @@ The JWT signing key is used to sign SSA (Software Statement Assertion) JWTs prod
 Example command to produce a keystore (test-trusted-dir.p12) containing keys described above:
 ```
 # CA key
-keytool -genkeypair -alias ca -keystore test-trusted-dir.p12 -storetype PKCS12 -dname "CN=Test Trusted Directory Root CA" -storepass Passw0rd -keypass Passw0rd -ext bc=ca:true -keyalg RSA -keysize 2048 -validity 3650
+keytool -keystore test-trusted-dir.p12 -storetype PKCS12 \
+        -genkeypair -alias ca -dname "CN=Test Trusted Directory Root CA" \
+        -ext bc=ca:true -keyalg RSA -keysize 2048 -validity 3650 \
+        -storepass Passw0rd -keypass Passw0rd 
 
 # JWT Signing key
-keytool -genkeypair -alias jwt-signer -keystore test-trusted-dir.p12 -storetype PKCS12 -dname "CN=Test Trusted Directory JWT Signer" -storepass Passw0rd -keypass Passw0rd -keyalg RSA -keysize 2048 -validity 3650
+keytool -keystore test-trusted-dir.p12 -storetype PKCS12 \
+        -genkeypair -alias jwt-signer -dname "CN=Test Trusted Directory JWT Signer" \
+        -keyalg RSA -keysize 2048 -validity 3650 \
+        -storepass Passw0rd -keypass Passw0rd 
 ```
 The alias of the key is used in IG configuration in order to select the key from the keystore for particular purpose.
 
