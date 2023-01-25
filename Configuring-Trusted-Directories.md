@@ -31,7 +31,7 @@ Steps to achieve this are document here: [Configuring Identity Cloud to support 
 # Configuring Test Trusted Directory
 The Test Trusted Directory is supported out of the box. Secrets need to be provided to IG to allow it to act as a Trusted Directory.
 
-## Keystore
+## Creating a KeyStore
 The keystore needs to contain 2 keys, one key for use as the CA signing key and another for JWT signing key.
 
 The CA key is used to sign the OBWac and OBSeal certificates issued by the Test Directory.
@@ -55,9 +55,10 @@ keytool -keystore test-trusted-dir.p12 -storetype PKCS12 \
 The alias of the key is used in IG configuration in order to select the key from the keystore for particular purpose.
 
 
-This keystore can be mounted into the IG container, it must be mounted under the IG working directory /var/ig as configuration to look up files are relative to this
+## Configuring IG to use the KeyStore
+The keystore created in the previous section can be mounted into the IG container, it must be mounted under the IG working directory /var/ig as configuration to look up files are relative to this. 
 
-Then the following env variables need to be set:
+The below table lists the environmnent variables which need to be configured so that IG can host the Test Trusted Directory:
 
 
 | Environment Variable                | Description                                                                               | Example Value                          |
