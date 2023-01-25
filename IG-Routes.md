@@ -898,7 +898,7 @@ This route is used to patch IDM with the content of the JSON / XML file payment 
 |----------------------------------------------------------------------------------------------------------------------------------------|------------|------------|-----------------------------------------------------------------------------|
 | [JwkmsGetTlsCert](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-ScriptableHandlers#JwkmsGetTlsCert) | Scriptable | Request    | Converts the incoming JWK set to PEM encoded TLS client certificate and key |
 
-### 75 - JWK Set Service for Test JWT Issuer
+### 75 - JWK Set service for Test Directory JWT issuer
 
 * Protected system: N/A (static response route)
 * Resources protected by the route: `/jwkms/testdirectory/jwks`
