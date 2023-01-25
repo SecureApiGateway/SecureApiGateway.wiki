@@ -31,11 +31,11 @@ The Test Trusted Directory is supported out of the box. Secrets need to be provi
 ## Keystore
 The keystore needs to contain 2 keys, one key for use as the CA signing key and another for JWT signing key.
 
-The CA certificate is used to sign the OBWac and OBSeal certificates issued by the Test Directory.
+The CA key is used to sign the OBWac and OBSeal certificates issued by the Test Directory.
 
 The JWT signing key is used to sign SSA (Software Statement Assertion) JWTs produced by the Test Directory. These SSAs are then used when the TPP does Dynamic Client Registration.
 
-Example command to produce a keystore containing the keys described above.:
+Example command to produce a keystore (test-trusted-dir.p12) containing keys described above:
 ```
 # CA key
 keytool -genkeypair -alias ca -keystore test-trusted-dir.p12 -storetype PKCS12 -dname "CN=Test Trusted Directory Root CA" -storepass Passw0rd -keypass Passw0rd -ext bc=ca:true -keyalg RSA -keysize 2048 -validity 3650
