@@ -9,7 +9,7 @@ It is built on top of the default java truststore, which is itself built from th
 
 The docker image contains a script `/home/forgerock/import-pem-certs.sh` that can be run to add extra certs to the truststore.
 
-##### import-pem-certs.sh Environment Variables:
+##### import-pem-certs.sh Environment Variables
 The following environment variables can be used to control the behaviour of the script
 | Environment Variable  | Purpose                                                                                                                                                              | Default                                                                 |
 |-----------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------|
