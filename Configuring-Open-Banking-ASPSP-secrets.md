@@ -11,8 +11,18 @@ The Signing key (OBSeal) is used to sign Open Banking API response messages.
 ## Creating a Java Keystore
 The Signing key needs to be transformed into a Java Keystore so that it can be used by IG.
 
+The following script converts the OBSeal private key PEM file into a Java Keystore.
+
+The script assumes that you have the OBSeal.pem (public key) and OBSeal.key (private key) files in the current dir, it produces a java keystore called: ig-ob-signing-key.p12 with password: Passw0rd and signing key with alias jwt-signer.
 ```
-# TODO keytool script
+# Create PKCS12 file with pub and priv keys
+openssl pkcs12 -export -in OBSeal.pem -inkey OBSeal.key \
+        -out obseal.p12 -password pass:changeit \
+        -name jwt-signer
+
+# Create a Java Keystore by importing the PKCS12 file created in the previous step
+keytool -importkeystore -deststorepass Passw0rd -destkeystore ig-ob-signing-key.p12 -deststoretype PKCS12 \
+        -srckeystore obseal.p12 -srcstoretype PKCS12 -srcstorepass changeit
 ```
 
 ## Configuring IG
