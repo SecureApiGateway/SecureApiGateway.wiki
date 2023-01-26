@@ -21,12 +21,12 @@ The script assumes that you have the OBSeal.pem (public key) and OBSeal.key (pri
 ```
 # Create PKCS12 file with pub and priv keys
 openssl pkcs12 -export -in OBSeal.pem -inkey OBSeal.key \
-        -out obseal.p12 -password pass:changeit \
+        -out obseal.p12 -password pass:Passw0rd \
         -name jwt-signer
 
 # Create a Java Keystore by importing the PKCS12 file created in the previous step
-keytool -importkeystore -deststorepass Passw0rd -destkeystore ig-ob-signing-key.p12 -deststoretype PKCS12 \
-        -srckeystore obseal.p12 -srcstoretype PKCS12 -srcstorepass changeit
+keytool -importkeystore -srckeystore obseal.p12 -srcstoretype PKCS12 -srcstorepass Passw0rd \
+        -deststorepass Passw0rd -destkeystore ig-ob-signing-key.p12 -deststoretype PKCS12 \
 ```
 
 ## Configuring IG
