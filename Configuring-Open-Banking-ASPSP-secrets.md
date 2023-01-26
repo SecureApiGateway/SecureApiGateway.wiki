@@ -1,12 +1,16 @@
 # Overview
 The Secure API Gateway implements the Open Banking API for an ASPSP (Account Servicing Payment Service Providers). In order for TPPs to trust the Open Banking API implementation, then the ASPSP needs to configure the Gateway to install their Transport (OBWac) and Signing (OBSeal) keys. These keys need to have been signed by the Open Banking Directory.
 
+Before continuing with this documentation it is required that an ASPSP follows the Open Banking Directory certificate signing process in order to obtain an OBWac and OBSeal for the software statement that they wish to configure SAPI-G to run as.
+
 # Transport key
 TBC
 
 # Signing key
 
 The Signing key (OBSeal) is used to sign Open Banking API response messages.
+
+Before continuing you will need to have OBSeal public and private key files, as well as the Key Id associated with this key. All of this can be obtained from the Open Banking Directory.
 
 ## Creating a Java Keystore
 The Signing key needs to be transformed into a Java Keystore so that it can be used by IG.
@@ -36,4 +40,4 @@ The keystore needs to be mounted into the IG container under the IG working dire
 |   IG_OB_ASPSP_SIGNING_KEYSTORE_ALIAS | Alias of key in the keystore to use to sign Open Banking API JWTs. Matches the -alias arg supplied to keytool | jwt-signer                                     |
 |  IG_OB_ASPSP_SIGNING_KEYSTORE_STOREPASS | Keystore store password. Matches the -storepass arg supplied to keytool | Passw0rd |
 |  IG_OB_ASPSP_SIGNING_KEYSTORE_KEYPASS | Keystore key password. Matches the -keypass arg supplied to keytool | Passw0rd |
-|  IG_OB_ASPSP_SIGNING_KID | The kid header value to set in signed JWTs. This value must match the kid in the Software Statement JWKS for the ASPSP OBSeal that is embedded in the keystore |  |
+|  IG_OB_ASPSP_SIGNING_KID | The Open Banking Directory Key Id for the OBSeal that is being configured. This value will be set as the kid header in the JWTs signed by this key, and will allow message consumers to be able verify the signature. |  |
