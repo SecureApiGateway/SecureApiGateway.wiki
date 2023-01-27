@@ -8,9 +8,16 @@ TBC
 
 # Signing key
 
-The Signing key (OBSeal) is used to sign Open Banking API response messages.
+In this section you will learn how to configure the Signing Key (OBSeal).
 
-Before continuing you will need to have OBSeal public and private key files, as well as the Key Id associated with this key. All of this can be obtained from the Open Banking Directory.
+The Signing key is used to sign Open Banking API response messages, TPPs can then verify this signature to ensure that the message was created by the ASPSP. For more information, see the Open Banking API spec: [Message Signing](https://openbankinguk.github.io/read-write-api-site3/v3.1.10/profiles/read-write-data-api-profile.html#message-signing-2)
+
+## Prerequisite
+
+You will need to following to be able to configure the Signing Key:
+- OBSeal.pem - public key for the OBSeal
+- OBSeal.key - private key for the OBSeal
+- OBSeal Key Id - the Key Id (kid) in the Open Banking Directory for the OBSeal
 
 ## Creating a Java Keystore
 The Signing key needs to be transformed into a Java Keystore so that it can be used by IG.
