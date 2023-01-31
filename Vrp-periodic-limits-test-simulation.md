@@ -62,30 +62,34 @@ x-vrp-limit-breach-response-simulation: Month-Calendar
 ```
 ### Header values definitions
 
-| Header value       | code                                   | https status | Description                                                                                                                  |
-|--------------------|----------------------------------------|--------------|------------------------------------------------------------------------------------------------------------------------------|
-| Day-Consent        | `UK.OBIE.Rules.FailsControlParameters` | 400          | Payment limitation breach for applicable limit $Amount $Currency, the payment limitation for $header-value has been reached. |
-| Week-Consent       | `UK.OBIE.Rules.FailsControlParameters` | 400          | Payment limitation breach for applicable limit $Amount $Currency, the payment limitation for $header-value has been reached. |
-| Fortnight-Consent  | `UK.OBIE.Rules.FailsControlParameters` | 400          | Payment limitation breach for applicable limit $Amount $Currency, the payment limitation for $header-value has been reached. |
-| Month-Consent      | `UK.OBIE.Rules.FailsControlParameters` | 400          | Payment limitation breach for applicable limit $Amount $Currency, the payment limitation for $header-value has been reached. |
-| Half-year-Consent  | `UK.OBIE.Rules.FailsControlParameters` | 400          | Payment limitation breach for applicable limit $Amount $Currency, the payment limitation for $header-value has been reached. |
-| Year-Consent       | `UK.OBIE.Rules.FailsControlParameters` | 400          | Payment limitation breach for applicable limit $Amount $Currency, the payment limitation for $header-value has been reached. |
-| Day-Calendar       | `UK.OBIE.Rules.FailsControlParameters` | 400          | Payment limitation breach for applicable limit $Amount $Currency, the payment limitation for $header-value has been reached. |
-| Week-Calendar      | `UK.OBIE.Rules.FailsControlParameters` | 400          | Payment limitation breach for applicable limit $Amount $Currency, the payment limitation for $header-value has been reached. |
-| Fortnight-Calendar | `UK.OBIE.Rules.FailsControlParameters` | 400          | Payment limitation breach for applicable limit $Amount $Currency, the payment limitation for $header-value has been reached. |
-| Month-Calendar     | `UK.OBIE.Rules.FailsControlParameters` | 400          | Payment limitation breach for applicable limit $Amount $Currency, the payment limitation for $header-value has been reached. |
-| Half-year-Calendar | `UK.OBIE.Rules.FailsControlParameters` | 400          | Payment limitation breach for applicable limit $Amount $Currency, the payment limitation for $header-value has been reached. |
-| Year-Calendar      | `UK.OBIE.Rules.FailsControlParameters` | 400          | Payment limitation breach for applicable limit $Amount $Currency, the payment limitation for $header-value has been reached. |
-
-
-
-**Other error controls**
-
-| Header value | code                                   | https status | Description                                                                                                                                                           |
-|--------------|----------------------------------------|--------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ANY          | `UK.OBIE.Rules.FailsControlParameters` | 400          | The periodic limits ($PeriodType, $PeriodAlignment) set on the consent does not match with the header value ($header-value) to simulate the payment limitation breach |
+| Header value       | code                                   | https status | Error Message                                                                                                                                                  |
+|--------------------|----------------------------------------|--------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Day-Consent        | `UK.OBIE.Rules.FailsControlParameters` | 400          | Unable to complete payment due to payment limit breach, periodic limit of '$Amount' '$Currency' for period '$PeriodType' '$PeriodAlignment' has been breached. |
+| Week-Consent       | `UK.OBIE.Rules.FailsControlParameters` | 400          | Unable to complete payment due to payment limit breach, periodic limit of '$Amount' '$Currency' for period '$PeriodType' '$PeriodAlignment' has been breached. |
+| Fortnight-Consent  | `UK.OBIE.Rules.FailsControlParameters` | 400          | Unable to complete payment due to payment limit breach, periodic limit of '$Amount' '$Currency' for period '$PeriodType' '$PeriodAlignment' has been breached. |
+| Month-Consent      | `UK.OBIE.Rules.FailsControlParameters` | 400          | Unable to complete payment due to payment limit breach, periodic limit of '$Amount' '$Currency' for period '$PeriodType' '$PeriodAlignment' has been breached. |
+| Half-year-Consent  | `UK.OBIE.Rules.FailsControlParameters` | 400          | Unable to complete payment due to payment limit breach, periodic limit of '$Amount' '$Currency' for period '$PeriodType' '$PeriodAlignment' has been breached. |
+| Year-Consent       | `UK.OBIE.Rules.FailsControlParameters` | 400          | Unable to complete payment due to payment limit breach, periodic limit of '$Amount' '$Currency' for period '$PeriodType' '$PeriodAlignment' has been breached. |
+| Day-Calendar       | `UK.OBIE.Rules.FailsControlParameters` | 400          | Unable to complete payment due to payment limit breach, periodic limit of '$Amount' '$Currency' for period '$PeriodType' '$PeriodAlignment' has been breached. |
+| Week-Calendar      | `UK.OBIE.Rules.FailsControlParameters` | 400          | Unable to complete payment due to payment limit breach, periodic limit of '$Amount' '$Currency' for period '$PeriodType' '$PeriodAlignment' has been breached. |
+| Fortnight-Calendar | `UK.OBIE.Rules.FailsControlParameters` | 400          | Unable to complete payment due to payment limit breach, periodic limit of '$Amount' '$Currency' for period '$PeriodType' '$PeriodAlignment' has been breached. |
+| Month-Calendar     | `UK.OBIE.Rules.FailsControlParameters` | 400          | Unable to complete payment due to payment limit breach, periodic limit of '$Amount' '$Currency' for period '$PeriodType' '$PeriodAlignment' has been breached. |
+| Half-year-Calendar | `UK.OBIE.Rules.FailsControlParameters` | 400          | Unable to complete payment due to payment limit breach, periodic limit of '$Amount' '$Currency' for period '$PeriodType' '$PeriodAlignment' has been breached. |
+| Year-Calendar      | `UK.OBIE.Rules.FailsControlParameters` | 400          | Unable to complete payment due to payment limit breach, periodic limit of '$Amount' '$Currency' for period '$PeriodType' '$PeriodAlignment' has been breached. |
 
 ### Exception cases
+- When the header value don't match with the periodType and periodAlignment:
+  ```json
+    {
+        "Code": "400",
+        "Id": "31f61cb569ccf9185ab6596cdced021d",
+        "Message": "[Status: 400 Bad Request]",
+        "Errors": {
+            "ErrorCode": "OBRI.Request.Data.vrp.limit.breach.simulation.invalid.header.value",
+            "Message": "Invalid Header value 'Month-WrongValue', unable to simulate the payment limitation breach"
+        }
+    }
+  ```
 - When the header `x-vrp-limit-breach-response-simulation` send in the request is empty, the limitation breach simulation will be skipped and the normal VRP payment submission process will be executed.
 - Only the header `x-vrp-limit-breach-response-simulation` will be supported for limitation breach simulation.
 
