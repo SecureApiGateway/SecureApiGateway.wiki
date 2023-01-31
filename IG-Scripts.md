@@ -118,14 +118,6 @@ This filter creates the SSA payload.
         * If the org identifier is the wrong length, a `Forbidden` response is returned.
     * Builds the SSA payload.
 
-### JwkmsProcessRequest
-
-This filter prepares the JWT payload.
-* Filter source: [JwkmsProcessRCSClaims.groovy](https://github.com/SecureApiGateway/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/JwkmsProcessRCSClaims.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * If the request JSON cannot be parsed, a `Bad Request` response is returned.
-
 ### JWKSProxyProcessRequest
 
 This filter checks the jwks_uri against a list of authorised JWKS hosts.

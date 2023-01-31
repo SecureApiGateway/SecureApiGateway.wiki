@@ -832,24 +832,6 @@ This route is used to patch IDM with the content of the JSON / XML file payment 
 
 
 ## JWKMS
-
-### 70 - Open Banking JWKMS
-
-* Protected system: N/A (static response route)
-* Resources protected by the route: `/jwkms/rcs/signresponse`
-* Filters chain:
-
-| Filter name                                                                                                                                   | Type       | Applies on | Description                                       |
-|-----------------------------------------------------------------------------------------------------------------------------------------------|------------|------------|---------------------------------------------------|
-| [JwkmsProcessRequest](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-ScriptableFilters#JwkmsProcessRequest) | Scriptable | Request    | Prepares the JWT payload                          |
-| [JwtBuilderFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/JwtBuilderFilter.html)                                               | OOTB       | Request    | Signs the JWT with the Remote Consent Service key |
-
-* Associated handlers:
-
-| Handler name                                                                                                                                               | Type       | Applies on | Description                                     |
-|------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|------------|-------------------------------------------------|
-| [SetContentTypeToPlainText](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-ScriptableHandlers#SetContentTypeToPlainText) | Scriptable | Request    | Sets the content type for the JWT to text/plain |
-
 ### 71 - API Client Onboarding: Create Certificates
 
 * Protected system: N/A (static response route)
