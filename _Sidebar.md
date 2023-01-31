@@ -31,6 +31,7 @@
           * [Configure Identity Cloud to support tls_client_auth](Configure-Identity-Cloud-to-support-tls_client_auth-(mTLS-authentication))
     * [Testing](Testing)
         * [Using the test CA](Using-the-test-CA)
+        * [VRP periodic limits test simulation](Vrp-periodic-limits-test-simulation)
     * [Troubleshooting](Troubleshooting)
 
 * Project Management

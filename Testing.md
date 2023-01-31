@@ -11,3 +11,6 @@ A Postman collection is provided for end-to-end testing of the following Open Ba
 
 Two versions of the collection are provided: one is for use with certificates issued by the OBIE and one is for use with certificates issued by the internal test CA.
 
+## VRP periodic limit Tests simulation
+
+See [VRP periodic limits test simulation](Vrp-periodic-limits-test-simulation.md)
