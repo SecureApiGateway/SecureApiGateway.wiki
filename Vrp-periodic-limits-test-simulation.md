@@ -1,6 +1,5 @@
 ### `Payment limitation breach` simulation Solution
-As a sandbox platform the implementation is limited and cannot  simulate the real behaviour of an ASPS, so that the secure api gateway platform  
-provides to the customer a way to simulate when a payment would breach a limitation following the below logic:
+As a sandbox platform the implementation is limited and cannot  simulate the real behaviour of an ASPS, so that the secure api gateway platform provides to the customer a way to simulate when a payment would breach a limitation following the below logic:
 - The TPP can add the header `x-vrp-limit-breach-response-simulation` with a value from the table header values definitions.
 - **Header value pattern**: `ControlParameters.PeriodicLimits.PeriodType`-`ControlParameters.PeriodicLimits.PeriodAlignment`
 - The header `x-vrp-limit-breach-response-simulation` value pattern needs to match with the `PeriodType` and `PeriodAlignment` values set in the consent request `ControlParameters.PeriodicLimits`.
