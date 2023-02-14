@@ -11,6 +11,16 @@ A Postman collection is provided for end-to-end testing of the following Open Ba
 
 Two versions of the collection are provided: one is for use with certificates issued by the OBIE and one is for use with certificates issued by the internal test CA.
 
+## PSU (End User) Test Data
+In order to authorise consents, a TPP needs to be able to login as a PSU (End User).
+Below are the details of a test user:
+
+Username: psu4test
+
+Password: 0penBanking!
+
+Valid DebtorAccount: `{"SchemeName":"UK.OBIE.SortCodeAccountNumber","Identification":"01233243245676","Name":"psu4test"}`
+
 ## VRP periodic limit Tests simulation
 
 See [VRP periodic limits test simulation](Vrp-periodic-limits-test-simulation.md)
