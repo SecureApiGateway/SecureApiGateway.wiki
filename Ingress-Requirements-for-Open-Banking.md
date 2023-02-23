@@ -1,7 +1,7 @@
 # Overview
 In order to support the Open Banking APIs in the Secure API Gateway, there are a number of requirements for ingress. In this document we will discuss those requirements and provide examples for deployments to a Kubernetes cluster using the Nginx ingress controller.
 
-The Ingress sits in front of the Secure API Gateway IG component, and will forward traffic to (IG Routes)[IG-Routes]. The Ingress paths rules must match paths that get matched by IG Routes.
+The Ingress sits in front of the Secure API Gateway IG component, and will forward traffic to [IG Routes](IG-Routes). The Ingress paths rules must match paths that get matched by IG Routes.
 
 # MTLS Ingress
 TPP access to Open Banking APIs must use Mutual TLS (MTLS). A dedicated ingress is used for this purpose.
