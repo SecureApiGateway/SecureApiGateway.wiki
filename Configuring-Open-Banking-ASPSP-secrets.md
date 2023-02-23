@@ -3,9 +3,6 @@ The Secure API Gateway implements the Open Banking API for an ASPSP (Account Ser
 
 Before continuing with this documentation it is required that an ASPSP follows the Open Banking Directory certificate signing process in order to obtain an OBWac and OBSeal for the software statement that they wish to configure SAPI-G to run as.
 
-# Transport key
-TBC
-
 # Signing key
 
 In this section you will learn how to configure the Signing Key (OBSeal).
@@ -48,3 +45,11 @@ The keystore needs to be mounted into the IG container under the IG working dire
 |  IG_OB_ASPSP_SIGNING_KEYSTORE_STOREPASS | Keystore store password. Matches the -storepass arg supplied to keytool | Passw0rd |
 |  IG_OB_ASPSP_SIGNING_KEYSTORE_KEYPASS | Keystore key password. Matches the -keypass arg supplied to keytool | Passw0rd |
 |  IG_OB_ASPSP_SIGNING_KID | The Open Banking Directory Key Id for the OBSeal that is being configured. This value will be set as the kid header in the JWTs signed by this key, and will allow message consumers to be able verify the signature. |  |
+
+# Transport key
+
+The Transport Key (OBWac) is used to terminate TLS for traffic accessing the Open Banking APIs.
+
+The default configuration of IG assumes that TLS has been terminated in the network ingress layer.
+
+See documentation: [Ingress Requirements](Ingress-Requirements-for-Open-Banking#mtls-ingress)
