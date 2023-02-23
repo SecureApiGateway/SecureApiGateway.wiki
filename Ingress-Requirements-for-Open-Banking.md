@@ -64,3 +64,65 @@ Template variables:
 | RS_PATH | Path to the RS (Resource Server) route of the Secure API Gateway | Example: `/rs/` |
 
 # Customer Ingress
+This ingress is used for all traffic other than Open Banking APIs. It will be used whenever the PSU (end user) needs to interact with the Secure API Gateway, for example to authorise a consent using the RCS UI.
+
+The customer must provide their own certificate to use to terminate TLS for this ingress. The certificate should be signed by a trusted certificate authority to enable the PSU to trust it in their browser. This ingress must not enforce MTLS, as the PSU will not have a client certificate.
+
+## Example kustomize template
+```
+# Ingress for access to routes protected by TLS with a Customer supplied cert
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    kubernetes.io/ingress.class: nginx
+  name: customer
+spec:
+  rules:
+    - host: $(CUSTOMER_FQDN)
+      http:
+        paths:
+          - backend:
+              service:
+                name: $(IG_SVC)
+                port:
+                  number: $(IG_SVC_PORT)
+            path: $(AM_PATH)
+            pathType: Prefix
+          - backend:
+              service:
+                name: $(IG_SVC)
+                port:
+                  number: $(IG_SVC_PORT)
+            path: $(RCS_API_PATH)
+            pathType: Prefix
+          - backend:
+              service:
+                name: $(IG_SVC)
+                port:
+                  number: $(IG_SVC_PORT)
+            path: $(RCS_UI_PATH)
+            pathType: Prefix
+          - backend:
+              service:
+                name: $(IG_SVC)
+                port:
+                  number: $(IG_SVC_PORT)
+            path: $(JWKS_PROXY_PATH)
+            pathType: Prefix
+  tls:
+    - hosts:
+        - $(CUSTOMER_FQDN)
+      secretName: $(CUSTOMER_TLS_SECRET)
+```
+Template variables:
+| Variable | Description | Comments |
+|----------|-------------|----------|
+| CUSTOMER_FQDN | Fully Qualified domain name of the address hosting the ingress | Example: `service.example.com` |
+| CUSTOMER_TLS_SECRET | Name of k8s secret containing the TLS certificate and private ket |  |
+| IG_SVC | Name of k8s service for IG component |  |
+| IG_SVC_PORT | Port that IG_SVC is listening on |  |
+| AM_PATH | Path to the AM route of the Secure API Gateway  | Example: `/am/` |
+| RCS_API_PATH | Path RCS API route of the Secure API Gateway  | Example: `/rcs/api` |
+| RCS_UI_PATH | Path RCS UI route of the Secure API Gateway  | Example: `/rcs/ui` |
+| JWKS_PROXY_PATH | Path JWKS Proxy route of the Secure API Gateway  | Example: `/jwksproxy` |
