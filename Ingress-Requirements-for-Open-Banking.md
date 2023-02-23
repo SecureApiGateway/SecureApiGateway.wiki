@@ -1,6 +1,8 @@
 # Overview
 In order to support the Open Banking APIs in the Secure API Gateway, there are a number of requirements for ingress. In this document we will discuss those requirements and provide examples for deployments to a Kubernetes cluster using the Nginx ingress controller.
 
+The Ingress sits in front of the Secure API Gateway IG component, and will forward traffic to (IG Routes)[IG-Routes]. The Ingress paths rules must match paths that get matched by IG Routes.
+
 # MTLS Ingress
 TPP access to Open Banking APIs must use Mutual TLS (MTLS). A dedicated ingress is used for this purpose.
 
@@ -60,8 +62,8 @@ Template variables:
 | IG_SVC | Name of k8s service for IG component |  |
 | IG_SVC_PORT | Port that IG_SVC is listening on |  |
 | AM_TOKEN_ENDPOINT_PATH | Path to the AM OAuth 2 token endpoint route of the Secure API Gateway  | Example: `/am/oauth2/realms/root/realms/alpha/access_token` |
-| AM_REGISTER_PATH | Path to the AM OAuth 2 register endpoint route of the Secure API Gateway  | Example: `/am/oauth2/realms/root/realms/alpha/register` |
-| RS_PATH | Path to the RS (Resource Server) route of the Secure API Gateway | Example: `/rs/` |
+| AM_REGISTER_PATH | Path to the AM OAuth 2 register endpoint route of the Secure API Gateway  | Must match the (03 - Open Banking DCR - Dynamic Client Registration)[IG-Routes#03---open-banking-dcr---dynamic-client-registration] IG Route <br/>Example: `/am/oauth2/realms/root/realms/alpha/register` |
+| RS_PATH | Path to the RS (Resource Server) route of the Secure API Gateway | There are many IG Routes which call the resource server, by default they are all have /rs/ prefix. <br/> Example: `/rs/` |
 
 # Customer Ingress
 This ingress is used for all traffic other than Open Banking APIs. It will be used whenever the PSU (end user) needs to interact with the Secure API Gateway, for example to authorise a consent using the RCS UI.
