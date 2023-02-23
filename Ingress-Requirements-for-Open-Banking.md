@@ -1,1 +1,64 @@
-TBC
+# Overview
+In order to support the Open Banking APIs in the Secure API Gateway, there are a number of requirements for ingress. In this document we will discuss those requirements and provide examples for developments to a Kubernetes cluster using the Nginx ingress controller.
+
+# MTLS Ingress
+TPP access to Open Banking APIs must use Mutual TLS (MTLS). A dedicated ingress is used for this purpose.
+
+All calls to this ingress must supply a client certificate that has been signed by the Open Banking Directory, and is associated with the TPP's software statement.
+
+## Example kustomize template
+```
+# Ingress for routes requiring MTLS with Open Banking Directory issued certs
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    kubernetes.io/ingress.class: nginx
+    nginx.ingress.kubernetes.io/auth-tls-pass-certificate-to-upstream: "true"
+    nginx.ingress.kubernetes.io/auth-tls-secret: $(OPEN_BANKING_CA_SECRET)
+    nginx.ingress.kubernetes.io/auth-tls-verify-client: optional_no_ca
+  name: mtls
+spec:
+  rules:
+    - host: $(MTLS_FQDN)
+      http:
+        paths:
+          - backend:
+              service:
+                name: $(IG_SVC)
+                port:
+                  number: $(IG_SVC_PORT)
+            path: $(AM_TOKEN_ENDPOINT_PATH)
+            pathType: Exact
+          - backend:
+              service:
+                name: $(IG_SVC)
+                port:
+                  number: $(IG_SVC_PORT)
+            path: $(AM_REGISTER_PATH)
+            pathType: Prefix
+          - backend:
+              service:
+                name: $(IG_SVC)
+                port:
+                  number: $(IG_SVC_PORT)
+            path: $(RS_PATH)
+            pathType: Prefix
+  tls:
+    - hosts:
+        - $(MTLS_FQDN)
+      secretName: $(ASPSP_OBWAC_SECRET)
+```
+Template variables:
+| Variable | Description | Comments |
+|----------|-------------|----------|
+| OPEN_BANKING_CA_SECRET | Name of k8s secret containing Open Banking CA certificate chain |  |
+| MTLS_FQDN | Fully Qualified domain name of the address hosting the ingress | Example: `mtls.ob.example.com` |
+| ASPSP_OBWAC_SECRET | Name of k8s secret containing the ASPSP OBWac Certificate and Private Key | |
+| IG_SVC | Name of k8s service for IG component |  |
+| IG_SVC_PORT | Port that IG_SVC is listening on |  |
+| AM_TOKEN_ENDPOINT_PATH | Path to the AM OAuth 2 token endpoint | Example: `/am/oauth2/realms/root/realms/alpha/access_token` |
+| AM_REGISTER_PATH | Path to the AM OAuth 2 register endpoint | Example: `/am/oauth2/realms/root/realms/alpha/register` |
+| RS_PATH | Path RS (Resource Server) hosting OB APIs | Example: `/rs/` |
+
+# Customer Ingress
