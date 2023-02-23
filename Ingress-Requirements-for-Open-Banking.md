@@ -1,10 +1,12 @@
 # Overview
-In order to support the Open Banking APIs in the Secure API Gateway, there are a number of requirements for ingress. In this document we will discuss those requirements and provide examples for developments to a Kubernetes cluster using the Nginx ingress controller.
+In order to support the Open Banking APIs in the Secure API Gateway, there are a number of requirements for ingress. In this document we will discuss those requirements and provide examples for deployments to a Kubernetes cluster using the Nginx ingress controller.
 
 # MTLS Ingress
 TPP access to Open Banking APIs must use Mutual TLS (MTLS). A dedicated ingress is used for this purpose.
 
 All calls to this ingress must supply a client certificate that has been signed by the Open Banking Directory, and is associated with the TPP's software statement.
+
+The Ingress is terminating TLS using the ASPSP's OBWac certificate + private key.
 
 ## Example kustomize template
 ```
@@ -54,7 +56,7 @@ Template variables:
 |----------|-------------|----------|
 | OPEN_BANKING_CA_SECRET | Name of k8s secret containing Open Banking CA certificate chain |  |
 | MTLS_FQDN | Fully Qualified domain name of the address hosting the ingress | Example: `mtls.ob.example.com` |
-| ASPSP_OBWAC_SECRET | Name of k8s secret containing the ASPSP OBWac Certificate and Private Key | |
+| ASPSP_OBWAC_SECRET | Name of k8s secret containing the ASPSP OBWac Certificate and Private Key | The OBWac must contain a Subject Alternative Name entry which matches the MTLS_FQDN |
 | IG_SVC | Name of k8s service for IG component |  |
 | IG_SVC_PORT | Port that IG_SVC is listening on |  |
 | AM_TOKEN_ENDPOINT_PATH | Path to the AM OAuth 2 token endpoint | Example: `/am/oauth2/realms/root/realms/alpha/access_token` |
