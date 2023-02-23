@@ -70,7 +70,7 @@ Template variables:
 # Customer Ingress
 This ingress is used for all traffic other than Open Banking APIs. It will be used whenever the PSU (end user) needs to interact with the Secure API Gateway, for example to authorise a consent using the RCS UI.
 
-The customer must provide their own certificate to use to terminate TLS for this ingress. The certificate should be signed by a trusted certificate authority to enable the PSU to trust it in their browser. This ingress must not enforce MTLS, as the PSU will not have a client certificate.
+The customer must provide their own certificate to use to terminate TLS for this ingress. The certificate should be signed by a trusted certificate authority to enable the PSU to trust it in their browser. This ingress must not do MTLS, as the PSU does not have a client certificate.
 
 ## Example kustomize template
 ```
