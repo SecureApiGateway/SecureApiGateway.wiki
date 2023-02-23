@@ -59,8 +59,8 @@ Template variables:
 | ASPSP_OBWAC_SECRET | Name of k8s secret containing the ASPSP OBWac Certificate and Private Key | The OBWac must contain a Subject Alternative Name entry which matches the MTLS_FQDN |
 | IG_SVC | Name of k8s service for IG component |  |
 | IG_SVC_PORT | Port that IG_SVC is listening on |  |
-| AM_TOKEN_ENDPOINT_PATH | Path to the AM OAuth 2 token endpoint | Example: `/am/oauth2/realms/root/realms/alpha/access_token` |
-| AM_REGISTER_PATH | Path to the AM OAuth 2 register endpoint | Example: `/am/oauth2/realms/root/realms/alpha/register` |
-| RS_PATH | Path RS (Resource Server) hosting OB APIs | Example: `/rs/` |
+| AM_TOKEN_ENDPOINT_PATH | Path to the AM OAuth 2 token endpoint route of the Secure API Gateway  | Example: `/am/oauth2/realms/root/realms/alpha/access_token` |
+| AM_REGISTER_PATH | Path to the AM OAuth 2 register endpoint route of the Secure API Gateway  | Example: `/am/oauth2/realms/root/realms/alpha/register` |
+| RS_PATH | Path to the RS (Resource Server) route of the Secure API Gateway | Example: `/rs/` |
 
 # Customer Ingress
