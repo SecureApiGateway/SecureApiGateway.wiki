@@ -33,7 +33,7 @@ openssl pkcs12 -export -in OBSeal.pem -inkey OBSeal.key \
 
 # Create a Java Keystore by importing the PKCS12 file created in the previous step
 keytool -importkeystore -srckeystore obseal.p12 -srcstoretype PKCS12 -srcstorepass Passw0rd \
-        -deststorepass Passw0rd -destkeystore ig-ob-signing-key.p12 -deststoretype PKCS12 \
+        -deststorepass Passw0rd -destkeystore ig-ob-signing-key.p12 -deststoretype PKCS12
 ```
 
 ## Configuring IG
