@@ -61,7 +61,7 @@ Template variables:
 | ASPSP_OBWAC_SECRET | Name of k8s secret containing the ASPSP OBWac Certificate and Private Key | The OBWac must contain a Subject Alternative Name entry which matches the MTLS_FQDN |
 | IG_SVC | Name of k8s service for IG component |  |
 | IG_SVC_PORT | Port that IG_SVC is listening on |  |
-| AM_TOKEN_ENDPOINT_PATH | Path to the AM OAuth 2 token endpoint route of the Secure API Gateway  | Example: `/am/oauth2/realms/root/realms/alpha/access_token` |
+| AM_TOKEN_ENDPOINT_PATH | Path to the AM OAuth 2 token endpoint route of the Secure API Gateway  | Must match the [54 - Open Banking OAuth 2.0 Token Endpoint](IG-Routes#54---open-banking-oauth-20-token-endpoint) IG Route <br/>Example: `/am/oauth2/realms/root/realms/alpha/access_token` |
 | AM_REGISTER_PATH | Path to the AM OAuth 2 register endpoint route of the Secure API Gateway  | Must match the [03 - Open Banking DCR - Dynamic Client Registration](IG-Routes#03---open-banking-dcr---dynamic-client-registration) IG Route <br/>Example: `/am/oauth2/realms/root/realms/alpha/register` |
 | RS_PATH | Path to the RS (Resource Server) route of the Secure API Gateway | There are many IG Routes which call the resource server, by default they are all have /rs/ prefix. <br/> Example: `/rs/` |
 
