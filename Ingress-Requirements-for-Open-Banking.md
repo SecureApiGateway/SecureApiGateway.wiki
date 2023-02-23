@@ -124,7 +124,7 @@ Template variables:
 | CUSTOMER_TLS_SECRET | Name of k8s secret containing the TLS certificate and private key | The certificate must have a Subject Alternative Name matching the CUSTOMER_FQDN |
 | IG_SVC | Name of k8s service for IG component |  |
 | IG_SVC_PORT | Port that IG_SVC is listening on |  |
-| AM_PATH | Path to the AM route of the Secure API Gateway  | Example: `/am/` |
-| RCS_API_PATH | Path RCS API route of the Secure API Gateway  | Example: `/rcs/api` |
-| RCS_UI_PATH | Path RCS UI route of the Secure API Gateway  | Example: `/rcs/ui` |
+| AM_PATH | Path to the AM route of the Secure API Gateway  | Must match all IG Routes for AM.<br/>Example: `/am/` |
+| RCS_API_PATH | Path RCS API route of the Secure API Gateway  | Must match the IG Route for RCS API: [83 - RCS API](IG-Routes#83---rcs-api)Example: `/rcs/api` |
+| RCS_UI_PATH | Path RCS UI route of the Secure API Gateway  | Must match the IG Routes for RCS UI: [81 - RCS UI](IG-Routes#81---rcs-ui), [82 - RCS UI](IG-Routes#82---rcs-ui-assets)<br/>Example: `/rcs/ui` |
 | JWKS_PROXY_PATH | Path JWKS Proxy route of the Secure API Gateway  | Example: `/jwksproxy` |
