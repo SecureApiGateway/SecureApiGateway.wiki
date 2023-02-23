@@ -119,7 +119,7 @@ Template variables:
 | Variable | Description | Comments |
 |----------|-------------|----------|
 | CUSTOMER_FQDN | Fully Qualified domain name of the address hosting the ingress | Example: `service.example.com` |
-| CUSTOMER_TLS_SECRET | Name of k8s secret containing the TLS certificate and private ket |  |
+| CUSTOMER_TLS_SECRET | Name of k8s secret containing the TLS certificate and private key | The certificate must have a Subject Alternative Name matching the CUSTOMER_FQDN |
 | IG_SVC | Name of k8s service for IG component |  |
 | IG_SVC_PORT | Port that IG_SVC is listening on |  |
 | AM_PATH | Path to the AM route of the Secure API Gateway  | Example: `/am/` |
