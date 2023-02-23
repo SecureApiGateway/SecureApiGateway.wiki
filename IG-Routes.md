@@ -10,6 +10,7 @@ The prebuilt routes fall into the following categories:
 * [Token endpoint](#Token-endpoint)
 * [Internal repo](#Internal-repo)
 * [JWKMS](#JWKMS)
+* [RCS](#RCS)
 
 ## Discovery
 
@@ -903,4 +904,21 @@ This route is used to patch IDM with the content of the JSON / XML file payment 
 | [ForwardedRequestFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/ForwardedRequestFilter.html)                                           | OOTB       | Request    | Rebases the request URI                                     |
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/HeaderFilter.html)                                                               | OOTB       | Request    | Sets host header for downstream request                     |
 
+## RCS
+Routes for the Remote Consent Server UI and API
+### 81 - RCS UI
 
+* Protected system: Remote Consent Server UI
+* Resources protected by the route: `/rcs/ui/consent`
+* This route ensures that the PSU (end user) is authorized to access the consent by checking their AM SSO token
+
+### 82 - RCS UI Assets
+
+Same as the above rule, expect this matches the UI assets and resources (css, javascript etc). This route has message capturing turned off to reduce the size of the logs
+
+### 83 - RCS API
+
+* Protected system: Remote Consent Server API
+* Resources protected by the route: `/rcs/api/`
+* The RCS UI makes calls to the RCS API, these calls orginate from the PSU (end user) browser session
+* This route ensures that the PSU is authorized to access the consent by checking their AM SSO token
