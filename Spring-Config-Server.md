@@ -1,3 +1,0 @@
-The [securebanking-spring-config-server](https://github.com/SecureApiGateway/securebanking-spring-config-server) repository contains the Spring Config Server, which provides configuration to the RS and RCS (backend and UI) and the [securebanking-openbanking-spring-config](https://github.com/SecureApiGateway/securebanking-openbanking-spring-config) repository contains the actual configuration.
-
-[to do]
