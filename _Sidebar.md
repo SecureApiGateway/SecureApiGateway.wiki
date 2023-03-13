@@ -26,7 +26,6 @@
             * [Configure Identity Platform](Configure-Identity-Platform)
         * [Remote consent service (RCS)](Remote-consent-service-(RCS))
         * [Resource server (RS)](Resource-server-(RS))
-        * [Spring Config Server](Spring-Config-Server)
         * [Certificates and Trusted CA Certificates](Certificates-and-Trusted-CA-Certificates)
           * [Configure Identity Cloud to support tls_client_auth](Configure-Identity-Cloud-to-support-tls_client_auth-(mTLS-authentication))
     * [Testing](Testing)
