@@ -18,8 +18,6 @@
     * [Deployment](Deployment)
         * [Identity Gateway (IG)](Identity-Gateway)
             * [Clone the Open Banking uk-gateway repo](Clone-the-Open-Banking-uk-gateway-repo)
-            * [Build the IG Docker image](Build-the-IG-Docker-image)
-            * [Deploy IG Docker image to Kubernetes](Deploy-IG-Docker-image-to-Kubernetes)
             * [Configure IG](Configure-IG)
         * [Identity Platform](Identity-Platform)
             * [Implement the Identity Platform](Implement-the-Identity-Platform)
