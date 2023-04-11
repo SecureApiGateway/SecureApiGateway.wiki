@@ -37,6 +37,17 @@ The prebuilt routes fall into the following categories:
 |---------------------------------------------------------------------------------------------------------------------------------------|------------|------------|-----------------------------------------------|
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/HeaderFilter.html)                                               | OOTB       | Request    | Sets host header for downstream request       |
 
+### 04 - Open Banking AS Authorize
+
+* Protected system: Identity Cloud or AM
+* Resources protected by the route: `/am/oauth2/realms/root/realms/&{am.realm}/authorize`
+* Filters chain:
+
+| Filter name                                                                                                                           | Type       | Applies on | Description                                   |
+|---------------------------------------------------------------------------------------------------------------------------------------|------------|------------|-----------------------------------------------|
+| [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/HeaderFilter.html)                                               | OOTB       | Request    | Sets host header for downstream request       |
+| [FapiAuthorizeRequestFilter](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-ScriptableFilters#FapiAuthorizeRequestFilter)           | Scriptable | Request    | Ensures authorize request object is FAPI compliant |
+
 ### 99 - OBIE AS General
 
 * Protected system: Identity Cloud or AM
@@ -775,7 +786,7 @@ This route is used to patch IDM with the content of the JSON / XML file payment 
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/HeaderFilter.html)                                                                               | OOTB       | Request    | Adds host header for downstream resource server                                                                                                      |
 
 
-### 66 - Open Banking Domestic VRPs Access
+### 65 - Open Banking Domestic VRPs Access
 
 * Protected system: Resource Server
 * Resources protected by the route: `/pisp/domestic-vrps`
