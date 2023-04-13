@@ -1,0 +1,16 @@
+The Secure API Gateway's Trusted Directory functionality works in a different way from a production grade Trusted Directory such as the Open Banking Test Directory. In a production grade directory you, as a participant in the trusted ecosystem, would typically create a Software statement by providing the necessary information to do so. There will typically be some background checks and validation to ensure that no bad actors are entering the trusted ecosystem.
+
+Once the Software Statement has been created it is then usually necessary for the participant to create a [Certificate Signing Request](https://www.rfc-editor.org/rfc/rfc4211) and upload it to the trusted directory where a public key will be created, signed and made available for download. The public key will be made available in JWKS form at a jwks_uri. This way the private key is kept by the client and can be protected using best key management practices, while the public key is available for other participants in the ecosystem to validate signatures etc against.  
+
+The participant will need to create two sets of keys;  
+a) Transport Keys - used for Mutual Authentication Transport Layer Security (MaTLS). This allows both client and server to identifiy and trust each other, based on their shared trust of the Trusted Directory in which the Software Statement is managed.  
+b) Signing Keys - Used to create JSON Web Signatures used for authenticity, integrity and non-repudiation purposes.  
+
+A Software Statement Assertion (SSA) is a JSON representation of the software statement signed by the Trusted Directory. It is in a JWS format. A Trusted Directory will also provide a secure mechanism to obtain an SSA for a specific Software Statement also.
+
+## The Secure API Gateway's Trusted Directory
+
+Because it is only for use in demonstration systems and for API providers to use during development of API systems the Secure API Gateway Trusted Directory works in a convenient but insecure way. In order to obtain the certificates and SSA necessary to perform Dynamic Client Registration and use the protected APIs you must;  
+1. Obtain a Json Web Key Set (JWKS) containing private an public components for both a transport and a signing key ([rfc 7517](https://www.rfc-editor.org/rfc/rfc7517#section-5)) from the Secure API Gateway
+2. Obtain x509 Transport And Signing key pairs. - Done by using the Secure API Gateway's convenience APIs.
+3. Obtain an SSA signed by the Secure API Gateway. This is done by passing the JSON body of the Software Statement you wish to have signed, along with the JWKS issued by the Secure API Gateway in step 1. 
