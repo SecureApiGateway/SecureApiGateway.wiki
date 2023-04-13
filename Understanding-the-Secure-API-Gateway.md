@@ -5,5 +5,5 @@
 * [Open Banking Flows](Open-Banking-Flows)
 
 # Technical Overviews
-* [Implementing Dynamic Client Registration](About-Dynamic-Client-Registration)
+* [About Dynamic Client Registration](About-Dynamic-Client-Registration)
 * [About the Secure API Gateway's Trusted Directory](About-the-Secure-API-Gateway's-Trusted-Directory)
