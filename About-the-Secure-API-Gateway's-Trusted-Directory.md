@@ -1,4 +1,8 @@
-The Secure API Gateway's Trusted Directory functionality works in a different way from a production grade Trusted Directory such as the Open Banking Test Directory. In a production grade directory you, as a participant in the trusted ecosystem, would typically create a Software statement by providing the necessary information to do so. There will typically be some background checks and validation to ensure that no bad actors are entering the trusted ecosystem.
+The Secure API Gateway's Trusted Directory functionality works in a different way from a production grade Trusted Directory such as the Open Banking Test Directory. In this article we will explore those differences, what the Secure API Trusted directory is intended for and how it can speed up development and allow quick access to demonstration systems. 
+
+## How a typical Trusted Directory works
+
+In a production grade directory you, as a participant in the trusted ecosystem, would typically create a Software statement by providing the necessary information to do so. The Trusted Directory is the guardian of the ecosystem, and will perform the requisite background checks and or participant validation to ensure that no bad actors are entering the trusted ecosystem.
 
 Once the Software Statement has been created it is then usually necessary for the participant to create a [Certificate Signing Request](https://www.rfc-editor.org/rfc/rfc4211) and upload it to the trusted directory where a public key will be created, signed and made available for download. The public key will be made available in JWKS form at a jwks_uri. This way the private key is kept by the client and can be protected using best key management practices, while the public key is available for other participants in the ecosystem to validate signatures etc against.  
 
