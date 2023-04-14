@@ -1,7 +1,8 @@
 In this article we are going to address the following questions;
 - What is FAPI
 - How does FAPI relate to various PSD2 and Open Banking initiatives?
-- How does the Secure API Gateway use and enforce FAPI
+- What is FAPI conformance?
+- How does the Secure API Gateway use and enforce FAPI?
 
 # What is FAPI?
 FAPI has an air of mystique around it that has been brought about because it is often talked about in the same way as a standard or a protocol. "Supports FAPI", for example. However, FAPI is not a standard, nor is it a protocol. 
