@@ -64,7 +64,13 @@ PAR is Pushed Authentication Request ([rfc 9126](https://datatracker.ietf.org/do
 JARM is JWT Secured Authorization Response Mode for OAuth 2.0 ([OpenID OAuth2 JARM specs](https://openid.net/specs/oauth-v2-jarm-final.html))  
 Private Key is the JSON Web Token (JWT) Profile for OAuth 2.0 Client Authentication and Authorization Grants ([rfc 7523](https://www.rfc-editor.org/rfc/rfc7523))  
 
+## A word of caution around FAPI Conformance
+FAPI conformance shows that it is possible to build a system that can demonstrate conformance with the FAPI security profile. However, these tests have some significant caveats. 
 
+### The FAPI Conformance Suite does not test Dynamic Client Registration
+In order to run the FAPI Conformance suite of tests it is necessary to create two clients in the system to be tested. This is done using [Dynamic Client Registration](About-Dynamic-Client-Registration). Once to two clients have been created, the FAPI conformance suite is configured with the necessary details and key pairs for the conformance suite to exercise the API as those two pre-registered clients.   
+
+This means that Dynamic Client Registration is not tested. The configured system may have absolutely no controls and restrictions around the Dynamic Client Registration endpoint, and it may be entirely possible for a client to register a client that results in an OAuth2 client that does not comply with the FAPI Security Profiles at all! For example, the [Financial-grade API Security Profile 1.0 - Part 1: Baseline](https://openid.net/specs/openid-financial-api-part-1-1_0.html#authorization-server) states that the token_endpoint_auth_method must be either tls_client_auth or private_key_jwt. However, it may still be entirely possible for a client of the system under test to perform a successful Dynamic Client Registration that results in a client able to perform authorization using no or insecure authentication methods.  The analogy here is that you maybe checking the security of a house by trying to get in the heavily secured front door, while around the back of the house there is an unlocked door that is wide open.
 
 
 
