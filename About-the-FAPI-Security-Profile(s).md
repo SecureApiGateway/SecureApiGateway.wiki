@@ -28,3 +28,13 @@ This is taken from the [Financial-grade API Security Profile 1.0 - Part 2: Advan
 
 # How does FAPI relate to various PSD2 and Open Banking initiatives?
 
+The FAPI Security Profile was born out of the UK Open Banking specification's Security Profile work, and similar work being done under the guise of the Payment Services Directive 2 (PSD2) outside of the UK. Existing specifications used for API authorization such as OAuth2 and OpenID connect are highly flexible specifications that aim to cater for a range of API usages, from the highly convenient but insecure, to highly secure and expensive to implement and difficult to use. The UK Open Banking security profile, the FAPI Security Profiles and other similar profiles all seek to tailor existing specifications to meet the needs of the ecosystem they are aiming to protect. These profiles aim to result in a highly secure API reflecting the high value of the data access and interactions possible via the APIs. These security profile are complex, expensive to implement and hard to use, but that is the price that must be paid for the levels of security required by Financial Institutions. 
+
+Currently there are a number of Profiles implemented across the world. OpenID are looking to unite these ecosystems with the publication of the FAPI 2.0 Security Profile. Currently this is still in Draft, and is not widely implemented and OpenID recommend (as of July 2022) that; 
+
+> ...for ecosystems looking to implement open banking/finance before the end of 2022, we recommend the following is adopted as the official security profile:  
+> ● FAPI 1 Advanced.  
+> ● Mandating the PAR option within FAPI 1 Advanced (to enable an easier migration path to FAPI 2) as the method for parameter passing for authorization grants  
+
+
+
