@@ -37,5 +37,6 @@ Currently there are a number of Profiles implemented across the world. OpenID ar
 > ● FAPI 1 Advanced.  
 > ● Mandating the PAR option within FAPI 1 Advanced (to enable an easier migration path to FAPI 2) as the method for parameter passing for authorization grants  
 
+For a really great overview of the different Security Profiles used by different ecosystem and recommendations for new ecosystems OpenID have published [this document](https://openid.net/wordpress-content/uploads/2022/08/OIDF_FAPI-Profiles-Comparisons_2022-07-27.pdf). 
 
 
