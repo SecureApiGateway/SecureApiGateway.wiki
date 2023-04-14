@@ -20,3 +20,5 @@ Because it is only for use in demonstration systems and for API providers to use
 1. Obtain a Json Web Key Set (JWKS) containing private an public components for both a transport and a signing key ([rfc 7517](https://www.rfc-editor.org/rfc/rfc7517#section-5)) from the Secure API Gateway
 2. Obtain x509 Transport And Signing key pairs. - Done by using the Secure API Gateway's convenience APIs.
 3. Obtain an SSA signed by the Secure API Gateway. This is done by passing the JSON body of the Software Statement you wish to have signed, along with the JWKS issued by the Secure API Gateway in step 1. 
+
+It should be noted that the software statements provided to the Secure API Gateway in step 3 are not stored. It is not possible to retrieve the Software Statement or Software Statement assertion. The Secure API Gateway is simply building an SSA using the provided Software Statement data and signing it with the provided jwks signing key. 
