@@ -2,7 +2,7 @@ In this article we are going to examine how a FinTech company can sign up to use
 
 ## How it works
 
-![ApiClient 'Onboarding Process'](https://user-images.githubusercontent.com/1516395/203580979-6ac4dea2-972c-4315-8dda-910fb5f32a62.jpeg)
+![ApiClient 'Onboarding Process'(1)](https://user-images.githubusercontent.com/1516395/231984380-c05b42c1-bac6-4058-9bfb-c5cfd4906148.jpeg)
 
 The above diagram shows the steps needed to onboard to use a protected API. 
 
@@ -10,16 +10,16 @@ The above diagram shows the steps needed to onboard to use a protected API.
 
 * **ApiClientOrganisation** - This is the organisation wishing to use the API  
 * **ApiClient** - This is the app team within the ApiOrganisation wishing to use the API  
-* **Trusted Registry** - This is a trusted registry. In the UK this is the Open Banking Directory, or the Open Banking Sandbox Directory. It is trusted by both the `ApiClient` and the `ApiProvider`. In other eco-systems the registry will be different. In some cases it can be a registry provided by the `ApiProvider`. For example a bank wishing to provide innovative new custom APIs outside of a regulated system could create their own Trusted Registry.  
+* **Trusted Directory** - This is a trusted directory. In the UK this is the Open Banking Directory, or the Open Banking Sandbox Directory. It is trusted by both the `ApiClient` and the `ApiProvider`. In other eco-systems the registry will be different. In some cases it can be a registry provided by the `ApiProvider`. For example a bank wishing to provide innovative new custom APIs outside of a regulated system could create their own Trusted Registry.  
 * **ApiProvider** - This is the system providing the protected APIs  
 
 ### The Steps in detail
 
-#### Step 1 - Registration with the Trusted Registry
-The `ApiClientOrganisation` will need to register with the Trusted Registry. This step typically will involve the Trusted Registry asking the `ApiClientOrganisation` to prove who they are and provide levels of assurance to the Trusted Registry. In the UK Open Banking world, the Open Banking Registry registration process may involve providing details of their Financial Services Authority registration, contacts within the organisation and other relevant assurances.
+#### Step 1 - Registration with the Trusted Directory
+The `ApiClientOrganisation` will need to register with the Trusted Directory. This step typically will involve the Trusted Directory asking the `ApiClientOrganisation` to prove who they are and provide levels of assurance to the Trusted Directory. In the UK Open Banking world, the Open Banking Registry registration process may involve providing details of their Financial Services Authority registration, contacts within the organisation and other relevant assurances.
 
 #### Step 2 - Creating a Software Statement
-This step is likely to be different with differing Trusted Registries, but the purpose will be the same. A software statement must be created for each application that will partake in the ecosystem. As an example, an `ApiClientOrganisation` that intends to offer two Open Banking applications to the market would have a Software Statement registered for each of those application's servers. They may also have other Software Statements relating to Development or Staging systems for each application. A Software Statement will allow management of all of the items needed to be able to perform Dynamic Client Registration with `ApiProviders` in the ecosystem. This will include:
+This step is likely to be different with differing Trusted Directories, but the purpose will be the same. A software statement must be created for each application that will partake in the ecosystem. As an example, an `ApiClientOrganisation` that intends to offer two Open Banking applications to the market would have a Software Statement registered for each of those application's servers. They may also have other Software Statements relating to Development or Staging systems for each application. A Software Statement will allow management of all of the items needed to be able to perform Dynamic Client Registration with `ApiProviders` in the ecosystem. This will include:
 - Transport Certificates
 - Signing Certificates
 - The production a Software Statement Assertions (SSA). These are in the form of a json web token (jwt) signed by the Trusted Registry. The json payload will contain OAuth 2.0 related information required by the `ApiProvider` to perform Dynamic Client Registration. This will include items such as Roles, software redirect uris, and critically a `jwks_uri` that holds the public key that can be used to validate either the transport key or signing key used by the `ApiClient`. There will be a unique `jwks_uri` for each Software Statement created.
@@ -39,11 +39,11 @@ eIDAS certificates are not always available to all participants in the UK Open B
 
 As previously mentioned the Software Statement Assertion is a jwt containing a json representation of the software statement signed or MACed using a JWE (Json Web Encryption) signature. More can be read about the Software Statement in the [OAuth 2.0 Dynamic Client Registration Protocol](https://www.rfc-editor.org/rfc/rfc7591#section-2.3)
 
-The Software Statement will be signed by the issuing Trusted registry, and must be able to be validated by public keys found in that trusted registry's jwks_uri. This jwks_uri holds the public keys used by the Trusted Registry and should not be confused with the jwks_uri that is created by the Trusted Registry for each Software Statement.
+The Software Statement will be signed by the issuing Trusted Directory, and must be able to be validated by public keys found in that trusted directory's jwks_uri. This jwks_uri holds the public keys used by the Trusted Directory and should not be confused with the jwks_uri that is created by the Trusted Directory for each Software Statement.
 
 #### Step 5 - Perform Dynamic Client Registration
 
-Before a Client can use a protected API it is necessary to perform 'Dynamic Client Registration'. This is the process whereby the `ApiClient` registers programmatically, via an API, to be able to use the protected APIs. In doing so they must prove who they are, and that they are trusted by a Trusted Registry. 
+Before a Client can use a protected API it is necessary to perform 'Dynamic Client Registration'. This is the process whereby the `ApiClient` registers programmatically, via an API, to be able to use the protected APIs. In doing so they must prove who they are, and that they are trusted by a Trusted Directory. 
 
 The Dynamic Client Registration process is specified by the following rfcs:    
 [OAuth 2.0 Dynamic Client Registration Protocol](https://www.rfc-editor.org/rfc/rfc7591)  
@@ -75,14 +75,14 @@ The diagram above shows the form of the registration request.
 
 The Secure API Gateway requires that:
 - the registration request object contains the `software_statement` claim
-- the registration request object has been signed using the signing key associated with the signing certificate that is associated with the Software Statement created by the ApiClient in the Trusted Registry. 
+- the registration request object has been signed using the signing key associated with the signing certificate that is associated with the Software Statement created by the ApiClient in the Trusted Directory. 
 - the Software Statement must conform to the relevant sections of the OAuth 2.0 Dynamic Client Registration specification, i.e. [section 2.3](https://www.rfc-editor.org/rfc/rfc7591#section-2.3) and contain claims specified in accordance with the client metadata specification found in [section 2](https://www.rfc-editor.org/rfc/rfc7591#section-2)
-- the Software Statement Assertion has been signed by a Trusted Registry that is trusted by the Secure API Gateway (see Note 1 below)
+- the Software Statement Assertion has been signed by a Trusted Directory that is trusted by the Secure API Gateway (see Note 1 below)
 - the jwks_uri claim must be present in the software statement. It must point to the JWKS that was created by the Trusted Directory to hold the public keys associated with the Software Statement (see Note 2 below)
 
-**Note 1**: The Secure API Gateway must be configured for each Trusted Registry. It must be able to:
-  - Trust the certs used to create the https connection with any JWKS hosted by the Trusted Registry
-  - Validate the SSAs issued by the Trusted Registry against a pre-configured JWKS holding public certs that can validate the Trusted Registry's signing keys    
+**Note 1**: The Secure API Gateway must be configured for each Trusted Directory. It must be able to:
+  - Trust the certs used to create the https connection with any JWKS hosted by the Trusted Directory
+  - Validate the SSAs issued by the Trusted Directory against a pre-configured JWKS holding public certs that can validate the Trusted Directory's signing keys    
 
 **Note 2**: Open Banking issued SSAs don't contain a jwks_uri claim. Instead they contain a claim called `software_jwks_endpoint`. The field of the SSA that the Secure API Gateway will used to obtain the URL of the JWKS can be configured to handle such situations. 
 
@@ -93,7 +93,7 @@ To validate the DCR request the Secure API Gateway will perform the following st
 
 - Obtain the SSA from the software_statement claim in the registration request jwt that is sent as the body of the POST request to the /register endpoint.
 - Validate the SSA signature using the JWKS of the Trusted Registries it has been configured to trust
-- Obtain the JWKS for the Software Statement from the SSA claims (default is the jwks_uri claim, but this can be overridden for different Trusted Registries)
+- Obtain the JWKS for the Software Statement from the SSA claims (default is the jwks_uri claim, but this can be overridden for different Trusted Directories)
 - Validate the request jwt signature using the Software Statement JWKS obtained from the SSA
 - Perform checks on the SSA/Request JWT as described by the relevant Dynamic Client Registration Specifications
 - Ensure the request is FAPI compliant
@@ -101,6 +101,6 @@ To validate the DCR request the Secure API Gateway will perform the following st
 
 ## Summing up
 
-Hopefully this article has given an overview of the process by which a Client (e.g. a FinTech) can register securely to use a protected API. In cases such as the UK Open Banking, there is a central Trusted Registry run by a governing body, and in other cases the provider of the API may themselves choose to run such a registry. In all cases there will be a 'vetting process' during which the `ApiClient` will need to prove their suitability and trustworthiness to join the API ecosystem. 
+Hopefully this article has given an overview of the process by which a Client (e.g. a FinTech) can register securely to use a protected API. In cases such as the UK Open Banking, there is a central Trusted Directory run by a governing body, and in other cases the provider of the API may themselves choose to run such a Directory. In all cases there will be a 'vetting process' during which the `ApiClient` will need to prove their suitability and trustworthiness to join the API ecosystem. 
 
-The Secure API Gateway uses certificates and software statements issued by the Trusted Registry to determine if the `ApiClient` attempting to perform Dynamic Client Registration is trustworthy enough to be given access to the secured APIs. 
+The Secure API Gateway uses certificates and software statements issued by the Trusted Directory to determine if the `ApiClient` attempting to perform Dynamic Client Registration is trustworthy enough to be given access to the secured APIs. 
