@@ -10,22 +10,22 @@ The above diagram shows the steps needed to onboard to use a protected API.
 
 * **ApiClientOrganisation** - This is the organisation wishing to use the API  
 * **ApiClient** - This is the app team within the ApiOrganisation wishing to use the API  
-* **Trusted Directory** - This is a trusted directory. In the UK this is the Open Banking Directory, or the Open Banking Sandbox Directory. It is trusted by both the `ApiClient` and the `ApiProvider`. In other eco-systems the registry will be different. In some cases it can be a registry provided by the `ApiProvider`. For example a bank wishing to provide innovative new custom APIs outside of a regulated system could create their own Trusted Registry.  
+* **Trusted Directory** - This is a trusted directory. In the UK this is the Open Banking Directory, or the Open Banking Sandbox Directory. It is trusted by both the `ApiClient` and the `ApiProvider`. In other eco-systems the Directory will be different. In some cases it can be a directory provided by the `ApiProvider`. For example a bank wishing to provide innovative new custom APIs outside of a regulated system could create their own Trusted Directory.  
 * **ApiProvider** - This is the system providing the protected APIs  
 
 ### The Steps in detail
 
 #### Step 1 - Registration with the Trusted Directory
-The `ApiClientOrganisation` will need to register with the Trusted Directory. This step typically will involve the Trusted Directory asking the `ApiClientOrganisation` to prove who they are and provide levels of assurance to the Trusted Directory. In the UK Open Banking world, the Open Banking Registry registration process may involve providing details of their Financial Services Authority registration, contacts within the organisation and other relevant assurances.
+The `ApiClientOrganisation` will need to register with the Trusted Directory. This step typically will involve the Trusted Directory asking the `ApiClientOrganisation` to prove who they are and provide levels of assurance to the Trusted Directory. In the UK Open Banking world, the Open Banking Directory registration process may involve providing details of their Financial Services Authority registration, contacts within the organisation and other relevant assurances.
 
 #### Step 2 - Creating a Software Statement
 This step is likely to be different with differing Trusted Directories, but the purpose will be the same. A software statement must be created for each application that will partake in the ecosystem. As an example, an `ApiClientOrganisation` that intends to offer two Open Banking applications to the market would have a Software Statement registered for each of those application's servers. They may also have other Software Statements relating to Development or Staging systems for each application. A Software Statement will allow management of all of the items needed to be able to perform Dynamic Client Registration with `ApiProviders` in the ecosystem. This will include:
 - Transport Certificates
 - Signing Certificates
-- The production a Software Statement Assertions (SSA). These are in the form of a json web token (jwt) signed by the Trusted Registry. The json payload will contain OAuth 2.0 related information required by the `ApiProvider` to perform Dynamic Client Registration. This will include items such as Roles, software redirect uris, and critically a `jwks_uri` that holds the public key that can be used to validate either the transport key or signing key used by the `ApiClient`. There will be a unique `jwks_uri` for each Software Statement created.
+- The production a Software Statement Assertions (SSA). These are in the form of a json web token (jwt) signed by the Trusted Directory. The json payload will contain OAuth 2.0 related information required by the `ApiProvider` to perform Dynamic Client Registration. This will include items such as Roles, software redirect uris, and critically a `jwks_uri` that holds the public key that can be used to validate either the transport key or signing key used by the `ApiClient`. There will be a unique `jwks_uri` for each Software Statement created.
 
 #### Step 3 - Obtain Transport and Signing Keys
-Each Trusted Registry may have a different mechanism for achieving this step. As an example, The Open Banking Directory allows multiple ways of creating or associating keys with a Software Statement. 
+Each Trusted Directory may have a different mechanism for achieving this step. As an example, The Open Banking Directory allows multiple ways of creating or associating keys with a Software Statement. 
 
 ##### eIDAS Certificates
 eIDAS certificates (containing the eIDAS public key) may be uploaded to the directory. eIDAS certificates typically only identify an `ApiClientOrganisation` and it is common for a single eIDAS certificate to be associated with multiple software statements. The Open Banking directory provides the ability to associate and disassociate an eIDAS certificate with Software Statements. There are two types of eIDAS certificates:
@@ -33,7 +33,7 @@ eIDAS certificates (containing the eIDAS public key) may be uploaded to the dire
 - OBSeal which may be used to validate that jwts have been signed by the `ApiClient`
 Once an eIDAS certificate has been uploaded to the Open Banking Directory it will be added to the `jwks_uri` that contains all of the certificates associated with a specific software statement. 
 ##### OB Certificates
-eIDAS certificates are not always available to all participants in the UK Open Banking ecosystem, so the Open Banking directory allows an `ApiClient` to create public transport and signing certificates, signed by the Trusted Registry by uploading a Certificate Signing Request (CSR). The `ApiClient` must keep the private key created when the CSR was created safe for later use. The Directory will allow the creation of OBWac certificate for transport and OBSeal certificate used to validate message signing.
+eIDAS certificates are not always available to all participants in the UK Open Banking ecosystem, so the Open Banking directory allows an `ApiClient` to create public transport and signing certificates, signed by the Trusted Directory by uploading a Certificate Signing Request (CSR). The `ApiClient` must keep the private key created when the CSR was created safe for later use. The Directory will allow the creation of OBWac certificate for transport and OBSeal certificate used to validate message signing.
 
 #### Step 4 - Download a Software Statement Assertion
 
@@ -92,7 +92,7 @@ The Secure API Gateway requires that:
 To validate the DCR request the Secure API Gateway will perform the following steps:
 
 - Obtain the SSA from the software_statement claim in the registration request jwt that is sent as the body of the POST request to the /register endpoint.
-- Validate the SSA signature using the JWKS of the Trusted Registries it has been configured to trust
+- Validate the SSA signature using the JWKS of the Trusted Directories it has been configured to trust
 - Obtain the JWKS for the Software Statement from the SSA claims (default is the jwks_uri claim, but this can be overridden for different Trusted Directories)
 - Validate the request jwt signature using the Software Statement JWKS obtained from the SSA
 - Perform checks on the SSA/Request JWT as described by the relevant Dynamic Client Registration Specifications
