@@ -62,6 +62,9 @@ Where:
 MTLS is Mutual Transport Layer Security ([rfc 8705](https://www.rfc-editor.org/rfc/rfc8705))  
 PAR is Pushed Authentication Request ([rfc 9126](https://datatracker.ietf.org/doc/html/rfc9126))   
 JARM is JWT Secured Authorization Response Mode for OAuth 2.0 ([OpenID OAuth2 JARM specs](https://openid.net/specs/oauth-v2-jarm-final.html))  
+Private Key is the JSON Web Token (JWT) Profile for OAuth 2.0 Client Authentication and Authorization Grants ([rfc 7523](https://www.rfc-editor.org/rfc/rfc7523))  
+
+
 
 
 
