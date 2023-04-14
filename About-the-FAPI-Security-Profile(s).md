@@ -65,13 +65,22 @@ JARM is JWT Secured Authorization Response Mode for OAuth 2.0 ([OpenID OAuth2 JA
 Private Key is the JSON Web Token (JWT) Profile for OAuth 2.0 Client Authentication and Authorization Grants ([rfc 7523](https://www.rfc-editor.org/rfc/rfc7523))  
 
 ### A word of caution around FAPI Conformance
-FAPI conformance shows that it is possible to build a system that can demonstrate conformance with the FAPI security profile. However, these tests have some significant caveats. 
+FAPI conformance shows that it is possible to build a system that can demonstrate conformance with the FAPI security profile. However, these tests have some significant caveats and they do not prove that the system can also be used in a way that does not conform to the Security Profile.
 
 #### The FAPI Conformance Suite does not test Dynamic Client Registration
 In order to run the FAPI Conformance suite of tests it is necessary to create two clients in the system to be tested. This is done using [Dynamic Client Registration](About-Dynamic-Client-Registration). Once to two clients have been created, the FAPI conformance suite is configured with the necessary details and key pairs for the conformance suite to exercise the API as those two pre-registered clients.   
 
 This means that Dynamic Client Registration is not tested. The configured system may have absolutely no controls and restrictions around the Dynamic Client Registration endpoint, and it may be entirely possible for a client to register a client that results in an OAuth2 client that does not comply with the FAPI Security Profiles at all! For example, the [Financial-grade API Security Profile 1.0 - Part 1: Baseline](https://openid.net/specs/openid-financial-api-part-1-1_0.html#authorization-server) states that the token_endpoint_auth_method must be either tls_client_auth or private_key_jwt. However, it may still be entirely possible for a client of the system under test to perform a successful Dynamic Client Registration that results in a client able to perform authorization using no or insecure authentication methods.  The analogy here is that you maybe checking the security of a house by trying to get in the heavily secured front door, while around the back of the house there is an unlocked door that is wide open.
 
+- How does the Secure API Gateway use and enforce FAPI?
+
+The Secure API Gateway offers a route that handles client requests for the Dynamic Client Registration endpoint. That route uses a set of filters that perform a number of checks that are necessary to enforce the FAPI Security Profiles. In fact Dynamic Client Registration is one of the most complex endpoints supported by an Open Banking system. 
+
+The Secure API Gateway performs a number of checks to ensure the request results in a FAPI compliant client.
+- validates both the SSA and the Registration Request JWT passed to the /register endpoint using the jwks_uris for the Trusted Registry that issued the SSA, and the jwks_uri offered by that Trusted Directory to check signatures for that specific Software Statement. See [About Dynamic Client Registration](About-Dynamic-Client-Registration) for more details about this.
+- Checks that the registration request data contains FAPI compliant values and rejects the request if not. e.g. if the registration request jwt payload `token_endpoint_auth_method` field has a value of `none` the request will be rejected. 
+
+When building routes to protect APIs, there are filters available to help quickly build FAPI compliant endpoints, for example there is a filter that will validate the TLS certificate against the Trusted Directory to ensure that the certificate is still associated with the client. Another filter check that the access_token was issued to the same client that the certificate is issued to. Using these filters it is possible to quickly build APIs that adhere to the FAPI Security Profile offering a high level of security. 
 
 
 
