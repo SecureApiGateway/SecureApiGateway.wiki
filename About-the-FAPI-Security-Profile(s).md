@@ -43,7 +43,7 @@ As FAPI 2.0 is still in Draft, we must assume that this advice is still relevant
 
 For a really great overview of the different Security Profiles used by different ecosystem and recommendations for new ecosystems OpenID have published [this document](https://openid.net/wordpress-content/uploads/2022/08/OIDF_FAPI-Profiles-Comparisons_2022-07-27.pdf). 
 
-# What is FAPI Conformance
+# What is FAPI Conformance?
 
 As explained earlier, FAPI is not a specification, it is a Security Profile that must be implemented. Identity and Access Management tools such as ForgeRock's Identity Manager are specification based. As such it is possible to configure Identity Manager as an authorization server according to a specific Security Profile. 
 
