@@ -43,4 +43,22 @@ As FAPI 2.0 is still in Draft, we must assume that this advice is still relevant
 
 For a really great overview of the different Security Profiles used by different ecosystem and recommendations for new ecosystems OpenID have published [this document](https://openid.net/wordpress-content/uploads/2022/08/OIDF_FAPI-Profiles-Comparisons_2022-07-27.pdf). 
 
+# What is FAPI Conformance
+
+As explained earlier, FAPI is not a specification, it is a Security Profile that must be implemented. Identity and Access Management tools such as ForgeRock's Identity Manager are specification based. As such it is possible to configure Identity Manager as an authorization server according to a specific Security Profile. 
+
+FAPI conformance then is a certification against an implementation of an API to say that it conforms to a specific Security Profile. To confuse matters more, there are 'add ons' to base level Security Profiles that an implementation can also be certified for. For example it is possible to achieve certification for the Financial-grade API (FAPI) 1.0 Final profile, with the following 'add ons';
+
+FAPI Adv. OP with MTLS  
+FAPI Adv. OP with MTLS, PAR  
+FAPI Adv. OP with Private Key  
+FAPI Adv. OP with Private Key, PAR  
+FAPI Adv. OP with MTLS, JARM  
+FAPI Adv. OP with Private Key, JARM  
+FAPI Adv. OP with MTLS, PAR, JARM  
+FAPI Adv. OP with Private Key, PAR, JARM  
+
+
+
+
 
