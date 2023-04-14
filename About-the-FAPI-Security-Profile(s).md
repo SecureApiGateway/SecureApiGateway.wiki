@@ -65,7 +65,7 @@ JARM is JWT Secured Authorization Response Mode for OAuth 2.0 ([OpenID OAuth2 JA
 Private Key is the JSON Web Token (JWT) Profile for OAuth 2.0 Client Authentication and Authorization Grants ([rfc 7523](https://www.rfc-editor.org/rfc/rfc7523))  
 
 ### A word of caution around FAPI Conformance
-FAPI conformance shows that it is _possible_ to build a system that can demonstrate conformance with the FAPI security profile. However, these tests have some significant caveats and they do not prove that the system can also be used in a way that does not conform to the Security Profile.
+FAPI conformance shows that it is _possible_ to build a system that can demonstrate conformance with the FAPI security profile. It makes no guarantees that the system that has certification can _only_ be used in a way that conforms to the Security Profile. This is an important distinction. The next section explains the importance of the Dynamic Client Registration endpoint.
 
 #### The FAPI Conformance Suite does not test Dynamic Client Registration
 In order to run the FAPI Conformance suite of tests it is necessary to create two clients in the system to be tested. This is done using [Dynamic Client Registration](About-Dynamic-Client-Registration). Once to two clients have been created, the FAPI conformance suite is configured with the necessary details and key pairs for the conformance suite to exercise the API as those two pre-registered clients.   
