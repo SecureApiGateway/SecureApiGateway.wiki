@@ -1,4 +1,4 @@
-The Secure API Gateway's Trusted Directory functionality works in a different way from a production grade Trusted Directory such as the Open Banking Test Directory. In this article we will explore those differences, what the Secure API Trusted directory is intended for and how it can speed up development and allow quick access to demonstration systems. 
+In the article [About Dynamic Client Registration](About-Dynamic-Client-Registration) we looked at the role a Trusted Directory plays in a protected API ecosystem such as that of Open Banking and other high value, high security ecosystems. In this article we will look at the built in Trusted Directory that comes with the Secure API Gateway and how it may be used to to allow low friction, low security access to protected APIs. This can be extremely useful in certain situation, such as when developing system or providing demo systems or encouraging developers to explore your APIs before signing up with the ecosystem's real Trusted Directory and gaining access to production development APIs.
 
 ## How a typical Trusted Directory works
 
