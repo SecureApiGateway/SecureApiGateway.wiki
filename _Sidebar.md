@@ -4,6 +4,8 @@
         * [What is the Secure API Gateway?](What-is-the-Secure-API-Gateway%3F)
             * [Supported Use Cases](Supported-Use-Cases)
             * [Standards](Standards)
+        * [Technical Overviews](Understanding-the-Secure-API-Gateway#technical-overviews)
+            * [About Dynamic Client Registration](About-Dynamic-Client-Registration)
         * [Repositories Overview](Repositories-Overview)
         * [Architecture](Architecture)
         * [Components](Components)
