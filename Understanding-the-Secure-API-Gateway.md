@@ -7,3 +7,4 @@
 # Technical Overviews
 * [About Dynamic Client Registration](About-Dynamic-Client-Registration)
 * [About the Secure API Gateway's Trusted Directory](About-the-Secure-API-Gateway's-Trusted-Directory)
+* [About the FAPI Security Profiles](About-the-FAPI-Security-Profile(s))
