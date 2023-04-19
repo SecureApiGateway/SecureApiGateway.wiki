@@ -6,6 +6,8 @@
             * [Standards](Standards)
         * [Technical Overviews](Understanding-the-Secure-API-Gateway#technical-overviews)
             * [About Dynamic Client Registration](About-Dynamic-Client-Registration)
+            * [About the Secure API Gateway's Trusted Directory](About-the-Secure-API-Gateway's-Trusted-Directory)
+            * [About the FAPI Security Profiles](About-the-FAPI-Security-Profile(s))
         * [Repositories Overview](Repositories-Overview)
         * [Architecture](Architecture)
         * [Components](Components)
