@@ -1,4 +1,5 @@
 Deployment covers the following components:
+* [Recommended Infrastructure](Recommended-Infrastructure)
 * [Identity Gateway (IG)](Identity-Gateway)
 * [Identity Platform](Identity-Platform)
 * [Remote consent service (RCS)](Remote-consent-service-(RCS))
