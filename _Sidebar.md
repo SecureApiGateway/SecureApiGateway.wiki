@@ -20,6 +20,7 @@
         * [About the Secure API Gateway's Trusted Directory](About-the-Secure-API-Gateway's-Trusted-Directory)
         * [About the FAPI Security Profiles](About-the-FAPI-Security-Profile(s))
     * [Deployment](Deployment)
+        * [Recommended Infrastructure](Recommended-Infrastructure)
         * [Identity Gateway (IG)](Identity-Gateway)
             * [Configure IG](Configure-IG)
             * [Configure Open Banking ASPSP Secrets](Configuring-Open-Banking-ASPSP-secrets)
