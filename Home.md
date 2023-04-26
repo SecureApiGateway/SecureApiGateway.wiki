@@ -6,3 +6,4 @@ The Secure API Gateway (SAPI-G) documentation consists of the following sections
 * [Deployment](Deployment)
 * [Testing](Testing)
 * [Troubleshooting](Troubleshooting)
+* [Contribute](Contribute)
