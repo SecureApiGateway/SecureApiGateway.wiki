@@ -61,7 +61,7 @@ The process of implementing a new `route` in case of a custom `API` involves:
       * Tipically, the `required filters` for most of the routes are the ones in charge of achieving a high level of security (certificate checks, signatures, etc.) in order to maintain the `FAPI` conformance.
 
   * #### `Required filters`:
-    1.   #### AddDetachedSig 
+    1. #### AddDetachedSig 
 
        This `filter` adds a detached signature to the `HTTP` response.
        * Filter source: [AddDetachedSig.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/AddDetachedSig.groovy)
