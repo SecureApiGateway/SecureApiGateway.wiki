@@ -123,15 +123,15 @@ The process of implementing a new `route` in case of a custom `API` involves:
 
      7. #### ProcessDetachedSig
 
-       This `filter` checks the `incoming detached signature` and saves it to the route state. If the `detached signature` is for an `unencoded payload`, `validation` is also performed.
-       * Filter source: [ProcessDetachedSig.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/ProcessDetachedSig.groovy)
-       * Process type: **REQUEST**
-       * Filter processing:
-        * The filter only applies if the request method is `POST`.
-        * Parses `API` version from the `inbound request`.
-        * If the `API` version cannot be parsed from the inbound request, a `Bad Request` response is returned.
-        * Builds the `JWT` from the detached header.
-        * If the `detached signature header` is `missing` from the `inbound request` or the `detached signature` has the wrong number of dots, a `Bad Request` response is returned.
+        This `filter` checks the `incoming detached signature` and saves it to the route state. If the `detached signature` is for an `unencoded payload`, `validation` is also performed.
+        * Filter source: [ProcessDetachedSig.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/ProcessDetachedSig.groovy)
+        * Process type: **REQUEST**
+        * Filter processing:
+          * The filter only applies if the request method is `POST`.
+          * Parses `API` version from the `inbound request`.
+          * If the `API` version cannot be parsed from the inbound request, a `Bad Request` response is returned.
+          * Builds the `JWT` from the detached header.
+          * If the `detached signature header` is `missing` from the `inbound request` or the `detached signature` has the wrong number of dots, a `Bad Request` response is returned.
         * Retrieves the `JWS header` and checks it for the b64 `claim`:
           * If the `b64 claim` exists and is set to false, and the `API` version is 3.1.3 or lower, then it is accepted and the detached signature is validated as a `non-base64 payload`.
           * If the `b64 claim` exists and the `API` version is 3.1.4 or higher, then it is rejected.
@@ -139,24 +139,24 @@ The process of implementing a new `route` in case of a custom `API` involves:
 
     8. #### JwkmsBuildSSA
       
-      This `filter` creates the `SSA payload`.
-      * Filter source: [JwkmsBuildSSA.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/JwkmsBuildSSA.groovy)
-      * Process type: **REQUEST**
-      * Filter processing:
-        * Checks that the `client certificate` contains all the `required` details.
-        * If the `certificate` itself is missing, or does not contain a `CN` or `org identifier`, a `Bad Request` response is returned.
-        * If the `org identifier` is the `wrong length`, a `Forbidden` response is returned.
-        * Builds the `SSA payload`.
+       This `filter` creates the `SSA payload`.
+       * Filter source: [JwkmsBuildSSA.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/JwkmsBuildSSA.groovy)
+       * Process type: **REQUEST**
+       * Filter processing:
+         * Checks that the `client certificate` contains all the `required` details.
+         * If the `certificate` itself is missing, or does not contain a `CN` or `org identifier`, a `Bad Request` response is returned.
+         * If the `org identifier` is the `wrong length`, a `Forbidden` response is returned.
+         * Builds the `SSA payload`.
 
      9. #### JWKSProxyProcessRequest
 
-       This filter checks the jwks_uri against a list of authorised JWKS hosts.
-       * Filter source: [JWKSProxyProcessRequest.groovy](https://github.com/SecureApiGateway/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/JWKSProxyProcessRequest.groovy)
-       * Process type: **REQUEST**
-       * Filter processing:
-         * If the `proxy URL` is badly formatted, a `Bad Request` response is returned.
-         * If the `authorised JWKS hosts` list is missing or cannot be parsed, an `Internal Server Error` is returned.
-         * If one of the `authorised hosts` is not permitted, a `Forbidden` response is returned. 
+        This filter checks the jwks_uri against a list of authorised JWKS hosts.
+        * Filter source: [JWKSProxyProcessRequest.groovy](https://github.com/SecureApiGateway/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/JWKSProxyProcessRequest.groovy)
+        * Process type: **REQUEST**
+        * Filter processing:
+          * If the `proxy URL` is badly formatted, a `Bad Request` response is returned.
+          * If the `authorised JWKS hosts` list is missing or cannot be parsed, an `Internal Server Error` is returned.
+          * If one of the `authorised hosts` is not permitted, a `Forbidden` response is returned. 
 
     10. #### ParseCertificate
 
