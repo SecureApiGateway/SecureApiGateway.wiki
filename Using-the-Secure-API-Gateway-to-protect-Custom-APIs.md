@@ -118,8 +118,8 @@ The process of implementing a new `route` in case of a custom `API` involves:
        * Filter source: [GrantTypeVerifier.groovy](https://github.com/SecureApiGateway/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/GrantTypeVerifier.groovy)
        * Process type: **REQUEST**
        * Filter processing:
-        * If the `grant type` value is `validated`, `continue` the filter chain.
-        * If the `grant type` does `not correspond` to the configured one, a `401 Unauthorized` error is returned and the filter chain is `interrupted`.
+         * If the `grant type` value is `validated`, `continue` the filter chain.
+         * If the `grant type` does `not correspond` to the configured one, a `401 Unauthorized` error is returned and the filter chain is `interrupted`.
 
      7. #### ProcessDetachedSig
 
