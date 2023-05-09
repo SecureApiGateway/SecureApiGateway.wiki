@@ -1,14 +1,13 @@
 The Secure API Gateway (SAPI-G) is an Open Source project initiated by [ForgeRock](https://www.forgerock.com).
 
-The Secure API Gateway allows users of the [ForgeRock Identity Platform](https://www.forgerock.com/identity-and-access-management-platform) to quickly build a Secure Banking API that conforms to the [UK Open Banking Standard](https://standards.openbanking.org.uk/). 
+The Secure API Gateway builds upon the ability of the [ForgeRock Identity Gateway](https://www.forgerock.com/platform/identity-gateway) and the [ForgeRock Identity Platform](https://www.forgerock.com/identity-and-access-management-platform) to provide an Identity and Access Management solution to protect APIs.
 
-The Secure API Gateway consists of a set of deployable components that use the ForgeRock Identity Platform to protect access to the API. See [Architecture](Architecture) for further information.
+PSD2 regulation and the Open Banking and Open Data initiatives around the world have driven the need to develop highly secure APIs. These APIs enable data owners to share the high value, highly secure data with third parties. Along with the development of these APIs we have seen the emergence of 'Security Profiles' which are opinionated ways of applying existing specifications to achieve the high level of security necessary. Such profiles emerged to support UK, Brazil and KSA flavours of Open Banking. Now they have been adopted by the OIDC under the monica of FAPI. Over time it is likely that these profiles will unite and the ecosystems will move to adopt the FAPI 2.0 security profile. 
 
-The deployable components handle the following functions:
+The Secure API Gateway enables customers to quickly and simply build APIs protected by the FAPI 1.0 part 2: Advanced security profile. 
 
-- **Onboarding**: This is the process where an API Client registers in order to use the API. This registration process is completed via the API itself.
-- **Mutual Authentication TLS (MATLS)**: This is the process by which both the API Client and API Provider use certificates to identify themselves to each other and assure secure communication when using the APIs.
-- **An API Gateway**: This is the enforcement point that uses the ForgeRock Identity Platform to perform authorization for each request.
-- **Consent Management**: This handles consent management when Resource Owners give their consent for the API Provider to share information with the API Client.
-- **A Remote Consent Server**: This provides the UI for Resource Owners to give their consent to the API Provider to share specific resources with the API Client.
-- **A Resource Server**: This is a 'mock bank' that can be deployed to provide a Sandbox environment. API Clients can use this Sandbox environment to develop against the protected APIs in a safe environment, knowing that their testing won't impact real bank accounts.
+## Compete in the API Race
+With the adoption of PSD2 and Open Banking, it has become clear to forward thinking digital banking execs that there is a chance to capitalise on the expense of creating their Open Banking platforms, by creating revenue generating APIs for consumption by big tech companies. While PSD2 and Open Banking were largely driven by regulation, the emerging API Race is being driven by the desire to offer services that can be consumed at point of sale via 'Custom APIs'. These APIs too will be secured using the FAPI security profiles. We have developed the Secure API Gateway to allow the speedy development of new APIs, as we understand how critical it is to be able to quickly and security bring new APIs to market. 
+
+## Comes with UK Open Banking Test Facility
+The Secure API Gateway also comes with a complete 'test facility bank' which exposes [UK Open Banking](https://www.openbanking.org.uk/) APIs protected using the Secure API Gateway. Also provided is a remote consent server with a complete set of UK Open Banking consent UIs. The provision of these components allows customers to quickly create an Open Banking Test Facility that complies with the latest Open Banking Specifications. These routes also act as a great template for implementing custom routes or other flavours of Open Banking APIs. 
