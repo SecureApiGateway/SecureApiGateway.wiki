@@ -25,23 +25,23 @@ This step is likely to vary according to which Trusted Directory you are using, 
 - Software Statement Assertions (SSA). SSAs are json web tokens (JWTs) signed by the Trusted Directory. The JSON payload contains OAuth 2.0 related information required by the `ApiProvider` to perform Dynamic Client Registration. This includes items such as Roles, software redirect URIs, and critically a `jwks_uri` that holds the public key that can be used to validate either the transport key or signing key used by the `ApiClient`. Each Software Statement created has a unique `jwks_uri`.
 
 ### Step 3 - Obtain Transport and Signing Keys
-Each Trusted Directory may have a different mechanism for achieving this step. As an example, The Open Banking Directory allows multiple ways of creating or associating keys with a Software Statement. 
+Each Trusted Directory may have a different mechanism for achieving this step. For example, the Open Banking Directory allows multiple ways of creating or associating keys with a Software Statement. 
 
-##### eIDAS Certificates
-eIDAS certificates (containing the eIDAS public key) may be uploaded to the directory. eIDAS certificates typically only identify an `ApiClientOrganisation` and it is common for a single eIDAS certificate to be associated with multiple software statements. The Open Banking directory provides the ability to associate and disassociate an eIDAS certificate with Software Statements. There are two types of eIDAS certificates:
-- OBWac: The transport certificate as part of the Mutual Authentication TLS that allows the `ApiProvider` to validate that the TLS connection has been made by the `ApiClient`
-- OBSeal which may be used to validate that jwts have been signed by the `ApiClient`
-Once an eIDAS certificate has been uploaded to the Open Banking Directory it will be added to the `jwks_uri` that contains all of the certificates associated with a specific software statement. 
-##### OB Certificates
-eIDAS certificates are not always available to all participants in the UK Open Banking ecosystem, so the Open Banking directory allows an `ApiClient` to create public transport and signing certificates, signed by the Trusted Directory by uploading a Certificate Signing Request (CSR). The `ApiClient` must keep the private key created when the CSR was created safe for later use. The Directory will allow the creation of OBWac certificate for transport and OBSeal certificate used to validate message signing.
+#### eIDAS Certificates
+eIDAS certificates (containing the eIDAS public key) can be uploaded to the directory. eIDAS certificates typically only identify an `ApiClientOrganisation` and it is common for a single eIDAS certificate to be associated with multiple software statements. The Open Banking directory provides the ability to associate and disassociate an eIDAS certificate with Software Statements. There are two types of eIDAS certificates:
+- OBWac - the transport certificate as part of the Mutual Authentication TLS that allows the `ApiProvider` to validate that the TLS connection has been made by the `ApiClient`.
+- OBSeal - can be used to validate that JWTs have been signed by the `ApiClient`.
+Once an eIDAS certificate has been uploaded to the Open Banking Directory, it will be added to the `jwks_uri` that contains all of the certificates associated with a specific software statement. 
+#### OB Certificates
+eIDAS certificates are not always available to all participants in the UK Open Banking ecosystem, so the Open Banking directory allows an `ApiClient` to create public transport and signing certificates, signed by the Trusted Directory, by uploading a Certificate Signing Request (CSR). The `ApiClient` must keep the private key created when the CSR was created safe for later use. The Directory will allow the creation of an OBWac certificate for transport and an OBSeal certificate to validate message signing.
 
-#### Step 4 - Download a Software Statement Assertion
+### Step 4 - Download a Software Statement Assertion
 
-As previously mentioned the Software Statement Assertion is a jwt containing a json representation of the software statement signed or MACed using a JWE (Json Web Encryption) signature. More can be read about the Software Statement in the [OAuth 2.0 Dynamic Client Registration Protocol](https://www.rfc-editor.org/rfc/rfc7591#section-2.3)
+As previously mentioned, the Software Statement Assertion is a JWT containing a JSON representation of the Software Statement signed or MACed using a JWE (JSON Web Encryption) signature. More can be read about the Software Statement in the [OAuth 2.0 Dynamic Client Registration Protocol](https://www.rfc-editor.org/rfc/rfc7591#section-2.3)
 
-The Software Statement will be signed by the issuing Trusted Directory, and must be able to be validated by public keys found in that trusted directory's jwks_uri. This jwks_uri holds the public keys used by the Trusted Directory and should not be confused with the jwks_uri that is created by the Trusted Directory for each Software Statement.
+The Software Statement is signed by the issuing Trusted Directory and it must be possible to validate the Software Statement using public keys found in that trusted directory's jwks_uri. This jwks_uri holds the public keys used by the Trusted Directory and should not be confused with the jwks_uri that is created by the Trusted Directory for each Software Statement.
 
-#### Step 5 - Perform Dynamic Client Registration
+### Step 5 - Perform Dynamic Client Registration
 
 Before a Client can use a protected API it is necessary to perform 'Dynamic Client Registration'. This is the process whereby the `ApiClient` registers programmatically, via an API, to be able to use the protected APIs. In doing so they must prove who they are, and that they are trusted by a Trusted Directory. 
 
