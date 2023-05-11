@@ -7,7 +7,7 @@ In this article we are going to address the following questions;
 # What is FAPI?
 FAPI has an air of mystique around it that has been brought about because it is often talked about in the same way as a standard or a protocol. "Supports FAPI", for example. However, FAPI is not a standard, nor is it a protocol. 
 
-FAPI is managed by the OpenID FAPI Working Group, who describe their aims thus;
+FAPI is managed by the OpenID FAPI Working Group, who describe their aims as;
 
 > In many cases, Fintech services such as aggregation services use screen scraping and stores user passwords. This model is both brittle and insecure. To cope with the brittleness, it should utilize an API model with structured data and to cope with insecurity, it should utilize a token model such as OAuth [RFC6749, RFC6750].
 >
@@ -21,7 +21,7 @@ FAPI is managed by the OpenID FAPI Working Group, who describe their aims thus;
 However, they also state;
 > FAPI was previously known as the Financial-grade API but there was consensus within the working group to update the name to just FAPI to reflect that the specification is appropriate for many high-value use-cases requiring a more secure model beyond just financial services.
 
-After working with the FAPI and it's forerunner, the UK Open Banking security profile, for more than five years now, I have come to see FAPI as this;
+After working with the FAPI and its forerunner, the UK Open Banking security profile, for more than five years now, I have come to see FAPI as this;
 > FAPI is an opinionated way of employing a number of related security specifications with the aim of allowing access and interaction with high value data via a highly secure API.  
 
 This is taken from the [Financial-grade API Security Profile 1.0 - Part 2: Advanced](https://openid.net/specs/openid-financial-api-part-2-1_0.html) document:  
