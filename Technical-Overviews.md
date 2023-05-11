@@ -1,5 +1,5 @@
-Here you will find technical articles that help you to understand the bigger picture regarding the Specifications, Ecosystems and Technical choices that relate to the Secure API Gateway. 
+Here you will find technical articles that help you understand the bigger picture regarding the specifications, ecosystems and technical choices that relate to the Secure API Gateway. 
 
-* [About Dynamic Client Registration](About-Dynamic-Client-Registration)
-* [About the Secure API Gateway's Trusted Directory](About-the-Secure-API-Gateway's-Trusted-Directory)
-* [About the FAPI Security Profiles](About-the-FAPI-Security-Profile(s))
+* [Dynamic Client Registration](Dynamic-Client-Registration)
+* [SAPI-Gs Trusted Directory](SAPI-G's-Trusted-Directory)
+* [FAPI Security Profiles](FAPI-Security-Profiles)
