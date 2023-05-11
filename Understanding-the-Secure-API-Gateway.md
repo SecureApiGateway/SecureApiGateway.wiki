@@ -1,6 +1,0 @@
-* [What is the Secure Api Gateway?](What-is-the-Secure-API-Gateway%3f)
-* [Technical Overviews](Technical-Overviews)
-* [Repositories Overview](https://github.com/SecureApiGateway/SecureApiGateway/wiki/Repositories-Overview)
-* [Architecture](Architecture)
-* [Components Overview](Components)
-* [Open Banking Flows](Open-Banking-Flows)
