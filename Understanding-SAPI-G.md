@@ -1,6 +1,4 @@
-* [What is the Secure Api Gateway?](What-is-SAPI-G%3F)
-* [Technical Overviews](Technical-Overviews)
+* [What is SAPI-G?](What-is-SAPI-G%3F)
 * [Repositories Overview](Repositories-Overview)
 * [Architecture](Architecture)
 * [Components Overview](Components)
-* [Open Banking Flows](Open-Banking-Flows)
