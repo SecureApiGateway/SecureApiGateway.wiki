@@ -20,7 +20,7 @@ For all the components comprised in the `Secure API Gateway` the `Identity Gatew
 
 ### `IG component`
 
-Using the `Secure API Gateway` to protect custom `APIs` can be done by creating a new route definitely to be deployed with the same system and utilising the `filters` and `handlers` available in order to apply `security` to the `endpoint` before allowing the request to be forwarded to the implementing component. 
+Using the `Secure API Gateway` to protect custom `APIs` can be done by creating a new `route` definitely to be deployed with the same system and utilising the `filters` and `handlers` available in order to apply `security` to the `endpoint` before allowing the request to be forwarded to the implementing component. 
 
 In order to prevent `security breaches`, `IG` provides a solution for both `the authorization level` and `management of the access levels`.
 It processes `HTTP` `requests` and `responses` by passing them through `user-defined` `chains of filters` and `handlers`. 
@@ -28,13 +28,13 @@ It processes `HTTP` `requests` and `responses` by passing them through `user-def
 ### `IG Routes`
 
 * Routes are configuration files used to manage requests. They are flat files in `JSON` format. 
-* Every route consists of a chain of filters, the one that basically dispatches a request and context to an ordered list of filters, and then finally to a handler.
-* The routes are a blend of `out-of-the-box` and `scriptable` [filters](https://backstage.forgerock.com/docs/ig/7.2/reference/Filters.html#ScriptableFilter) and [handlers](https://backstage.forgerock.com/docs/ig/7.2/reference/Handlers.html).
-* The filters and handlers provide access to both request and response at each step in the chain and make it possible to alter them and collect contextual information too.
-* Each route must call a handler to process requests and produce responses to requests.
-* When a route has a condition, it can handle only requests that meet the condition. In the opposite case, it can handle any request.
-* Each filter references a script that does specific checks for each case. 
-* The routes can be found in the [secure-api-gateway-ob-uk](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/tree/3921c74b1846b73e46d8c21b7123979ad34adc4c/config/7.1.0/securebanking/ig/routes/routes-service) repository.
+* Every `route` consists of a `chain of filters`, the one that basically dispatches a `request` and `context` to an ordered list of `filters`, and then finally to a `handler`.
+* The `routes` are a blend of `out-of-the-box` and `scriptable` [filters](https://backstage.forgerock.com/docs/ig/7.2/reference/Filters.html#ScriptableFilter) and [handlers](https://backstage.forgerock.com/docs/ig/7.2/reference/Handlers.html).
+* The `filters` and `handlers` provide access to both `request` and `response` at each step in the chain and make it possible to alter them and collect `contextual information` too.
+* Each `route` must call a `handler` to process `requests` and produce `responses` to requests.
+* When a `route` has a condition, it can `handle` only `requests` that meet the condition. In the opposite case, it can `handle` any `request`.
+* Each `filter` references a `script` that does specific checks for each case. 
+* The `routes` can be found in the [secure-api-gateway-ob-uk](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/tree/3921c74b1846b73e46d8c21b7123979ad34adc4c/config/7.1.0/securebanking/ig/routes/routes-service) repository.
 
 ### `'How to add a new route' guide`
 
@@ -106,10 +106,14 @@ The process of implementing a new `route` in case of a custom `API` involves:
 
 ### `How to secure a custom API using the Secure API Gateway`:
 
-For a clearer picture of `how to secure a custom API` using the `Secure API Gateway`, we will rely on an `"Age verification API"` to serve as an example. This type of `API` is an eloquent type of `API` for verifying the `identity` of an individual or business, widely known in the industry as "a quick and easy way to `validate` `credentials` or `identity proofs` on `real-time API platforms`". It basically performs several `checks` for the `identity` and the `age` of the subject. 
+For a clearer picture of `'how to secure a custom API'` using the `Secure API Gateway`, we will rely on an `"Age verification API"` to serve as an example. 
 
-* create a new route in the [secure-api-gateway-ob-uk](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/tree/3921c74b1846b73e46d8c21b7123979ad34adc4c/config/7.1.0/securebanking/ig/routes/routes-service) repository 
-* the template/generic layout for an `IG` `route` is the following:
+This type of `API` is an eloquent type of `API` for verifying the `identity` of an individual or business, widely known in the industry as "a quick and easy way to `validate` `credentials` or `identity proofs` on `real-time API platforms`". It basically performs several `checks` for both the `identity` and the `age` of the subject. 
+
+The process `'step by step'` involves:
+
+* creating a new route in the [secure-api-gateway-ob-uk](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/tree/3921c74b1846b73e46d8c21b7123979ad34adc4c/config/7.1.0/securebanking/ig/routes/routes-service) repository 
+* using the `template/generic layout` for an `IG` `route`  which is the following:
 
 ```json
 {
@@ -141,7 +145,7 @@ For a clearer picture of `how to secure a custom API` using the `Secure API Gate
 ```
 
 * #### Observations:
-  * The `route condition`, which is an `endpoint` it is basically the trigger point for the whole logic of the `route`. It is always defined in the specifications, allowing the access to specific resources. 
+  * The `route condition`, which is an `endpoint` represents the trigger point for the whole logic of the `route`. It is always defined in the specifications, allowing the access to specific resources. 
 
     In this case:
 
@@ -149,12 +153,21 @@ For a clearer picture of `how to secure a custom API` using the `Secure API Gate
   "condition": "${matches(request.uri.path, '/customer-age/v3/attributes*$')}"
   ```
 
-  * Inside the `route` `multiple custom filters` (`out-of-the-box`, `scriptable`) & `validations` on the `request/response` can be added in order to meet the client's requirements. See [Filters](https://backstage.forgerock.com/docs/ig/7.2/reference/Filters.html).
+  * adding `multiple custom filters` (`out-of-the-box`, `scriptable`) & `validations` on the `request/response` inside the `route` in order to meet the client's/system's requirements and then dispatching the `request` to a `handler`. See [Filters](https://backstage.forgerock.com/docs/ig/7.2/reference/Filters.html).
 
-  * "`Filters` process the incoming `request` and `context`, pass it on to the next `filter`, and then to a `handler`. After the `handler` produces a `response`, the `filters` process the outgoing `response` and `context` as it makes its way to the client. Note that the same filter can process both the incoming request and the outgoing response but most filters do one or the other."
+    * "`Filters` process the incoming `request` and `context`, pass it on to the next `filter`, and then to a `handler`. After the `handler` produces a `response`, the `filters` process the outgoing `response` and `context` as it makes its way to the client. Note that the same `filter` can process both the incoming `request` and the outgoing `response` but most `filters` do one or the other."
 
-    Basically, each route has also a `handler` that processes a `request` and `context` in order to return a `response`. 
-    For a better understanding of `how a handler works`, see [Handlers](https://backstage.forgerock.com/docs/ig/7.2/reference/Handlers.html).
+    * Besides `filters`, each route also has a `handler` that processes the `request` and `context` in order to return a `response`. 
+      For a better understanding of `'how a handler works'`, see [Handlers](https://backstage.forgerock.com/docs/ig/7.2/reference/Handlers.html).
+
+      In the end, the `handler` forwards the `request` to a `custom service` that implements the required logic.
+
+### `Conclusions`
+
+As has been demonstrated in this article, the `Secure API Gateway` is a modern solution for providing a high level of security to any custom `API` and which enables customers to quickly and simply build specific `APIs` complying with the FAPI standards.
+
+
+
 
 
 
