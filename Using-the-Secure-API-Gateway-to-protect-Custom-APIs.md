@@ -164,7 +164,7 @@ The `'step by step'` process involves:
 
 ### `Conclusions`
 
-As has been demonstrated in this article, the `Secure API Gateway` is a modern solution for providing a high level of security to any custom `API` and which enables customers to quickly and simply build specific `APIs` complying with the FAPI standards.
+As has been demonstrated in this article, the `Secure API Gateway` is a modern solution for providing a high level of security to any custom `API` and which enables customers to quickly and simply build specific `APIs` complying with the `FAPI` standards.
 
 
 
