@@ -43,64 +43,64 @@ The Software Statement is signed by the issuing Trusted Directory and it must be
 
 ### Step 5 - Perform Dynamic Client Registration
 
-Before a Client can use a protected API it is necessary to perform 'Dynamic Client Registration'. This is the process whereby the `ApiClient` registers programmatically, via an API, to be able to use the protected APIs. In doing so they must prove who they are, and that they are trusted by a Trusted Directory. 
+Before a Client can use a protected API, it is necessary to perform Dynamic Client Registration. This is the process where the `ApiClient` registers via an API to be able to use the protected APIs. In doing so they must prove who they are and that they are trusted by a Trusted Directory. 
 
-The Dynamic Client Registration process is specified by the following rfcs:    
-[OAuth 2.0 Dynamic Client Registration Protocol](https://www.rfc-editor.org/rfc/rfc7591)  
-[OAuth 2.0 Dynamic Client Registration Management Protocol](https://www.rfc-editor.org/rfc/rfc7592.html)  
-[OpenID Connect Dynamic Client Registration 1.0](https://openid.net/specs/openid-connect-registration-1_0.html)  
+The Dynamic Client Registration process is specified by the following RFCs:    
+* [OAuth 2.0 Dynamic Client Registration Protocol](https://www.rfc-editor.org/rfc/rfc7591)  
+* [OAuth 2.0 Dynamic Client Registration Management Protocol](https://www.rfc-editor.org/rfc/rfc7592.html)  
+* [OpenID Connect Dynamic Client Registration 1.0](https://openid.net/specs/openid-connect-registration-1_0.html)  
 
-It is not enough to simply consider those specifications though, one must also consider the [Financial API Specifications](https://fapi.openid.net/#dev). FAPI is built upon OpenID Connect and OAuth 2.0 specs and "is an industry-led specification of JSON data schemas, security and privacy protocols to support use cases for commercial and investment banking accounts as well as insurance and credit card accounts". In reality, FAPI is a set of guidelines that dictate how to use both OpenID Connect and OAuth 2.0 to achieve an implementation that is secure enough for use when handling any sensitive or private data. 
+It is not enough to simply consider these specifications though, one must also consider the [Financial API Specifications (FAPI)](https://fapi.openid.net/#dev). FAPI is built upon OpenID Connect and OAuth 2.0 specs and "is an industry-led specification of JSON data schemas, security and privacy protocols to support use cases for commercial and investment banking accounts as well as insurance and credit card accounts". In reality, FAPI is a set of guidelines that dictate how to use OpenID Connect and OAuth 2.0 to achieve an implementation that is secure enough for handling sensitive or private data. 
 
-The FAPI specs have implications that affect how Dynamic Client Registration with a FAPI compliant API can be done. This is because it must be ensured that the `ApiClient` registration can't end up with a non-FAPI compliant OAuth2 client specified in the Authorization Server that is protecting the API. 
+The FAPI specs affect how Dynamic Client Registration with a FAPI-compliant API must be done; the `ApiClient` registration cannot have a non-FAPI compliant OAuth2 client specified in the Authorization Server that is protecting the API. 
 
-There is no specific FAPI standard covering Dynamic Client Registration, but the UK Open Banking specifications have the following specifications that provide a good framework that can be compliant with the OAuth 2.0 Dynamic Client Registration rfc, and result in a trusted FAPI compliant OAuth 2.0 client registration within the Authorization Server that protects the API.
+There is no specific FAPI standard covering Dynamic Client Registration, but the UK Open Banking specifications have the following specifications that provide a good framework for being compliant with the OAuth 2.0 Dynamic Client Registration RFC, and result in a trusted FAPI-compliant OAuth 2.0 client registration within the Authorization Server that protects the API.
 
 [The Open Banking Dynamic Client Registration Specifications](https://openbankinguk.github.io/dcr-docs-pub/v3.3/dynamic-client-registration.html)
 
-The ApiClient now has everything required in order to perform Dynamic Client Registration. The URL to which the registration request is made will found in the ApiProvider's `.well-known/openid-configuration` endpoint. The URL for this should be published in their developer guildelines. 
+The `ApiClient` now has everything required in order to perform Dynamic Client Registration. The URL to which the registration request is made is found in the ApiProvider's `.well-known/openid-configuration` endpoint. The URL for this should be published in their developer guidelines. 
 
-The form of the request will be dictated by the OAuth 2.0 Dynamic Client Registration request rfc and the OpenID Connect Dynamic Client Registration 1.0 specifications. As previously mentioned, there is currently no FAPI Dynamic Client Registration specification, but there is a [UK Open Banking Dynamic Client Registration specification](https://openbankinguk.github.io/dcr-docs-pub/v3.3/dynamic-client-registration.html) that may be followed to ensure that we end up with a FAPI compliant OAuth 2.0 client registration in the ApiProvider's Authorization Server. 
+The form of the request is dictated by the OAuth 2.0 Dynamic Client Registration request RFC and the OpenID Connect Dynamic Client Registration 1.0 specifications. As previously mentioned, there is currently no FAPI Dynamic Client Registration specification, but there is a [UK Open Banking Dynamic Client Registration specification](https://openbankinguk.github.io/dcr-docs-pub/v3.3/dynamic-client-registration.html) that can be followed to ensure that you end up with a FAPI compliant OAuth 2.0 client registration in the ApiProvider's Authorization Server. 
+
 Points of note:
-- Provision of a software statement is mandated. 
-- token_endpoint_auth_method is mandatory, but allows values that are Non-FAPI compliant, although the enhanced definition states that "It should be noted that only tls_client_auth and private_key_jwt are FAPI compliant."
+- You must provision a software statement. 
+- The token_endpoint_auth_method is mandatory, but allows values that are Non-FAPI compliant, although the enhanced definition states that "It should be noted that only tls_client_auth and private_key_jwt are FAPI compliant."
 - The following fields are constrained by the FAPI specifications: `id_token_signed_response_alg`, `request_object_signing_alg`, `token_endpoint_auth_signing_alg`, `backchannel_token_delivery_mode` & `backchannel_authentication_request_signing_alg`
 
-
+The following diagram shows the form of the registration request:
 ![DynamicClientRegistrationRequest](https://user-images.githubusercontent.com/1516395/203782180-7ea146ed-0aea-41a3-8d16-9c3ac4d8a2cf.jpeg)
 
-The diagram above shows the form of the registration request.
 
 ## How does SAPI-G handle registration requests?
 
 SAPI-G requires that:
-- the registration request object contains the `software_statement` claim
-- the registration request object has been signed using the signing key associated with the signing certificate that is associated with the Software Statement created by the ApiClient in the Trusted Directory. 
-- the Software Statement must conform to the relevant sections of the OAuth 2.0 Dynamic Client Registration specification, i.e. [section 2.3](https://www.rfc-editor.org/rfc/rfc7591#section-2.3) and contain claims specified in accordance with the client metadata specification found in [section 2](https://www.rfc-editor.org/rfc/rfc7591#section-2)
-- the Software Statement Assertion has been signed by a Trusted Directory that is trusted by SAPI-G (see Note 1 below)
-- the jwks_uri claim must be present in the software statement. It must point to the JWKS that was created by the Trusted Directory to hold the public keys associated with the Software Statement (see Note 2 below)
+- The registration request object contains the `software_statement` claim.
+- The registration request object has been signed using the signing key associated with the signing certificate that is associated with the Software Statement created by the ApiClient in the Trusted Directory. 
+- The Software Statement must conform to the relevant sections of the OAuth 2.0 Dynamic Client Registration specification, that is, [section 2.3](https://www.rfc-editor.org/rfc/rfc7591#section-2.3) and contain claims specified in accordance with the client metadata specification found in [section 2](https://www.rfc-editor.org/rfc/rfc7591#section-2).
+- The Software Statement Assertion has been signed by a Trusted Directory, which is trusted by SAPI-G (see Note 1 below).
+- The jwks_uri claim must be present in the software statement. It must point to the JWKS that was created by the Trusted Directory to hold the public keys associated with the Software Statement (see Note 2 below).
 
 **Note 1**: SAPI-G must be configured for each Trusted Directory. It must be able to:
-  - Trust the certs used to create the https connection with any JWKS hosted by the Trusted Directory
-  - Validate the SSAs issued by the Trusted Directory against a pre-configured JWKS holding public certs that can validate the Trusted Directory's signing keys    
+  - Trust the certificates used to create the HTTPS connection with any JWKS hosted by the Trusted Directory.
+  - Validate the SSAs issued by the Trusted Directory against a pre-configured JWKS holding public certificates that can validate the Trusted Directory's signing keys.  
 
-**Note 2**: Open Banking issued SSAs don't contain a jwks_uri claim. Instead they contain a claim called `software_jwks_endpoint`. The field of the SSA that SAPI-G will used to obtain the URL of the JWKS can be configured to handle such situations. 
+**Note 2**: Open Banking issued SSAs don't contain a jwks_uri claim. Instead, they contain a claim called `software_jwks_endpoint`. The field of the SSA that SAPI-G will use to obtain the URL of the JWKS can be configured to handle such situations. 
 
 
 ### Validation of the request
 
-To validate the DCR request SAPI-G will perform the following steps:
+To validate the Dynamic Client Registration request, SAPI-G performs the following steps:
 
-- Obtain the SSA from the software_statement claim in the registration request jwt that is sent as the body of the POST request to the /register endpoint.
-- Validate the SSA signature using the JWKS of the Trusted Directories it has been configured to trust
-- Obtain the JWKS for the Software Statement from the SSA claims (default is the jwks_uri claim, but this can be overridden for different Trusted Directories)
-- Validate the request jwt signature using the Software Statement JWKS obtained from the SSA
-- Perform checks on the SSA/Request JWT as described by the relevant Dynamic Client Registration Specifications
-- Ensure the request is FAPI compliant
-- Create the OAuth2 Client registration and provide the response to the `ApiClient`
+# Obtain the SSA from the software_statement claim in the registration request JWT that is sent as the body of the POST request to the /register endpoint.
+# Validate the SSA signature using the JWKS of the Trusted Directories it has been configured to trust.
+# Obtain the JWKS for the Software Statement from the SSA claims (default is the jwks_uri claim, but this can be overridden for different Trusted Directories).
+# Validate the request JWT signature using the Software Statement JWKS obtained from the SSA.
+# Perform checks on the SSA/Request JWT as described by the relevant Dynamic Client Registration Specifications.
+# Ensure the request is FAPI compliant.
+# Create the OAuth2 Client registration and provide the response to the `ApiClient`.
 
-## Summing up
+## Conclusion
 
-Hopefully this article has given an overview of the process by which a Client (e.g. a FinTech) can register securely to use a protected API. In cases such as the UK Open Banking, there is a central Trusted Directory run by a governing body, and in other cases the provider of the API may themselves choose to run such a Directory. In all cases there will be a 'vetting process' during which the `ApiClient` will need to prove their suitability and trustworthiness to join the API ecosystem. 
+Hopefully, this article has given an overview of the process by which a Client (for example, a FinTech) can securely register to use a protected API. In cases such as the UK Open Banking, there is a central Trusted Directory run by a governing body, and in other cases, the provider of the API may choose to run such a Directory themselves. In all cases, there is a 'vetting process' during which the `ApiClient` needs to prove their suitability and trustworthiness to join the API ecosystem. 
 
 SAPI-G uses certificates and software statements issued by the Trusted Directory to determine if the `ApiClient` attempting to perform Dynamic Client Registration is trustworthy enough to be given access to the secured APIs. 
