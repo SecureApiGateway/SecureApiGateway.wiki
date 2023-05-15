@@ -12,21 +12,21 @@ The status is reported in terms of which 'Journeys' are supported. Each sprint t
 
 As can be seen, each journey will involve most of the repositories that make up SAPI-G. This means that when we implement a new Journey, we will add a new tag to all of the repositories that comprise SAPI-G.
 
-# Journeys
+## Journeys
 * [Dynamic Client Registration](#Dynamic-Client-Registration)
 * [Open Banking APIs](#Open-Banking-APIs)
 * [Security Profiles](#Security-Profiles)
 
-## Dynamic Client Registration
+### Dynamic Client Registration
 
 | Version | Tag                       | Tag                       |
 |---------|---------------------------|---------------------------|
 | 3.2     | Alpha1                    | Alpha2                    |
 | 3.3     | Not Implemented (No CIBA) | Not Implemented (No CIBA) |
 
-## Open Banking APIs 
+### Open Banking APIs 
 
-### Accounts and Transactions APIs
+#### Accounts and Transactions APIs
 
 | Open Banking API   | Tag    | Tag    | Tag  |
 |--------------------|--------|--------|------|
@@ -43,7 +43,7 @@ As can be seen, each journey will involve most of the repositories that make up 
 | Scheduled Payments | Alpha1 | Alpha2 |v1.0.0|
 | Statements         | Alpha1 | Alpha2 |v1.0.0|
 
-### Payments Initiation APIs
+#### Payments Initiation APIs
 
 | Open Banking API                         | Tag             | Tag    | Tag  |
 |------------------------------------------|-----------------|--------|------|
@@ -62,23 +62,21 @@ As can be seen, each journey will involve most of the repositories that make up 
 | File Payment Consents                    | Not Implemented | Alpha2 |v1.0.0|
 | File Payments                            | Not Implemented | Alpha2 |v1.0.0|
 
-### Variable Recurring Payments
+#### Variable Recurring Payments
 
 | Open Banking API               | Tag             | Tag            |  Tag   |
 |--------------------------------|-----------------|----------------|--------|
 | Domestic VRP Payments Consents | Not Implemented |Not Implemented |V.1.0.0 |
 | Domestic VRP Payments          | Not Implemented |Not Implemented |V.1.0.0 |
 
-### Funds Conformation API
+#### Funds Conformation API
 
 | Open Banking API           | Tag             |
 |----------------------------|-----------------|
 | Funds Conformation Consent | Not Implemented |
 | Funds Conformation         | Not Implemented |
 
-
-
-### Event Notification API
+#### Event Notification API
 
 | Open Banking API                | Tag             |
 |---------------------------------|-----------------|
@@ -87,7 +85,7 @@ As can be seen, each journey will involve most of the repositories that make up 
 | Realtime Event Notifications    | Not Implemented |
 | Aggregated Polling API          | Not Implemented |
 
-## Security Profiles
+### Security Profiles
 
 | Profile | Tag            |
 |---------|-----------------|
