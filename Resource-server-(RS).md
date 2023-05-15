@@ -8,7 +8,7 @@ You need to build a Docker image for the test RS per the [README](https://github
 ### Docker Configuration
 | Environment Variable                | Description                                                                               | Example Value                          |
 |-------------------------------------|-------------------------------------------------------------------------------------------|----------------------------------------|
-| CONSENT_REPO_URI | <p>The base URI of the Consent Repo REST API | When deployed within a k8s cluster, the internal service address for the gateway component can be used. </p><p>For example: `http://ig:80`</p> |
+| CONSENT_REPO_URI | <p>The base URI of the Consent Repo REST API | When deployed within a k8s cluster, the internal service address for the gateway component can be used.</p><p>For example: `http://ig:80`</p> |
 | RS_DISCOVERY_FINANCIAL_ID | The Open Banking Organisation ID of the ASPSP hosting the RS | | 
 | SPRING_DATA_MONGODB_* | <p>RS uses mongo as the datastore. Configure the Spring Data MongoDB properties required to connect to your instance</p><p>See https://docs.spring.io/spring-boot/docs/current/reference/html/application-properties.html#appendix.application-properties.data documentation; there are lots of options available with the spring.data.mongodb prefix.</p> | |
 
