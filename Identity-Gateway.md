@@ -4,7 +4,5 @@ This repository uses the same principles to deploy IG as the [ForgeOps CDK](http
 
 Steps involved:
 
-1. [Clone the Open Banking uk gateway repo](Clone-the-Open-Banking-uk-gateway-repo)
-2. [Build the IG Docker image](Build-the-IG-Docker-image)
-3. [Deploy IG Docker Image to Kubernetes](Deploy-IG-Docker-Image-to-Kubernetes)
-4. [Configure IG](Configure-IG)
+1. [Configure IG](Configure-IG)
+2. [Configure Open Banking ASPSP Secrets](Configuring-Open-Banking-ASPSP-secrets)
