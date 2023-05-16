@@ -89,13 +89,13 @@ SAPI-G requires that:
 
 To validate the Dynamic Client Registration request, SAPI-G performs the following steps:
 
-# Obtain the SSA from the software_statement claim in the registration request JWT that is sent as the body of the POST request to the /register endpoint.
-# Validate the SSA signature using the JWKS of the Trusted Directories it has been configured to trust.
-# Obtain the JWKS for the Software Statement from the SSA claims (default is the jwks_uri claim, but this can be overridden for different Trusted Directories).
-# Validate the request JWT signature using the Software Statement JWKS obtained from the SSA.
-# Perform checks on the SSA/Request JWT as described by the relevant Dynamic Client Registration Specifications.
-# Ensure the request is FAPI compliant.
-# Create the OAuth2 Client registration and provide the response to the `ApiClient`.
+1. Obtain the SSA from the software_statement claim in the registration request JWT that is sent as the body of the POST request to the /register endpoint.
+1. Validate the SSA signature using the JWKS of the Trusted Directories it has been configured to trust.
+1. Obtain the JWKS for the Software Statement from the SSA claims (default is the jwks_uri claim, but this can be overridden for different Trusted Directories).
+1. Validate the request JWT signature using the Software Statement JWKS obtained from the SSA.
+1. Perform checks on the SSA/Request JWT as described by the relevant Dynamic Client Registration Specifications.
+1. Ensure the request is FAPI compliant.
+1. Create the OAuth2 Client registration and provide the response to the `ApiClient`.
 
 ## Conclusion
 
