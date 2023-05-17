@@ -24,6 +24,10 @@ This filter adds the gateway access token to the downstream request.
     * Copies the IG bearer token to the token request so that it is accessible from the Identity Cloud or AM token modification script.
     * If token request authorization isn't available for whatever reason, an `Internal Server Error` is returned. 
 
+### ASWellKnownFilter
+
+[To do]
+
 ### AuditConsent 
 
 This filter prepares the consent audit trail in JSON format.
@@ -88,6 +92,10 @@ This filter base64 encodes the payment request for safe transmission to the poli
 This filter converts the RS endpoints to IG protected URLs. 
 * Filter source: [ProcessRs.groovy](https://github.com/SecureApiGateway/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/ProcessRs.groovy)
 * Process type: **REQUEST**
+
+### FAPIAdvancedDCRValidationFilter
+
+[To do]
 
 ### GetResourceOwnerIdFromConsent payments
 
@@ -203,6 +211,14 @@ This filter verifies the registration request and prepares the Identity Cloud or
         * If the JWKS URI host is not in the list of private JWKS hosts, then a `Bad Request` response is returned because it must contain a valid JWKS endpoint.
     * The SSA and registration JWT is then stored for signature checks.
 
+### RegistrationRequestEntityValidationFilter
+
+[To do]
+
+### RegistrationRequestJwtSignatureValidationFilter
+
+[To do]
+
 ### SaveIntentIdOnAttributesContext
 
 This filter gets the intent id from the access token claims found on the oauth2 context and saves it on the attributes context.
@@ -220,6 +236,8 @@ This filter validates if the **requestedExecutionDateTime** parameter in the pay
     * If the requestedExecutionDateTime value is invalid, the filter will return `403 Bad Request` and interrupt the filter chain.
 
 ### SSAVerifier
+
+[Is this used still??]
 
 This filter verifies the SSA signature; Identity Cloud and AM cannot process non-conformant Open Banking SSAs.
 * Filter source: [SSAVerifier.groovy](https://github.com/SecureApiGateway/securebanking-openbanking-uk-gateway/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/SSAVerifier.groovy)
