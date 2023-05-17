@@ -182,6 +182,8 @@ These routes fall into the following categories:
 | [ApiClientRoleCheck](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ApiClientRoleCheck) | Scriptable | Request | Ensures the client certificate includes the AISP role |
 | [Grant Type Verifier](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#grant-type-verifier)                     | Scriptable | Request    | Checks the access token grant type is allowed according to the configured value |
 | [ProcessDetachedSig](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ProcessDetachedSig)       | Scriptable | Request    | Checks incoming detached signature and saves to the route state. If the detached signature is for an unencoded payload, validation is also performed          | 
+| [ValidateIdempotencyKey](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ValidateIdempotencyKey) | Scriptable | Request | Checks incoming idempotency key header |
+| [ValidateDebtorAccountInRS](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ValidateDebtorAccountInRS) | Scriptable | Request | Validates debtor account in RS |
 | [CalculateResponseElementsInRS](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#calculateresponseelementsinrs) | Scriptable | Request    | Makes a call to the RS CalculateElements controller to enrich the consent object with charges and/or exchange rate information                                  | 
 | [ProcessPaymentConsent](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ProcessPaymentConsent) | Scriptable | Request    | Prepares the request for Identity Cloud or IDM depending on the request method. On POST, it will prepare the create operation and on GET, the query operation |
 | [AuditConsent](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#AuditConsent)                   | Scriptable | Request    | Prepares the consent audit trail in JSON format                                                                                                               |
@@ -245,6 +247,8 @@ These routes fall into the following categories:
 | [ApiClientRoleCheck](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ApiClientRoleCheck) | Scriptable | Request | Ensures the client certificate includes the PISP role |
 | [Grant Type Verifier](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#grant-type-verifier)                     | Scriptable | Request    | Checks the access token grant type is allowed according to the configured value |
 | [ProcessDetachedSig](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ProcessDetachedSig)       | Scriptable | Request    | Checks incoming detached signature and saves to the route state. If the detached signature is for an unencoded payload, validation is also performed          | 
+| [ValidateIdempotencyKey](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ValidateIdempotencyKey) | Scriptable | Request | Checks incoming idempotency key header |
+| [ValidateDebtorAccountInRS](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ValidateDebtorAccountInRS) | Scriptable | Request | Validates debtor account in RS |
 | [CalculateResponseElementsInRS](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#calculateresponseelementsinrs) | Scriptable | Request    | Makes a call to the RS CalculateElements controller to enrich the consent object with charges and/or exchange rate information                                  | 
 | [ProcessPaymentConsent](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ProcessPaymentConsent) | Scriptable | Request    | Prepares the request for Identity Cloud or IDM depending on the request method. On POST, it will prepare the create operation and on GET, the query operation |
 | [AuditConsent](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#AuditConsent)                   | Scriptable | Request    | Prepares the consent audit trail in JSON format                                                                                                               |
@@ -309,6 +313,8 @@ These routes fall into the following categories:
 | [ApiClientRoleCheck](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ApiClientRoleCheck) | Scriptable | Request | Ensures the client certificate includes the PISP role |
 | [Grant Type Verifier](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#grant-type-verifier)                     | Scriptable | Request    | Checks the access token grant type is allowed according to the configured value |
 | [ProcessDetachedSig](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ProcessDetachedSig)       | Scriptable | Request    | Checks incoming detached signature and saves to the route state. If the detached signature is for an unencoded payload, validation is also performed          | 
+| [ValidateIdempotencyKey](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ValidateIdempotencyKey) | Scriptable | Request | Checks incoming idempotency key header |
+| [ValidateDebtorAccountInRS](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ValidateDebtorAccountInRS) | Scriptable | Request | Validates debtor account in RS |
 | [CalculateResponseElementsInRS](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#calculateresponseelementsinrs) | Scriptable | Request    | Makes a call to the RS CalculateElements controller to enrich the consent object with charges and/or exchange rate information                                  | 
 | [CheckFrequencyValue](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#CheckFrequencyValue)                         | Scriptable | Request    | Validates if the current request entity contains a valid value for the Frequency field |
 | [ProcessPaymentConsent](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ProcessPaymentConsent) | Scriptable | Request    | Prepares the request for Identity Cloud or IDM depending on the request method. On POST, it will prepare the create operation and on GET, the query operation |
@@ -376,6 +382,8 @@ These routes fall into the following categories:
 | [ApiClientRoleCheck](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ApiClientRoleCheck) | Scriptable | Request | Ensures the client certificate includes the PISP role |
 | [Grant Type Verifier](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#grant-type-verifier)                     | Scriptable | Request    | Checks the access token grant type is allowed according to the configured value |
 | [ProcessDetachedSig](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ProcessDetachedSig)       | Scriptable | Request    | Checks incoming detached signature and saves to the route state. If the detached signature is for an unencoded payload, validation is also performed          | 
+| [ValidateIdempotencyKey](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ValidateIdempotencyKey) | Scriptable | Request | Checks incoming idempotency key header |
+| [ValidateDebtorAccountInRS](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ValidateDebtorAccountInRS) | Scriptable | Request | Validates debtor account in RS |
 | [CalculateResponseElementsInRS](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#calculateresponseelementsinrs) | Scriptable | Request    | Makes a call to the RS CalculateElements controller to enrich the consent object with charges and/or exchange rate information                                  | 
 | [ProcessPaymentConsent](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ProcessPaymentConsent) | Scriptable | Request    | Prepares the request for Identity Cloud or IDM depending on the request method. On POST, it will prepare the create operation and on GET, the query operation |
 | [AuditConsent](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#AuditConsent)                   | Scriptable | Request    | Prepares the consent audit trail in JSON format                                                                                                               |
@@ -461,6 +469,8 @@ These routes fall into the following categories:
 | [ApiClientRoleCheck](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ApiClientRoleCheck) | Scriptable | Request | Ensures the client certificate includes the PISP role |
 | [Grant Type Verifier](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#grant-type-verifier)                     | Scriptable | Request    | Checks the access token grant type is allowed according to the configured value |
 | [ProcessDetachedSig](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ProcessDetachedSig)       | Scriptable | Request    | Checks incoming detached signature and saves to the route state. If the detached signature is for an unencoded payload, validation is also performed          | 
+| [ValidateIdempotencyKey](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ValidateIdempotencyKey) | Scriptable | Request | Checks incoming idempotency key header |
+| [ValidateDebtorAccountInRS](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ValidateDebtorAccountInRS) | Scriptable | Request | Validates debtor account in RS |
 | [CalculateResponseElementsInRS](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#calculateresponseelementsinrs) | Scriptable | Request    | Makes a call to the RS CalculateElements controller to enrich the consent object with charges and/or exchange rate information                                  | 
 | [ScheduledPaymentExecutionTimeVerification](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts/_edit#scheduledpaymentexecutiontimeverification) | Scriptable | Request    | Validates if the requestedExecutionDateTime parameter in the payload contains a valid date |
 | [ProcessPaymentConsent](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ProcessPaymentConsent) | Scriptable | Request    | Prepares the request for Identity Cloud or IDM depending on the request method. On POST, it will prepare the create operation and on GET, the query operation |
@@ -548,6 +558,8 @@ These routes fall into the following categories:
 | [ApiClientRoleCheck](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ApiClientRoleCheck) | Scriptable | Request | Ensures the client certificate includes the PISP role |
 | [Grant Type Verifier](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#grant-type-verifier)                     | Scriptable | Request    | Checks the access token grant type is allowed according to the configured value |
 | [ProcessDetachedSig](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ProcessDetachedSig)                       | Scriptable | Request    | Checks incoming detached signature and saves to the route state. If the detached signature is for an unencoded payload, validation is also performed          | 
+| [ValidateIdempotencyKey](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ValidateIdempotencyKey) | Scriptable | Request | Checks incoming idempotency key header |
+| [ValidateDebtorAccountInRS](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ValidateDebtorAccountInRS) | Scriptable | Request | Validates debtor account in RS |
 | [CalculateResponseElementsInRS](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#calculateresponseelementsinrs) | Scriptable | Request    | Makes a call to the RS CalculateElements controller to enrich the consent object with charges and/or exchange rate information                                  | 
 | [CheckFrequencyValue](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#CheckFrequencyValue)                         | Scriptable | Request    | Validates if the current request entity contains a valid value for the Frequency field |
 | [ProcessPaymentConsent](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ProcessPaymentConsent)                 | Scriptable | Request    | Prepares the request for Identity Cloud or IDM depending on the request method. On POST, it will prepare the create operation and on GET, the query operation |
@@ -616,6 +628,8 @@ These routes fall into the following categories:
 | [ApiClientRoleCheck](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ApiClientRoleCheck) | Scriptable | Request | Ensures the client certificate includes the PISP role |
 | [Grant Type Verifier](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#grant-type-verifier)                     | Scriptable | Request    | Checks the access token grant type is allowed according to the configured value |
 | [ProcessDetachedSig](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ProcessDetachedSig)                       | Scriptable | Request    | Checks incoming detached signature and saves to the route state. If the detached signature is for an unencoded payload, validation is also performed          | 
+| [ValidateIdempotencyKey](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ValidateIdempotencyKey) | Scriptable | Request | Checks incoming idempotency key header |
+| [ValidateDebtorAccountInRS](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ValidateDebtorAccountInRS) | Scriptable | Request | Validates debtor account in RS |
 | [CalculateResponseElementsInRS](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#calculateresponseelementsinrs) | Scriptable | Request    | Makes a call to the RS CalculateElements controller to enrich the consent object with charges and/or exchange rate information                                  | 
 | [ProcessPaymentConsent](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ProcessPaymentConsent)                 | Scriptable | Request    | Prepares the request for Identity Cloud or IDM depending on the request method. On POST, it will prepare the create operation and on GET, the query operation |
 | [AuditConsent](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#AuditConsent)                                   | Scriptable | Request    | Prepares the consent audit trail in JSON format                                                                                                               |
@@ -640,6 +654,7 @@ This route is used to patch IDM with the content of the JSON / XML file payment 
 | [ApiClientRoleCheck](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ApiClientRoleCheck) | Scriptable | Request | Ensures the client certificate includes the PISP role |
 | [Grant Type Verifier](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#grant-type-verifier)                     | Scriptable | Request    | Checks the access token grant type is allowed according to the configured value |
 | [ProcessDetachedSig](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ProcessDetachedSig)                       | Scriptable | Request    | Checks incoming detached signature and saves to the route state. If the detached signature is for an unencoded payload, validation is also performed          | 
+| [ValidateIdempotencyKey](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ValidateIdempotencyKey) | Scriptable | Request | Checks incoming idempotency key header |
 | [Validate File](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#validatefileconsent) | Scriptable | Request    | Sends an asynchronous request to the RS backend in order to validate the XML or JSON file payment file content                                  | 
 | [Patch File Consent](https://github.com/SecureApiGateway/SecureApiGateway/wiki/patchfileconsent) | Scriptable | Request    | Sends an asynchronous request to Identity Cloud or IDM to patch a file payment consent with the status AwaitingAuthorisation                                  | 
 
@@ -704,7 +719,9 @@ This route is used to patch IDM with the content of the JSON / XML file payment 
 | [ApiClientRoleCheck](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ApiClientRoleCheck) | Scriptable | Request | Ensures the client certificate includes the PISP role |
 | [Grant Type Verifier](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#grant-type-verifier)                     | Scriptable | Request    | Checks the access token grant type is allowed according to the configured value |
 | [ProcessDetachedSig](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ProcessDetachedSig)                       | Scriptable | Request    | Checks incoming detached signature and saves to the route state. If the detached signature is for an unencoded payload, validation is also performed          | 
-| [CalculateResponseElementsInRS](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#calculateresponseelementsinrs) | Scriptable | Request    | Makes a call to the RS CalculateElements controller to enrich the consent object with charges and/or exchange rate information                                  | 
+| [ValidateIdempotencyKey](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ValidateIdempotencyKey) | Scriptable | Request | Checks incoming idempotency key header |
+| [VRPTypeVerifier](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#VRPTypeVerifier) | Scriptable | Request | Checks VRPType |
+| [ValidateDebtorAccountInRS](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ValidateDebtorAccountInRS) | Scriptable | Request | Validates debtor account in RS |
 | [ProcessPaymentConsent](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ProcessPaymentConsent)                 | Scriptable | Request    | Prepares the request for Identity Cloud or IDM depending on the request method. On POST, it will prepare the create operation and on GET, the query operation |
 | [AuditConsent](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#AuditConsent)                                   | Scriptable | Request    | Prepares the consent audit trail in JSON format                                                                                                               |
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.3/reference/HeaderFilter.html)                                                                           | OOTB       | Request    | Adds host header for downstream resource server                                                                                                               |
@@ -737,7 +754,6 @@ This route is used to patch IDM with the content of the JSON / XML file payment 
 
 | Filter name                                                                                                                                                           | Type       | Applies on | Description                                                                                                                                          |
 |-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [ConsumeThePaymentIntent](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts/_edit#consumethepaymentintent) | Scriptable | Response   | Changes the payment intent status to Consumed |
 | [AddDetachedSig](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#AddDetachedSig)                                   | Scriptable | Response   | Adds a detached signature to the response                                                                                                            | 
 | [ObResponseCheck](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ObResponseCheck)                                 | Scriptable | Response   | Ensures the response is compliant with the Open Banking specifications                                                                               |
 | [CertificateThumbprintFilter](https://backstage.forgerock.com/docs/ig/7.3/reference/CertificateThumbprintFilter.html)                                             | OOTB       | Request    | Extracts the client certificate thumbprint for use in certificate bound access tokens                                                                         |
@@ -770,8 +786,6 @@ This route is used to patch IDM with the content of the JSON / XML file payment 
 | [ApiClientRoleCheck](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ApiClientRoleCheck) | Scriptable | Request | Ensures the client certificate includes the PISP role |
 | [Grant Type Verifier](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#grant-type-verifier)                     | Scriptable | Request    | Checks the access token grant type is allowed according to the configured value |
 | [UriPathRewriteFilter](https://backstage.forgerock.com/docs/ig/7.3/reference/UriPathRewriteFilter.html)                                                           | OOTB       | Request    | Adjusts URL for downstream resource server                                                      |
-| [GetResourceOwnerIdFromConsent](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#GetResourceOwnerIdFromConsent) | Scriptable | Request    | Fetches the Open Banking consent from Identity Cloud or IDM to get the resource owner ID        |
-| [PolicyEnforcementFilter](https://backstage.forgerock.com/docs/ig/7.3/reference/PolicyEnforcementFilter.html)                                                     | OOTB       | Request    | Checks payment request against authorised consent via Identity Cloud or AM authorization policy |
 | [AuditConsent](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#AuditConsent)                                   | Scriptable | Request    | Prepares the consent audit trail in JSON format                                                 |
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.3/reference/HeaderFilter.html)                                                                           | OOTB       | Request    | Adds host header for downstream resource server                                                 |
 
@@ -786,7 +800,6 @@ This route is used to patch IDM with the content of the JSON / XML file payment 
 
 | Filter name                                                                                                                                           | Type       | Applies on | Description                                                                                                              |
 |-------------------------------------------------------------------------------------------------------------------------------------------------------|------------|------------|--------------------------------------------------------------------------------------------------------------------------|
-| [ObResponseCheck](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ObResponseCheck)                 | Scriptable | Response   | Ensures the response is compliant with the Open Banking specifications                                                   |
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.3/reference/HeaderFilter.html)                                                               | OOTB       | Request    | Adds host header to downstream request                                                                                   |
 | [ClientCredentialsOAuth2ClientFilter](https://backstage.forgerock.com/docs/ig/7.3/reference/ClientCredentialsOAuth2ClientFilter.html)                 | OOTB       | Request    | Adds the gateway access token to the request (custom AT modification script checks access token to enforce route via IG) |
 | [AddGatewayAuthorization](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#AddGatewayAuthorization) | Scriptable | Request    | Adds gateway access token to downstream request                                                                          |
@@ -863,13 +876,23 @@ This route is used to patch IDM with the content of the JSON / XML file payment 
 ### 75 - API Client Onboarding: Extract Signing Certificate
 
 * Protected system: N/A (static response route)
+* Resources protected by the route: `/jwkms/apiclient/getsigcert`
+* Associated handlers: 
+
+| Handler name                                                                                                                         | Type       | Applies on | Description                                                                        |
+|--------------------------------------------------------------------------------------------------------------------------------------|------------|------------|------------------------------------------------------------------------------------|
+| [JwkmsGetTlsCert](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-ScriptableHandlers#JwkmsGetTlsCert) | Scriptable | Request    | Converts the incoming JWK set to PEM encoded Signing client certificate and key |
+
+
+### 76 - JWK Set service for Test Directory JWT issuer
+
+* Protected system: N/A (static response route)
 * Resources protected by the route: `/jwkms/testdirectory/jwks`
 * Associated handlers: 
 
 | Handler name                                                                              | Type | Applies on | Description                                                     |
 |-------------------------------------------------------------------------------------------|------|------------|-----------------------------------------------------------------|
 | [JwkSetHandler](https://backstage.forgerock.com/docs/ig/7.3/reference/JwkSetHandler.html) | OOTB | Request    | Exposes the configured alias keys as a JWK set on the response. |
-
 
 ### 80 - Open Banking JWKS Proxy
 
@@ -889,15 +912,28 @@ Routes for the Remote Consent Server UI and API
 
 * Protected system: Remote Consent Server UI
 * Resources protected by the route: `/rcs/ui/consent`
-* This route ensures that the PSU (end user) is authorized to access the consent by checking their AM SSO token
+* Filters chain:
+
+| Filter name                                                                                                                                           | Type       | Applies on | Description                                                 |
+|-------------------------------------------------------------------------------------------------------------------------------------------------------|------------|------------|-------------------------------------------------------------|
+| [SingleSignOnFilter](https://backstage.forgerock.com/docs/ig/7.3/reference/SingleSignOnFilter.html)                                                               | OOTB       | Request    | Tests for the presence and validity of an SSO token in the cookie header of a request |
+| [UriPathRewriteFilter](https://backstage.forgerock.com/docs/ig/7.3/reference/UriPathRewriteFilter.html)                         | OOTB       | Response   | Adjusts URL for downstream resource server |
+| [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.3/reference/HeaderFilter.html)                                                               | OOTB       | Request    | Sets host header for downstream request                     |
+
 
 ### 82 - RCS UI Access Assets
 
-Same as the above rule, expect this matches the UI assets and resources (css, javascript etc). This route has message capturing turned off to reduce the size of the logs
+Same as the above rule, expect this matches the UI assets and resources (css, javascript etc). This route has message capturing turned off to reduce the size of the logs.
 
 ### 83 - RCS API Access
 
 * Protected system: Remote Consent Server API
 * Resources protected by the route: `/rcs/api/`
-* The RCS UI makes calls to the RCS API, these calls orginate from the PSU (end user) browser session
-* This route ensures that the PSU is authorized to access the consent by checking their AM SSO token
+* Filters chain:
+
+| Filter name                                                                                                                                           | Type       | Applies on | Description                                                 |
+|-------------------------------------------------------------------------------------------------------------------------------------------------------|------------|------------|-------------------------------------------------------------|
+| [SingleSignOnFilter](https://backstage.forgerock.com/docs/ig/7.3/reference/SingleSignOnFilter.html)                                                               | OOTB       | Request    | Tests for the presence and validity of an SSO token in the cookie header of a request |
+|[RcsApiConsentRequestJwtResolver](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#RcsApiConsentRequestJwtResolver) | Scriptable | Request    | Resolves the location of the consent request JWT and adds it to the attributes context for ConsentRequestJwtValidationFilter for validation |
+| [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.3/reference/HeaderFilter.html)                                                               | OOTB       | Request    | Sets host header for downstream request                     |
+
