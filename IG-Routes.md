@@ -917,7 +917,7 @@ Routes for the Remote Consent Server UI and API
 | Filter name                                                                                                                                           | Type       | Applies on | Description                                                 |
 |-------------------------------------------------------------------------------------------------------------------------------------------------------|------------|------------|-------------------------------------------------------------|
 | [SingleSignOnFilter](https://backstage.forgerock.com/docs/ig/7.3/reference/SingleSignOnFilter.html)                                                               | OOTB       | Request    | Tests for the presence and validity of an SSO token in the cookie header of a request |
-| [UriPathRewriteFilter](https://backstage.forgerock.com/docs/ig/7.3/reference/UriPathRewriteFilter.html)                         | OOTB       | Response   | Adjusts URL for downstream resource server |
+| [UriPathRewriteFilter](https://backstage.forgerock.com/docs/ig/7.3/reference/UriPathRewriteFilter.html)                         | OOTB       | Request   | Adjusts URL for downstream resource server |
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.3/reference/HeaderFilter.html)                                                               | OOTB       | Request    | Sets host header for downstream request                     |
 
 
