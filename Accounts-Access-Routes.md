@@ -1,7 +1,7 @@
 Accounts access routes include the following:
-* [10 - Open Banking Account Access Consent](10---Open-Banking-Account-Access-Consent)
-* [11 - Open Banking Account Access](11---Open-Banking-Account-Access)
-* [12 - Open Banking Account Access Multiple Routes](12---Open-Banking-Account-Access-Multiple-Routes)
+* [10 - Open Banking Account Access Consent](#10---Open-Banking-Account-Access-Consent)
+* [11 - Open Banking Account Access](#11---Open-Banking-Account-Access)
+* [12 - Open Banking Account Access Multiple Routes](#12---Open-Banking-Account-Access-Multiple-Routes)
 
 ## 10 - Open Banking Account Access Consent
 
