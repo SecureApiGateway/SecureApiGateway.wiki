@@ -25,7 +25,7 @@ Discovery routes include the following:
 
 | Filter name                                                                                                                           | Type       | Applies on | Description                                   |
 |---------------------------------------------------------------------------------------------------------------------------------------|------------|------------|-----------------------------------------------|
-| [ASWellKnownFilter](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ASWellKnownFilter) | Scriptable | Request | Updates the AS well-known configuration returned by Identity Cloud or AM               |
+| [ASWellKnownFilter](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ASWellKnownFilter) | Scriptable | Response | Updates the AS well-known configuration returned by Identity Cloud or AM               |
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.3/reference/HeaderFilter.html)                                               | OOTB       | Request    | Sets host header for downstream request       |
 
 ## 04 - Open Banking Authorize Endpoint
