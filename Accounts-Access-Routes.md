@@ -12,7 +12,7 @@ Accounts access routes include the following:
 | Filter name                                                                                                                                       | Type       | Applies on | Description                                                                                    |
 |---------------------------------------------------------------------------------------------------------------------------------------------------|------------|------------|------------------------------------------------------------------------------------------------|
 | [ObResponseCheck](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ObResponseCheck)             | Scriptable | Response   | Ensures the response is compliant with the Open Banking specifications                         |
-| [CertificateThumbprintFilter](https://backstage.forg<br/>erock.com/docs/ig/7.3/reference/CertificateThumbprintFilter.html)                        | OOTB       | Request    | Extracts the client certificate thumbprint for use in certificate bound access tokens          |
+| [CertificateThumbprintFilter](https://backstage.forgerock.com/docs/ig/7.3/reference/CertificateThumbprintFilter.html)                        | OOTB       | Request    | Extracts the client certificate thumbprint for use in certificate bound access tokens          |
 | [OAuth2ResourceServerFilter](https://backstage.forgerock.com/docs/ig/7.3/reference/OAuth2ResourceServerFilter.html)                               | OOTB       | Request    | Checks the access token                                                                        |
 | [ApiClientRoleCheck](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#ApiClientRoleCheck) | Scriptable | Request | Ensures the client certificate includes the AISP role |
 | [Grant Type Verifier](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#grant-type-verifier) | Scriptable | Request | Checks the access token grant type is allowed according to the configured value |
@@ -44,16 +44,16 @@ Accounts access routes include the following:
 
 * Protected system: Resource Server
 * Resources protected by the route:
-    * /aisp/balances
-    * /aisp/transactions
-    * /aisp/beneficiaries
-    * /aisp/direct-debits
-    * /aisp/standing-orders
-    * /aisp/products
-    * /aisp/offers
-    * /aisp/party
-    * /aisp/scheduled-payments
-    * /aisp/statements
+    * `/aisp/balances`
+    * `/aisp/transactions`
+    * `/aisp/beneficiaries`
+    * `/aisp/direct-debits`
+    * `/aisp/standing-orders`
+    * `/aisp/products`
+    * `/aisp/offers`
+    * `/aisp/party`
+    * `/aisp/scheduled-payments`
+    * `/aisp/statements`
 * Filters chain:
 
 | Filter name                                                                                                                                               | Type       | Applies on | Description                                                                                    |
