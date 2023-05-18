@@ -2,7 +2,7 @@ The prebuilt ScriptableFilters and ScriptableHandlers for IG are located in the 
 
 These [ScriptableFilters](#ScriptableFilters) and [ScriptableHandlers](#ScriptableHandlers) are used in the prebuilt [routes](IG-Routes) alongside OOTB filters and handlers. 
 
-Additionally, there are [other scripts[(#Other-Scripts) that are not used in routes; these are detailed below.
+Additionally, there are [other scripts](#Other-Scripts) that are not used in routes; these are detailed below.
 
 ## ScriptableFilters
 
@@ -10,7 +10,7 @@ Additionally, there are [other scripts[(#Other-Scripts) that are not used in rou
 
 This filter adds a detached signature to the HTTP response.
 * Filter source: [AddDetachedSig.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/AddDetachedSig.groovy)
-* Process type: **REQUEST**
+* Process type: **RESPONSE**
 * Filter processing:
     * The detached signature is a signed JWT with the response entity as the payload. The JWT is added as a response header with the payload removed.
     * If there is an error creating the signed JWT or the detached signature has the wrong number of dots, an `Internal Server Error` is returned.
@@ -25,7 +25,7 @@ This filter adds the gateway access token to the downstream request.
     * If token request authorization isn't available for whatever reason, an `Internal Server Error` is returned. 
 
 ### ApiClientRoleCheck
-This filter ensures the client certificate includes the required AISP or PISP role for the current route, configured in the **routeArgRole** parameter. 
+This filter ensures the client certificate includes the required AISP or PISP role for the current route; the role type is configured in the **routeArgRole** parameter. 
 * Filter source: [ApiClientRoleCheck.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/ApiClientRoleCheck.groovy)
 * Process type: **REQUEST**
 * Filter processing:
@@ -37,7 +37,13 @@ This filter ensures the client certificate includes the required AISP or PISP ro
 
 ### ASWellKnownFilter
 
-[To do]
+This filter updates the AS well-known configuration returned by Identity Cloud or AM.
+* Filter source: [ASWellKnownFilter.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/ASWellKnownFilter.groovy)
+* Process type: **RESPONSE**
+* Filter processing:
+    * Modifies the well-known response to restrict the supported auth methods to the ones defined in the **tokenEndpointAuthMethodsSupported**  filter arg.
+    * Modifies the well-known response to replace the IG hostname with the MTLS hostname for the endpoints defined in the **mtlsEndpoints** arg.
+
 
 ### AuditConsent 
 
@@ -56,7 +62,7 @@ The script sends an asynchronous request to the RS backend (CalculateElements co
 
 ### CheckFrequencyValue
 
-This filter validates if the current request entity contains a valid value for the **Frequency** field. The **Frequency** field should be found under this hierarchy in the request JSON payload: Data.Initiation.Frequency
+This filter validates if the current request entity contains a valid value for the **Frequency** field. The **Frequency** field should be found under this hierarchy in the request JSON payload: `Data.Initiation.Frequency`
 * Filter source: [CheckFrequencyValue.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/CheckFrequencyValue.groovy)
 * Process type: **REQUEST**
 * Filter processing:
@@ -68,7 +74,7 @@ This filter validates if the current request entity contains a valid value for t
 
 This filter changes the payment intent status to Consumed.
 * Filter source: [ConsumeThePaymentIntent.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/ConsumeThePaymentIntent.groovy)
-* Process type: **REQUEST**
+* Process type: **RESPONSE**
 * Filter processing:
     * If the response status is `201 Created`, the intent status is changed to Consumed.
     * If the consent type from the inbound request cannot be parsed, a `Bad Request` response is returned.
@@ -168,6 +174,10 @@ This filter sends an asynchronous request to Identity Cloud or IDM to patch a fi
 This filter prepares account consent for Identity Cloud or IDM. 
 * Filter source: [ProcessAccountConsent.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/ProcessAccountConsent.groovy)
 * Process type: **REQUEST**
+* Filter processing:
+    * Retrieves the Open Banking account access intent JSON.
+    * Verifies the TPP is allowed to access the consent by ensuring the consent's oauth2ClientId matches the access_token's oauth2ClientId when doing a GET.
+    * Creates a managed object in Identity Cloud or IDM.
 
 ### ProcessDetachedSig
 
