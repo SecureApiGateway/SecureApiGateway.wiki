@@ -1,14 +1,13 @@
 JWKMS routes include the following:
-* [71 - API Client Onboarding: Create Certificates](#71---API-Client-Onboarding:-Create-Certificates)
-* [72 - API Client Onboarding: Generate Test SSA](#72---API-Client-Onboarding:-Generate-Test-SSA)
+* [71 - API Client Onboarding - Create Certificates](#71---API-Client-Onboarding---Create-Certificates)
+* [72 - API Client Onboarding - Generate Test SSA](#72---API-Client-Onboarding---Generate-Test-SSA)
 * [73 - Test TPP Signing Service](#73---Test-TPP-Signing-Service)
-* [74 - API Client Onboarding: Extract TLS Certificate](#74---API-Client-Onboarding:-Extract-TLS-Certificate)
-* [75 - API Client Onboarding: Extract Signing Certificate](#75---API-Client-Onboarding:-Extract-Signing-Certificate)
+* [74 - API Client Onboarding - Extract TLS Certificate](#74---API-Client-Onboarding---Extract-TLS-Certificate)
+* [75 - API Client Onboarding - Extract Signing Certificate](#75---API-Client-Onboarding---Extract-Signing-Certificate)
 * [76 - JWK Set service for Test Directory JWT issuer](#76---JWK-Set-service-for-Test-Directory-JWT-issuer)
 * [80 - Open Banking JWKS Proxy](#80---Open-Banking-JWKS-Proxy)
 
-
-## 71 - API Client Onboarding: Create Certificates
+## 71 - API Client Onboarding - Create Certificates
 
 * Protected system: N/A (static response route)
 * Resources protected by the route: `/jwkms/apiclient/issuecert`
@@ -46,7 +45,7 @@ JWKMS routes include the following:
 |----------------------------------------------------------------------------------------------------------------------------------------------------|------------|------------|-----------------------------------------------------------------------------------|
 | [JwkmsSignClientClaims](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-ScriptableHandlers#JwkmsSignClientClaims) | Scriptable | Request    | Signs claims found in the request using the signing key from the incoming JWK set |
 
-## 74 - API Client Onboarding: Extract TLS Certificate
+## 74 - API Client Onboarding - Extract TLS Certificate
 
 * Protected system: N/A (static response route)
 * Resources protected by the route: `/jwkms/apiclient/gettlscert`
@@ -56,7 +55,7 @@ JWKMS routes include the following:
 |----------------------------------------------------------------------------------------------------------------------------------------|------------|------------|-----------------------------------------------------------------------------|
 | [JwkmsGetTlsCert](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-ScriptableHandlers#JwkmsGetTlsCert) | Scriptable | Request    | Converts the incoming JWK set to PEM encoded TLS client certificate and key |
 
-## 75 - API Client Onboarding: Extract Signing Certificate
+## 75 - API Client Onboarding - Extract Signing Certificate
 
 * Protected system: N/A (static response route)
 * Resources protected by the route: `/jwkms/apiclient/getsigcert`
