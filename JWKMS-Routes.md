@@ -17,7 +17,7 @@ JWKMS routes include the following:
 |--------------------------------------------------------------------------------------------------------------------------------------|------------|------------|------------------------------------------------------------------------------------|
 | [JwkmsIssueCert](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-ScriptableHandlers#JwkmsIssueCert) | Scriptable | Request    | Generates test certificates (transport and signing), and returns them as a JWK set |
 
-## 72 - API Client Onboarding: Generate Test SSA
+## 72 - API Client Onboarding - Generate Test SSA
 
 * Protected system: N/A (static response route)
 * Resources protected by the route: `/jwkms/apiclient/getssa`
