@@ -1,8 +1,8 @@
-
-
 The prebuilt ScriptableFilters and ScriptableHandlers for IG are located in the [secure-api-gateway-ob-uk](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk) repository. You can access them by navigating to config > 7.1.0 > securebanking > ig > scripts > groovy.
 
-These [ScriptableFilters](#ScriptableFilters) and [ScriptableHandlers](#ScriptableHandlers) are used in the prebuilt [routes](IG-Routes) alongside OOTB filters and handlers.
+These [ScriptableFilters](#ScriptableFilters) and [ScriptableHandlers](#ScriptableHandlers) are used in the prebuilt [routes](IG-Routes) alongside OOTB filters and handlers. 
+
+Additionally, there are [other scripts[(#Other-Scripts) that are not used in routes; these are detailed below.
 
 ## ScriptableFilters
 
@@ -215,7 +215,7 @@ This filter verifies the registration request and prepares the Identity Cloud or
 ### SaveIntentIdOnAttributesContext
 
 This filter gets the intent id from the access token claims found on the oauth2 context and saves it on the attributes context.
-* Filter source: [JWKSProxyProcessRequest.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/SaveIntentIdOnAttributesContext.groovy)
+* Filter source: [SaveIntentIdOnAttributesContext.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/SaveIntentIdOnAttributesContext.groovy)
 * Process type: **REQUEST**
 
 ### ScheduledPaymentExecutionTimeVerification
@@ -227,17 +227,6 @@ This filter validates if the **requestedExecutionDateTime** parameter in the pay
     * The filter only applies if the request method is POST
     * If the requestedExecutionDateTime value is valid, continue the filter chain.
     * If the requestedExecutionDateTime value is invalid, the filter will return `403 Bad Request` and interrupt the filter chain.
-
-### SSAVerifier
-
-[Is this used still??]
-
-This filter verifies the SSA signature; Identity Cloud and AM cannot process non-conformant Open Banking SSAs.
-* Filter source: [SSAVerifier.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/SSAVerifier.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * If the registration JWT or SSA JWT is missing, or the SSA has no issuer or it's an unknown issuer, or the signature is not verified, an `Unauthorized` error is returned.
-    * If there are no JWKS URIs configured or there is an error parsing the JWKS URI, an `Internal Server Error` is returned.
 
 ### TranslateAccountsResource
 
@@ -346,3 +335,11 @@ This handler sets the content type for the JWT to text/plain.
 
 * Handler source: [SetContentTypeToPlainText.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/SetContentTypeToPlainText.groovy)
 * Process type: **REQUEST**
+
+## Other Scripts
+
+BasicAuthResourceServerFilter
+
+FapiCompliantAuthorizeRequestFilter
+
+FapiTransactionIdFilter
