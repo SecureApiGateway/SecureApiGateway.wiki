@@ -74,7 +74,7 @@ JWKMS routes include the following:
 
 | Handler name                                                                              | Type | Applies on | Description                                                     |
 |-------------------------------------------------------------------------------------------|------|------------|-----------------------------------------------------------------|
-| [JwkSetHandler](https://backstage.forgerock.com/docs/ig/7.3/reference/JwkSetHandler.html) | OOTB | Request    | Exposes the configured alias keys as a JWK set on the response. |
+| [JwkSetHandler](https://backstage.forgerock.com/docs/ig/7.3/reference/JwkSetHandler.html) | OOTB | Request    | Exposes the configured alias keys as a JWK set on the response |
 
 ## 80 - Open Banking JWKS Proxy
 
@@ -84,6 +84,6 @@ JWKMS routes include the following:
 
 | Filter name                                                                                                                                           | Type       | Applies on | Description                                                 |
 |-------------------------------------------------------------------------------------------------------------------------------------------------------|------------|------------|-------------------------------------------------------------|
-| [JWKSProxyProcessRequest](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#JWKSProxyProcessRequest) | Scriptable | Request    | Checks the jwks_uri against a list of authorised jwks hosts |
+| [JWKSProxyProcessRequest](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#JWKSProxyProcessRequest) | Scriptable | Request    | Checks the jwks_uri against a list of authorised JWKS hosts |
 | [ForwardedRequestFilter](https://backstage.forgerock.com/docs/ig/7.3/reference/ForwardedRequestFilter.html)                                           | OOTB       | Request    | Rebases the request URI                                     |
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/7.3/reference/HeaderFilter.html)                                                               | OOTB       | Request    | Sets host header for downstream request                     |
