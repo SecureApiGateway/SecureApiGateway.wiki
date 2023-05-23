@@ -1,8 +1,8 @@
 IG Extensions Java Module: [secure-api-gateway-ig-extensions]( https://github.com/SecureApiGateway/securebanking-openbanking-uk-gateway/tree/master/secure-api-gateway-ig-extensions)
 
-This module extends IG to provide functionality required by the Secure API Gateway, it is comprised of a collection of reusable and configurable components which can be used in IG routes to implement secure access to different APIs. For example: implementing functionality relating to the [FAPI (Financial Grade API) standard](https://openid.net/wg/fapi/), providing a generic Trusted Directory implementation (as described here in this article: [About Dynamic Client Registration](About-Dynamic-Client-Registration)) and so forth.
+This module extends IG to provide functionality required by the Secure API Gateway (SAPI-G), it is comprised of a collection of reusable and configurable components which can be used in IG routes to implement secure access to different APIs. For example: implementing functionality relating to the [FAPI (Financial Grade API) standard](https://openid.net/wg/fapi/), providing a generic Trusted Directory implementation (as described here in this article: [Dynamic Client Registration](Dynamic-Client-Registration)) and so forth.
 
-## Table of contents
+The following filters, services and data models are included:
 - [Filters](#filters)
   - [FAPIAdvancedDCRValidationFilter](#fapiadvanceddcrvalidationfilter)
   - [FetchApiClientFilter](#fetchapiclientfilter)
@@ -15,21 +15,21 @@ This module extends IG to provide functionality required by the Secure API Gatew
   - [RsaJwtSignatureValidator](#rsajwtsignaturevalidator)
   - [TrustedDirectoryService](#trusteddirectoryservice)
   - [DefaultTransportCertValidator](#defaulttransportcertvalidator)
-- [Data Model](#data-model)
+- [Data Models](#data-models)
   - [ApiClient](#apiclient)
   - [TrustedDirectory](#trusteddirectory)
 
 ## Filters
 ### FAPIAdvancedDCRValidationFilter
-This Filter can be used in a route which implements OAuth2 DCR (Dynamic Client Registration) to validate that the request will produce a FAPI compliant OAuth2 client. 
-Specifically, the filter is applying  validation rules as per the [FAPI1 Advanced spec](https://openid.net/specs/openid-financial-api-part-2-1_0.html)
+This filter can be used in a route that implements OAuth2 DCR (Dynamic Client Registration) to validate that the request will produce a FAPI compliant OAuth2 client. 
+Specifically, the filter applies  validation rules per the [FAPI1 Advanced spec](https://openid.net/specs/openid-financial-api-part-2-1_0.html).
 
-The Filter should be configured in the chain before the filters which actually implement DCR. This means that typically the filter should go near the start of the chain.
+This filter should be configured in the chain before the filters that actually implement DCR. This means that typically the filter should go near the start of the chain.
 
-The Filter only does validation and is agnostic of the particular API for which DCR is being done, such as Open Banking UK.
+The filter only does validation and is agnostic of the particular API for which DCR is being done, such as Open Banking UK.
 Therefore, it is the task of the filters later in the chain to implement DCR and API specific validations.
 
-If the filter determines that the request is valid then it will pass it on to the next in the chain, otherwise it will return with a HTTP error response.
+If the filter determines that the request is valid, it will pass it on to the next filter in the chain, otherwise, it will return a HTTP error response.
 
 #### Usage
 ```
@@ -47,9 +47,8 @@ If the filter determines that the request is valid then it will pass it on to th
 #### Configuration
 ##### "clientTlsCertHeader": string, required
 
-The name of the header in which the client's TLS certificate can be found. The cert should be a x509 cert which is PEM encoded then URL 
-encoded. 
-The `ssl-client-cert` value used in our example, is the header that nginx will add the client cert to
+The name of the header in which the client's TLS certificate can be found. The certificate should be a x509 certificate which is PEM encoded then URL encoded. 
+The `ssl-client-cert` value used in the example below is the header that nginx will add the client certificate to.
 
 ##### "supportedSigningAlgorithms": array of string, optional
 The JWS algorithms supported for messaging signing.
@@ -64,10 +63,10 @@ The fields within the registration request object to validate against the suppor
 Default value: `["token_endpoint_auth_signing_alg", "id_token_signed_response_alg", "request_object_signing_alg"]`
 
 #### Example
-Minimum configuration to use the Filter:
+Minimum configuration to use the filter:
 ```
 {
-          "comment": "Validate that the request will result in an OAuth2 client that is FAPI compliant,
+          "comment": "Validate that the request will result in an OAuth2 client that is FAPI compliant",
           "name": "FAPIAdvancedDCRValidationFilter",
           "type": "FAPIAdvancedDCRValidationFilter",
           "config": {
@@ -88,11 +87,11 @@ Filter configuration for Open Banking UK:
 }
 ```
 ### FetchApiClientFilter
-Retrieves [ApiClient](#ApiClient) data from IDM using the `client_id` from the access_token provided with this request.
+This filter retrieves [ApiClient](#ApiClient) data from Identity Cloud or IDM using the `client_id` from the access_token provided with the request.
 
-The [ApiClient](#ApiClient) object is then made accessible to subsequent filters in the chain via [AttributesContext](https://backstage.forgerock.com/docs/ig/7.2/reference/AttributesContext.html) as key: `"apiClient"`
+The [ApiClient](#ApiClient) object is then made accessible to subsequent filters in the chain via [AttributesContext](https://backstage.forgerock.com/docs/ig/7.3/reference/AttributesContext.html) as key: `"apiClient"`
 
-This filter relies on the OAuth2Context being present, as this ensures that request has been authenticated and that the access token is valid, the client_id is extracted from this context. Therefore, this filter must be installed after a filter which adds the context, such as: [OAuth2ResourceServerFilter](https://backstage.forgerock.com/docs/ig/7.2/reference/Filters.html#OAuth2ResourceServerFilter)
+This filter relies on the OAuth2Context being present, as this ensures that the request has been authenticated and that the access token is valid; the client_id is extracted from this context. Therefore, this filter must be installed after a filter that adds the context, such as: [OAuth2ResourceServerFilter](https://backstage.forgerock.com/docs/ig/7.3/reference/Filters.html#OAuth2ResourceServerFilter).
 
 #### Usage
 ```
@@ -107,12 +106,12 @@ This filter relies on the OAuth2Context being present, as this ensures that requ
 ```
 #### Configuration
 ##### "idmGetApiClientBaseUri": string, required
-Base uri of the apiClient managed object REST operation, for example: `https://idm/openidm/managed/apiClient`.
+Base URI of the apiClient managed object REST operation, for example: `https://idm/openidm/managed/apiClient`.
 
-The client_id will then be appended to this uri to produce the GET request.
+The client_id will then be appended to this URI to produce the GET request.
 
 ##### "clientHandler": Handler reference, required
-Reference of the Handler to use to call IDM, this handler must be configured to provide the correct credentials to IDM to get apiClient managed objects
+Reference of the handler to use to call Identity Cloud or IDM; this handler must be configured to provide the correct credentials to Identity Cloud or IDM to get the apiClient managed objects.
 
 #### Example
 ```
@@ -126,9 +125,9 @@ Reference of the Handler to use to call IDM, this handler must be configured to 
 }
 ```
 ### FetchTrustedDirectoryFilter
-Retrieves [TrustedDirectory](#TrustedDirectory) configuration from a [TrustedDirectoryService](#TrustedDirectoryService) and adds this configuration to the [AttributesContext](https://backstage.forgerock.com/docs/ig/7.2/reference/AttributesContext.html) so that it can be used by subsequent filters. The configuration is available via the `"trustedDirectory"` key of the AttributesContext
+This filter retrieves [TrustedDirectory](#TrustedDirectory) configuration from a [TrustedDirectoryService](#TrustedDirectoryService) and adds it to the [AttributesContext](https://backstage.forgerock.com/docs/ig/7.3/reference/AttributesContext.html) so that it can be used by subsequent filters. The configuration is available via the `"trustedDirectory"` key of the AttributesContext.
 
-This filter must be installed after a filter which adds the ApiClient context, typically: [FetchApiClientFilter](#fetchapiclientfilter)
+This filter must be installed after a filter that adds the ApiClient context, typically: [FetchApiClientFilter](#fetchapiclientfilter).
 
 #### Usage
 ```
@@ -155,11 +154,11 @@ Reference to a [TrustedDirectoryService](#TrustedDirectoryService) instance. Thi
 }
 ```
 ### FetchApiClientJwksFilter
-Retrieves the [JWKS](https://www.rfc-editor.org/rfc/rfc7517) (JWK Set) containing the keys for an ApiClient that are registered with a TrustedDirectory.
+This filter retrieves the [JWKS](https://www.rfc-editor.org/rfc/rfc7517) (JWK Set) containing the keys for an ApiClient that is registered with a TrustedDirectory.
 
-The data is then made available as a `org.forgerock.json.jose.jwk.JWKSet` via key: `"apiClientJwkSet"` of the [AttributesContext](https://backstage.forgerock.com/docs/ig/7.2/reference/AttributesContext.html).
+The data is then made available as an `org.forgerock.json.jose.jwk.JWKSet` via key: `"apiClientJwkSet"` of the [AttributesContext](https://backstage.forgerock.com/docs/ig/7.3/reference/AttributesContext.html).
 
-This filter relies on both ApiClient and TrustedDriectory data being available in the attributes context, therefore needs to be installed after filters which set these attributes, typically: [FetchApiClientFilter](#FetchApiClientFilter) and [FetchTrustedDirectoryFilter](#FetchTrustedDirectoryFilter)
+This filter relies on both ApiClient and TrustedDriectory data being available in the attributes context, therefore it needs to be installed after filters that set these attributes, typically: [FetchApiClientFilter](#FetchApiClientFilter) and [FetchTrustedDirectoryFilter](#FetchTrustedDirectoryFilter).
 
 #### Usage
 ```
@@ -173,8 +172,8 @@ This filter relies on both ApiClient and TrustedDriectory data being available i
 ```
 #### Configuration
 ##### "jwkSetService": JwkSetService reference, required
-Reference to a JwkSetService instance. This service will be used to fetch remote JWKS by URI i.e. when the software statement defines a jwks_uri claim.
-See [RestJwkSetService](#RestJwkSetService) and [CaffeineCachingJwkSetService](#CaffeineCachingJwkSetService)
+Reference to a JwkSetService instance. This service will be used to fetch remote JWKS by URI, that is, when the software statement defines a jwks_uri claim.
+See [RestJwkSetService](#RestJwkSetService) and [CaffeineCachingJwkSetService](#CaffeineCachingJwkSetService).
 
 #### Example
 ```
@@ -190,11 +189,11 @@ See [RestJwkSetService](#RestJwkSetService) and [CaffeineCachingJwkSetService](#
 Validates that the client's TLS certificate is valid for use by this client.
 
 This filter will return a HTTP error response if one of the following conditions is true:
-* No client TLS certificate is found or the value is malformed
-* client TLS certificate has expired (or is not valid yet)
-* the certificate does not match a certificate in the ApiClient's JWKS or it a matching certificate is not valid for use as a transport certificate.
+* No client TLS certificate is found or the value is malformed.
+* The client TLS certificate has expired (or it is not yet valid).
+* The certificate does not match a certificate in the ApiClient's JWKS or a matching certificate is not valid for use as a transport certificate.
 
-This filter depends on the ApiClient's JWKSet being available in the AttributesContext. Therefore, it must be installed after a filter which sets this, typically: [FetchApiClientJwksFilter](#FetchApiClientJwksFilter).
+This filter depends on the ApiClient's JWKSet being available in the AttributesContext. Therefore, it must be installed after a filter that sets this, typically: [FetchApiClientJwksFilter](#FetchApiClientJwksFilter).
 
 #### Usage
 ```
@@ -210,15 +209,14 @@ This filter depends on the ApiClient's JWKSet being available in the AttributesC
 #### Configuration
 ##### "clientTlsCertHeader": string, required
 
-The name of the header in which the client's TLS certificate can be found. The cert should be a x509 cert which is PEM encoded then URL 
-encoded. 
-The `ssl-client-cert` value used in our example, is the header that nginx will add the client cert to
+The name of the header in which the client's TLS certificate can be found. The certificate should be a x509 certificate which is PEM encoded then URL encoded. 
+The `ssl-client-cert` value used in the example below, is the header that nginx will add the client cert to
 
 ##### "transportCertValidator": TransportCerValidator reference, required
 Reference to a TransportCertValidator instance.
-This validator implements the logic to determine if a certificate is valid for use as a transport certificate for a JWKSet, the JWKSet passed to the validator will be the one belonging to the ApiClient.
+This validator implements the logic to determine if a certificate is valid for use as a transport certificate for a JWKSet. The JWKSet passed to the validator will be the one belonging to the ApiClient.
 
-See [DefaultTransportCertValidator](#DefaultTransportCertValidator)
+See [DefaultTransportCertValidator](#DefaultTransportCertValidator).
 
 #### Example
 ```
@@ -233,7 +231,7 @@ See [DefaultTransportCertValidator](#DefaultTransportCertValidator)
 ```
 
 ## Services
-These are classes which provide functionality that is used by the Filters above and/or the IG Scripts.
+These are classes that provide functionality for use by the Filters above and/or the IG scripts.
 ### RestJwkSetService
 This service provides functionality for retrieving JWKS (JWK Sets) via a REST API call.
 Implements the `com.forgerock.sapi.gateway.jwks.JwkSetService` interface, can be used whenever an instance of this interface is required.
@@ -297,7 +295,7 @@ Defaults to: 100
 
 Specifies that each entry should be automatically removed from the cache once a fixed duration has elapsed after the entry's creation, or the most recent replacement of its value.
 
-The [duration](https://backstage.forgerock.com/docs/ig/7.2/reference/preface.html#definition-duration) type is a lapse of time expressed in English.
+The [duration](https://backstage.forgerock.com/docs/ig/7.3/reference/preface.html#definition-duration) type is a lapse of time expressed in English.
 
 Defaults to: "5 minutes"
 
@@ -412,7 +410,7 @@ This example is for a validator of Open Banking Transport Certs.
 }
 ```
 
-## Data Model
+## Data Models
 ### ApiClient
 ApiClient represents a registered OAuth2 client of SAPI-G.
 
@@ -442,7 +440,7 @@ The `iss` claim of the SSA will match the TrustedDirectory.issuer value
 The organisation that owns this ApiClient (and the registered SSA).
 
 ### TrustedDirectory
-A Trusted Directory is an external 'trust anchor' that the Secure API Gateway should trust to be the issuer of software statements and the certificates associated with those statements. These directories are trusted by both the ApiClient and ApiProvider.
+A Trusted Directory is an external 'trust anchor' that SAPI-G should trust to be the issuer of software statements and the certificates associated with those statements. These directories are trusted by both the ApiClient and ApiProvider.
 
 #### Fields
 ##### issuer: String
