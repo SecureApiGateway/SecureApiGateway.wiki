@@ -1,4 +1,4 @@
-The Secure API Gateway consists of the following components:
+The Secure API Gateway (SAPI-G) consists of the following components:
 * [ForgeRock Identity Gateway configuration](#ForgeRock-Identity-Gateway-configuration)
 * [ForgeRock Identity Platform configuration](#ForgeRock-Identity-Platform-configuration)
 * [Remote consent service (RCS)](#Remote-consent-service-RCS)
@@ -11,13 +11,13 @@ See [Architecture](Architecture) for further information on how these components
 
 Identity Gateway (IG) acts as the enforcement point for the Open Banking security profile; for both the OAuth 2.0 provider services and Open Banking APIs.
 
-The Secure API Gateway provides a prebuilt set of [routes](IG-Routes), [ScriptableFilters](IG-Scripts/#ScriptableFilters), [ScriptableHandlers](IG-Scripts/#ScriptableHandlers) and [Java Extensions](IG-Extensions-Java-Module) for IG that meet the requirements of the Open Banking specification. It also includes a [test Certificate Authority](Test-Certificate-Authority).
+SAPI-G provides a prebuilt set of [routes](IG-Routes), [ScriptableFilters](IG-Scripts/#ScriptableFilters), [ScriptableHandlers](IG-Scripts/#ScriptableHandlers) and [Java Extensions](IG-Extensions-Java-Module) for IG that meet the requirements of the Open Banking specification. It also includes a [test Certificate Authority](Test-Certificate-Authority).
 
 See [Identity Gateway (IG)](Identity-Gateway) for further information on deploying and configuring this component.
 
 ## ForgeRock Identity Platform configuration
 
-The Secure API Gateway includes a set of configuration items for the ForgeRock Identity Platform (either [ForgeRock Identity Cloud](https://www.forgerock.com/platform/identity-cloud) or your own deployment of the [Identity Platform](https://www.forgerock.com/identity-and-access-management-platform) using [ForgeOps](https://backstage.forgerock.com/docs/forgeops/7.1/index.html)). These configuration items provide the OAuth 2.0/OIDC settings needed to meet the requirements of the Open Banking specification. 
+SAPI-G includes a set of configuration items for the ForgeRock Identity Platform (either [ForgeRock Identity Cloud](https://www.forgerock.com/platform/identity-cloud) or your own deployment of the [Identity Platform](https://www.forgerock.com/identity-and-access-management-platform) using [ForgeOps](https://backstage.forgerock.com/docs/forgeops/7.1/index.html)). These configuration items provide the OAuth 2.0/OIDC settings needed to meet the requirements of the Open Banking specification. 
 
 This configuration corresponds to the Configurator component in the [Deployment Architecture](Architecture#Deployment-Architecture) diagram.
 
@@ -25,7 +25,7 @@ See [Configure Identity Platform](Configure-Identity-Platform) for further infor
 
 ## Remote consent service (RCS)
 
-The Secure API Gateway includes a RCS, which provides the complex consent UI and backend for end users to consent to account access and payment requests made by Open Banking TPPs. The RCS consists of a backend API and a sample UI based on the Angular framework.
+SAPI-G includes a RCS, which provides the complex consent UI and backend for end users to consent to account access and payment requests made by Open Banking TPPs. The RCS consists of a backend API and a sample UI based on the Angular framework.
 
 This service corresponds to the Bank Consent UI and Remote Consent Service components in the [Deployment Architecture](Architecture#Deployment-Architecture) diagram.
 
@@ -39,7 +39,7 @@ Regardless, the RS facilitates the Open Banking account access and payment flows
 
 ### Bank simulator
 
-The Secure API Gateway includes a test Open Banking RS complete with test bank data in MongoDB, which you can use while you are developing your Open Banking applications. This component supports end-to-end testing of the Open Banking account access and payment flows. See [Testing](Testing) for further information.
+SAPI-G includes a test Open Banking RS complete with test bank data in MongoDB, which you can use while you are developing your Open Banking applications. This component supports end-to-end testing of the Open Banking account access and payment flows. See [Testing](Testing) for further information.
 
 This RS is for testing purposes only. In a Production system, you would not deploy this component but instead would implement a [Bank client](#Bank-client) to communicate securely with your backend systems for actioning API requests.
 
@@ -53,7 +53,7 @@ The Bank client component in the [Deployment Architecture](Architecture#Deployme
 
 The API that is implemented at this point is much simpler than the Open Banking API specifications. For example, a request might be as simple as GET the account data for a specific account ID. 
 
-By the time the Bank client is called, the Secure API Gateway will have dealt with the following:
+By the time the Bank client is called, SAPI-G will have dealt with the following:
 * Mutual authentication Transport Layer Security (MaTLS).
 * Issuance and checking of access_tokens as part of the OIDC flows mandated by the Open Banking security layer.
 * Creation and approval of the resource owner's consent.
