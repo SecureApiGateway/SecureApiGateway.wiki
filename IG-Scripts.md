@@ -374,8 +374,20 @@ This handler sets the content type for the JWT to text/plain.
 
 ## Other Scripts
 
-BasicAuthResourceServerFilter
+### BasicAuthResourceServerFilter
 
-FapiCompliantAuthorizeRequestFilter
+This script is a simple implementation of HTTP Basic Authentication on the server side and is used by admin.json.
 
-FapiTransactionIdFilter
+* Script source: [BasicAuthResourceServerFilter.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/BasicAuthResourceServerFilter.groovy)
+
+### FapiCompliantAuthorizeRequestFilter
+
+This script checks that calls to the /authorize endpoint are correctly formed and valid.
+
+* Script source: [FapiCompliantAuthorizeRequestFilter.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/FapiCompliantAuthorizeRequestFilter.groovy)
+
+### FapiTransactionIdFilter
+
+This script sets the TransactionIdContext (`X-ForgeRock-TransactionID` header) to the same value as the `x-fapi-interaction-id` header if it is set.
+
+* Script source: [FapiTransactionIdFilter.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/FapiTransactionIdFilter.groovy)
