@@ -231,10 +231,10 @@ See [DefaultTransportCertValidator](#DefaultTransportCertValidator).
 ```
 
 ## Services
-These are classes that provide functionality for use by the Filters above and/or the IG scripts.
+These are classes that provide functionality for use by the filters above and/or the IG scripts.
 ### RestJwkSetService
 This service provides functionality for retrieving JWKS (JWK Sets) via a REST API call.
-Implements the `com.forgerock.sapi.gateway.jwks.JwkSetService` interface, can be used whenever an instance of this interface is required.
+Implements the `com.forgerock.sapi.gateway.jwks.JwkSetService` interface, which can be used whenever an instance of this interface is required.
 
 #### Usage
 ```
@@ -248,7 +248,7 @@ Implements the `com.forgerock.sapi.gateway.jwks.JwkSetService` interface, can be
 ```
 #### Configuration
 ##### "handler": Handler reference, optional
-Reference to the Handler instance to use when making the HTTP REST calls.
+Reference to the handler instance to use when making the HTTP REST calls.
 
 Defaults to: "clientHandler" which is the default ClientHandler name.
 
@@ -266,7 +266,7 @@ Defaults to: "clientHandler" which is the default ClientHandler name.
 ### CaffeineCachingJwkSetService
 This service wraps a RestJwkSetService and provides caching support by utilising the [caffeine](https://github.com/ben-manes/caffeine) library. Note: this does not introduce an additional dependency, as caffeine is already used by IG.
 
-Implements the `com.forgerock.sapi.gateway.jwks.JwkSetService` interface, can be used whenever an instance of this interface is required.
+Implements the `com.forgerock.sapi.gateway.jwks.JwkSetService` interface, which can be used whenever an instance of this interface is required.
 
 #### Usage
 ```
@@ -282,18 +282,18 @@ Implements the `com.forgerock.sapi.gateway.jwks.JwkSetService` interface, can be
 ```
 #### Configuration
 ##### "handler": Handler reference, optional
-Reference to the Handler instance to use when making the HTTP REST calls.
+Reference to the handler instance to use when making the HTTP REST calls.
 
 Defaults to: "clientHandler" which is the default ClientHandler name.
 
 ##### "maxCacheEntries": long, optional
-Max number of entries in the cache, when this limit is exceeded then entries are evicted using the LRU algorithm.
+Max number of entries in the cache; when this limit is exceeded, entries are evicted using the LRU algorithm.
 
 Defaults to: 100
 
 ##### "expireAfterWriteDuration": duration, optional
 
-Specifies that each entry should be automatically removed from the cache once a fixed duration has elapsed after the entry's creation, or the most recent replacement of its value.
+Specifies that each entry should be automatically removed from the cache once a fixed duration has elapsed after either the entry was created or the entry's value was updated.
 
 The [duration](https://backstage.forgerock.com/docs/ig/7.3/reference/preface.html#definition-duration) type is a lapse of time expressed in English.
 
@@ -316,13 +316,13 @@ Defaults to: "5 minutes"
 ### RsaJwtSignatureValidator
 This validator validates that a SignedJWT has been signed by an RSA key belonging to a JWKSet. The particular key in the JWKSet is matched on kid (key id) specified in the JWT header.
 
-If the signature is valid then the validateSignature method returns normally, otherwise it throws a SignatureException providing an error message with details as to why validation failed.
+If the signature is valid, the validateSignature method returns normally, otherwise, it throws a `SignatureException` providing an error message with details as to why validation failed.
 
 Signature validation cases:
-* `kid` missing from JWT header
+* `kid` missing from the JWT header
 * JWT header `alg` is not one of `[PS256, PS384, PS512]`
 * No JWK exists in the JWKSet with matching kid
-* Matching JWK is not an RsaJWK
+* Matching JWK is not a RsaJWK
 * Matching JWK does not have `sig` use
 * JWT signature does not validate against the public key for the matching JWK
 
@@ -339,7 +339,7 @@ The validator has no configuration options, it can be created as per the below e
 ### TrustedDirectoryService
 Retrieves [TrustedDirectory](#TrustedDirectory) configuration for an issuer name.
 
-This implementation supports configuration for the `Open Banking Test Trusted Directory` and (optionally) `IG Test Trusted Directory`. The IG Test dir is hosted by the IG instance, and can be used for testing purposes.
+This implementation supports configuration for the `Open Banking Test Trusted Directory` and (optionally) `IG Test Trusted Directory`. The IG Test directory is hosted by the IG instance and can be used for testing purposes.
 
 #### Usage
 ```
@@ -354,7 +354,7 @@ This implementation supports configuration for the `Open Banking Test Trusted Di
 ```
 #### Configuration
 ##### "enableIGTestTrustedDirectory": boolean, optional
-Whether configuration for the IG Test Trusted Directory should be enabled.
+Indicates if configuration for the IG Test Trusted Directory should be enabled.
 Defaults to false
 
 ##### "SecureApiGatewayJwksUri": string, optional
@@ -376,7 +376,7 @@ Defaults to null.
 ### DefaultTransportCertValidator
 Validates that the client certificate provided is valid for use as a transport certificate for the ApiClient's JWKS.
 
-When validating a transport certificate the key id (kid) is unknown. The validator determines if a JWK in the JWKS matches the cert by transforming it into a JWK and comparing the x5c[0] value. The x5c[0] represents the base64 encoded DER PKIX certificate value. The first item in the x5c array must be the certificate, therefore we only check this entry and not the full chain.
+When validating a transport certificate, the key id (kid) is unknown. The validator determines if a JWK in the JWKS matches the certificate by transforming it into a JWK and comparing the x5c[0] value. The x5c[0] value represents the base64 encoded DER PKIX certificate value. The first item in the x5c array must be the certificate, therefore we only check this entry and not the full chain.
 
 Spec for JWK.x5c field: https://www.rfc-editor.org/rfc/rfc7517#section-4.7
 
@@ -392,14 +392,14 @@ Spec for JWK.x5c field: https://www.rfc-editor.org/rfc/rfc7517#section-4.7
 ```
 #### Configuration
 ##### "validKeyUse": string, optional
-Tests the JWK.use field of a matching JWK to see if the use is correct for a transport cert.
+Tests the `JWK.use` field of a matching JWK to see if the use is correct for a transport cert.
 
-Note: for Open Banking the use will be `tls`. This is a custom Open Banking use value; it does not form part of the JWK spec.
+Note: For Open Banking, the use will be `tls`. This is a custom Open Banking use value; it does not form part of the JWK spec.
 
 Defaults to null, which skips validating the use.
 
 #### Example
-This example is for a validator of Open Banking Transport Certs.
+This example is for a validator of Open Banking Transport Certificates.
 ```
 {
       "name": "OBTransportCertValidator",
@@ -414,7 +414,7 @@ This example is for a validator of Open Banking Transport Certs.
 ### ApiClient
 ApiClient represents a registered OAuth2 client of SAPI-G.
 
-The ApiClient data store is currently IDM, the FetchApiClientFilter can be used in routes to retrieve this data for the client making the request.
+The ApiClient data store is currently Identity Cloud or IDM, the FetchApiClientFilter can be used in routes to retrieve this data for the client making the request.
 
 #### Fields
 ##### oauth2ClientId: String
@@ -423,13 +423,13 @@ The OAuth2 Client ID for this client. This is generated and assigned at registra
 This ID can uniquely identify the ApiClient.
 
 ##### softwareClientId: String
-The Client ID for this client as defined in the software statement used to at registration (not necessarily unique).
+The Client ID for this client as defined in the software statement used at registration (not necessarily unique).
 
 ##### clientName: String
 Name of the client
 
 ##### jwksUri: URI
-The URI of the JWKS which contains the keys which can be used by this ApiClient for transport and signing purposes.
+The URI of the JWKS that contains the keys which can be used by this ApiClient for transport and signing purposes.
 
 ##### softwareStatementAssertion: SignedJwt
 The Software Statement Assertions (SSA), which is a signed JWT containing the Software Statement registered by this client. The JWT will have been signed by the [TrustedDirectory](#TrustedDirectory) that issued the software statement.
@@ -448,11 +448,11 @@ The value that can be expected to be found in the issuer field of Software State
 ##### directoryJwksUri: String
 The URI of the JWKS that can be used to validate software statement assertions (SSAs) issued by this directory. 
 ##### softwareStatementHoldsJwksUri: boolean
-true if the software statement contains a claim which is the URI of the JWKS belonging to a software statement.
-
-false if the JWKS is embedded directly into the software statement.
+One of the following values:
+* true if the software statement contains a claim that is the URI of the JWKS belonging to a software statement.
+* false if the JWKS is embedded directly into the software statement.
 ##### softwareStatementJwksUriClaimName: String
-The software statement claim that represents URI of the JWKS that can be used to validate JWS signatures for JWS objects signed by the software.
+The software statement claim that represents the URI of the JWKS that can be used to validate JWS signatures for JWS objects signed by the software.
 ##### softwareStatementJwksClaimName: String
 The software statement claim that contains the embedded JWKS object that can be used to validate JWS signatures for JWS objects signed by the software.
 ##### softwareStatementOrgIdClaimName: String
