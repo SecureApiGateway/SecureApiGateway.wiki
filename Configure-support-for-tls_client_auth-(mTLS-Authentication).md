@@ -44,7 +44,7 @@ IDENTITY.GOOGLE_SECRET_STORE_OAUTH2_CA_CERTS_SECRET_NAME: esv-am-oauth2-ca-certs
 NOTE: the store name `ESV` is the name of the store used for ESVs in Identity Cloud; the secret name must match the name of the secret created in the previous step.
 
 ## Run the initializer
-Once the initializer configuration has been updated, then it is ready to be run.
+Once the initializer configuration has been updated, you can run the initializer to apply the configuration.
 
 ## Verify the secret has been mapped
 * Log in to the Identity Cloud admin UI
