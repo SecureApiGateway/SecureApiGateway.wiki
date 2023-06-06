@@ -40,7 +40,7 @@
         * [Resource Server (RS)](Resource-Server-(RS))
         * [Certificates and Trusted CA Certificates](Certificates-and-Trusted-CA-Certificates)
           * [Configure Trusted Directories](Configuring-Trusted-Directories)
-          * [Configure Identity Cloud to Support tls_client_auth (mTLS Authentication)](Configure-Identity-Cloud-to-Support-tls_client_auth-(mTLS-authentication))
+          * [Configure support for tls_client_auth (mTLS Authentication)](Configure-support-for-tls_client_auth-(mTLS-Authentication)))
     * [Testing](Testing)
         * [Using the Test CA](Using-the-test-CA)
         * [VRP Periodic Limits Test Simulation](Vrp-periodic-limits-test-simulation)
