@@ -6,7 +6,7 @@
             * [Standards](Standards)
             * [Technical Overviews](Technical-Overviews)
                 * [Dynamic Client Registration](Dynamic-Client-Registration)
-                * [SAPI-Gs Trusted Directory](SAPI-G's-Trusted-Directory)
+                * [SAPI-G's Trusted Directory](SAPI-G's-Trusted-Directory)
                 * [FAPI Security Profiles](FAPI-Security-Profiles)
             * [Open Banking Flows](Open-Banking-Flows)
                 * [Dynamic Client Registration Flow](Dynamic-Client-Registration-Flow)
