@@ -35,7 +35,6 @@
             * [Configure Open Banking ASPSP Secrets](Configuring-Open-Banking-ASPSP-Secrets)
         * [Identity Platform](Identity-Platform)
             * [Implement the Identity Platform](Implement-the-Identity-Platform)
-            * [Configure Identity Platform](Configure-Identity-Platform)
         * [Remote Consent Service (RCS)](Remote-Consent-Service-(RCS))
         * [Resource Server (RS)](Resource-Server-(RS))
         * [Certificates and Trusted CA Certificates](Certificates-and-Trusted-CA-Certificates)
