@@ -5,6 +5,6 @@
 In the Secure API Gateway team’s deployments, all configuration is in the Alpha realm.
 
 In order to configure Identity Cloud (or Identity Platform) for use with SAPI-G, you need to: 
-* Add support for tls_client_auth (mTLS Authentication)
-* Apply the SAPI-G configuration
-* Add a custom domain
+* Add support for tls_client_auth (mTLS Authentication)](Add-support-for-tls_client_auth-(mTLS-Authentication))
+* [Apply the SAPI-G configuration](Apply-the-SAPI-G-configuration)
+* [Add a custom domain](Add-a-custom-domain)
