@@ -40,6 +40,7 @@
         * [Certificates and Trusted CA Certificates](Certificates-and-Trusted-CA-Certificates)
           * [Configure Trusted Directories](Configuring-Trusted-Directories)
           * [Configure support for tls_client_auth (mTLS Authentication)](Configure-support-for-tls_client_auth-(mTLS-Authentication)))
+    * [How to create test facility bank users with supplied data](How-to-create-test-facility-bank-users-and-data)
     * [Testing](Testing)
         * [Using the Test CA](Using-the-test-CA)
         * [VRP Periodic Limits Test Simulation](Vrp-periodic-limits-test-simulation)
