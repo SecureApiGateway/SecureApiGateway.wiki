@@ -31,7 +31,7 @@ These values are only a suggestion for the specification of the cluster to deplo
 
 * [Cloud DNS](https://cloud.google.com/dns/docs/overview)
     * Create a new Zone with the domain that will be used to access SAPI-G
-    * Create a record set for the following
+    * Create a record set for the following:
 
 <table>
   <tr>
