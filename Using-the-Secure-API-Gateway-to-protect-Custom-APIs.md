@@ -1,4 +1,4 @@
-### `Introduction`
+## Introduction
 
 Nowadays, all the `financial organisations` are exposing both their `APIs` and `customers' personal and financial data` to `third-parties`.
  
@@ -18,14 +18,14 @@ An example of high-level `API access flow` that can become `FAPI` compliant invo
 
 For all the components comprised in the `Secure API Gateway` the `Identity Gateway (IG)` platform acts as the `enforcement point`.  
 
-### `IG component`
+## IG component
 
 Using the `Secure API Gateway` to protect custom `APIs` can be done by creating a new `route` definitely to be deployed with the same system and utilising the `filters` and `handlers` available in order to apply `security` to the `endpoint` before allowing the request to be forwarded to the implementing component. 
 
 In order to prevent `security breaches`, `IG` provides a solution for both `the authorization level` and `management of the access levels`.
 It processes `HTTP` `requests` and `responses` by passing them through `user-defined` `chains of filters` and `handlers`. 
 
-### `IG Routes`
+## IG Routes
 
 * Routes are configuration files used to manage requests. They are flat files in `JSON` format. 
 * Every `route` consists of a `chain of filters`, the one that basically dispatches a `request` and `context` to an ordered list of `filters`, and then finally to a `handler`.
@@ -36,9 +36,9 @@ It processes `HTTP` `requests` and `responses` by passing them through `user-def
 * Each `filter` references a `script` that does specific checks for each case. 
 * The `routes` can be found in the [secure-api-gateway-ob-uk](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/tree/3921c74b1846b73e46d8c21b7123979ad34adc4c/config/7.1.0/securebanking/ig/routes/routes-service) repository.
 
-### `'How to add a new route' guide`
+## How to add a new route' guide
 
-#### `Remarks`
+### Remarks
 
 As previously stated, the `Secure Gateway API` meets the `FAPI` standards, see [How does the Secure API Gateway use and enforce FAPI](https://github.com/SecureAPIGateway/SecureApiGateway/wiki/About-the-FAPI-Security-Profile(s)#how-does-the-secure-api-gateway-use-and-enforce-fapi). 
 
@@ -50,7 +50,7 @@ For all types of `Business API` the `Secure Gateway API` logic requires the impl
 
 For examples of `routes` containing specific `Open Banking` `filters` and `handlers` that can serve as a starting point in implementing a new `route`, see [Routes](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Routes) and [Scripts](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts).
 
-#### `Steps to follow`:
+### Steps to follow:
 
 The process of implementing a new `route` in case of a custom `API` involves:
 
@@ -67,7 +67,7 @@ The process of implementing a new `route` in case of a custom `API` involves:
       * **For a clearer understanding, see the Open Banking conformant routes already implemented:** [Scriptable Fillters provided by the Secure API Gateway](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts).
       * Tipically, the `required filters` for the routes are the ones in charge of achieving a high level of security in order to maintain the `FAPI` compliance.
 
-  * #### `SBAT Fapi Interaction Filter Chain`:
+  * #### SBAT Fapi Interaction Filter Chain:
 
     This `filter chain` will set the `x-fapi-interaction-id` (if not provided in the request) and also set the `transaction context` to the `x-fapi-interaction-id` value. This means that if the `'TransactionIdOutboundFilter'` is specified on any `handlers` used by the `chain` the `x-fapi-interaction-id` value will be passed onward in the `X-ForgeRock-TransactionId` header.
 
@@ -104,13 +104,13 @@ The process of implementing a new `route` in case of a custom `API` involves:
 
 * adding custom `filters` and `handlers` for `particular cases` in order to meet the `client`'s needs/requirements
 
-### `How to secure a custom API using the Secure API Gateway`:
+## How to secure a custom API using the Secure API Gateway:
 
 For a clearer picture of `'how to secure a custom API'` using the `Secure API Gateway`, we will rely on an `"Age verification API"` to serve as an example. 
 
 This type of `API` is an eloquent type of `API` for verifying the `identity` of an individual or business, widely known in the industry as "a quick and easy way to `validate` `credentials` or `identity proofs` on `real-time API platforms`". It basically performs several `checks` for both the `identity` and the `age` of the subject. 
 
-The `'step by step'` process involves:
+The step by step process involves:
 
 * creating a new route in the [secure-api-gateway-ob-uk](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/tree/3921c74b1846b73e46d8c21b7123979ad34adc4c/config/7.1.0/securebanking/ig/routes/routes-service) repository 
 * using the `template/generic layout` for an `IG` `route` which is the following:
@@ -119,7 +119,7 @@ The `'step by step'` process involves:
 {
   "name": "routeNo. - Age verification route",
   "auditService": "...",
-  "baseURI": "https://&{identity.platform.fqdn}",
+  "baseURI": "https://&{tenant-env-fqdn}",
   "condition": "${matches(request.uri.path, '...*$')}",
   "handler": {
     "type": "Chain",
@@ -144,7 +144,7 @@ The `'step by step'` process involves:
 }
 ```
 
-* #### Observations:
+* ### Observations:
   * The `route condition`, which is an `endpoint` represents the trigger point for the whole logic of the `route`. It is always defined in the specifications, allowing the access to specific resources. 
 
     In this case:
@@ -162,7 +162,7 @@ The `'step by step'` process involves:
 
       In the end, the `handler` forwards the `request` to a `custom service` that implements the required logic.
 
-### `Conclusions`
+## Conclusions
 
 As has been demonstrated in this article, the `Secure API Gateway` is a modern solution for providing a high level of security to any custom `API` and which enables customers to quickly and simply build specific `APIs` complying with the `FAPI` standards.
 
