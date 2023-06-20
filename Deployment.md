@@ -1,19 +1,40 @@
-Deployment covers the following components:
-* [Recommended Infrastructure](Recommended-Infrastructure)
-* [Identity Gateway (IG)](Identity-Gateway)
-* [Identity Platform](Identity-Platform)
-* [Remote consent service (RCS)](Remote-consent-service-(RCS))
-* [Resource server (RS)](Resource-server-(RS))
-* [Spring Config Server](Spring-Config-Server)
-* [Certificates and Trusted CA Certificates](Certificates-and-Trusted-CA-Certificates)
+## Introduction
+This guide is intended to help anyone interested in using the Secure API Gateway (SAPI-G) to build and deploy it.
 
-## Prerequisites
+The Secure API Gateway team deploy and maintain a deployment of SAPI-G, along with the UK Open Banking Test Facility components. It is deployed into a Google Kubernetes Engine cluster running on the Google Cloud Platform. Additionally, it uses ForgeRock Identity Cloud, although you can use your own deployment of the Identity Platform using ForgeOps instead if you prefer.
 
-* You have the necessary experience with complex Kubernetes deployments and the skills to deploy software in a containerized environment. See [Assess your skill level](https://backstage.forgerock.com/docs/forgeops/7.2/start/start-here-skills.html) to confirm you have the relevant experience and skills.
-* You have Java 11 installed.
-* You have set the JAVA_HOME environment variable to point to your Java 11 install.
-* Your local environment is configured for building and deploying Docker images including software such as [Docker Desktop](https://www.docker.com/products/docker-desktop/) and [Skaffold](https://skaffold.dev/). You should follow the [Third-party software](https://backstage.forgerock.com/docs/forgeops/7.2/cdk/cloud/setup/gke/sw.html) requirements stated for ForgeOps to get your environment set up correctly.
-* You have a Google Cloud Project ready to use for the Secure API Gateway.
+This guide explains how we have deployed it. It is intended as an aid to help you deploy it rather than a definitive process to follow. It is likely that those deploying it will need to adapt the deployment according to their own needs and requirements. 
 
-## Repositories
+It should be noted that it is not essential to deploy all of the components. When building a production system, you would not deploy the UK Open Banking Test Facility Bank, or the Remote Consent Server and UIs. Instead, you would need to configure ForgeRock Identity Cloud to use a custom Remote Consent Server to handle consents for the APIs being protected.
+
+### Deployment Process Overview
+ForgeRock does not make production binary images, Docker images or executables available for download, and no support is provided to build binaries, Docker images or executables under any ForgeRock License Agreement.
+
+The following steps are necessary in order to build the binaries associated with the UK Open Banking Test Facility Bank: 
+
+1. Create the Kubernetes cluster onto which the deployment will be made.
+1. Build the binary images and publish them to a repository.
+1. Build Docker images containing those binaries and publish them to a repository. 
+1. Configure ForgeRock Identity Cloud. 
+1. Deploy the Docker images into the Kubernetes cluster. This step includes creating a deployment repository that contains the configuration specific to your deployment.
+
+Each of these steps will be covered in more detail in this wiki.
+
+### Prerequisite Skills and Knowledge
+The deployment of SAPI-G is a non-trivial exercise. In order to follow this guide, you should have experience with Kubernetes deployments and the skills to deploy software in a containerized environment. As such, you should be familiar with the following technologies:
+* Java
+* Docker
+* NodeJS
+* Helm 3.0
+* Kustomize 
+* Kubernetes 
+
+Additionally, it is necessary to have a working knowledge of the following:
+* DNS
+* Certificates
+* Secret Management 
+* ForgeRock Identity Cloud (or Identity Platform deployed using ForgeOps)
+* ForgeRock Identity Gateway 
+
+
 
