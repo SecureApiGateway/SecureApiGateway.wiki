@@ -26,11 +26,11 @@ This service corresponds to the Bank Consent UI and Remote Consent Service compo
 
 ## Resource server (RS)
 
-The RS component is either the [Bank simulation](#Bank-simulation) component in a test system or the [Bank client](#Bank-client) component in a production Open Banking system.
+The RS component is either the [Bank simulator](#Bank-simulator) component in a test system or the [Bank client](#Bank-client) component in a production Open Banking system.
 
 Regardless, the RS facilitates Open Banking account access and payment flows. See [Open Banking Flows](Open-Banking-Flows) for further information.
 
-### Bank simulation
+### Bank simulator
 
 SAPI-G includes a test Open Banking RS complete with test bank data in MongoDB, which you can use while you are developing your Open Banking applications. This component supports end-to-end testing of the Open Banking account access and payment flows. See [Testing](Testing) for further information.
 
