@@ -29,7 +29,6 @@
             * [IG Extensions Java Module](IG-Extensions-Java-Module)
             * [Test Certificate Authority](Test-Certificate-Authority)
     * [Deployment](Deployment)
-        * [Recommended Infrastructure](Recommended-Infrastructure)
         * [Identity Gateway (IG)](Identity-Gateway)
             * [Configure IG](Configure-IG)
             * [Configure Open Banking ASPSP Secrets](Configuring-Open-Banking-ASPSP-Secrets)
