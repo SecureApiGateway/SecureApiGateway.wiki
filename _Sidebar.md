@@ -33,6 +33,9 @@
         * [Build Binary Images](Build-Binary-Images)
         * [Build Docker Images](Build-Docker-Images)
         * [Configure ForgeRock Identity Cloud](Configure-ForgeRock-Identity-Cloud)
+            * [Add support for tls_client_auth (mTLS Authentication)](Add-support-for-tls_client_auth-(mTLS-Authentication))
+            * [Apply the SAPI-G configuration](Apply-the-SAPI-G-configuration)
+            * [Add a custom domain](Add-a-custom-domain)
         * [Deploy the Docker Images](Deploy-the-Docker-images)
     * Old Deployment topics
         * [Identity Gateway (IG)](Identity-Gateway)
@@ -42,7 +45,6 @@
         * [Resource Server (RS)](Resource-Server-(RS))
         * [Certificates and Trusted CA Certificates](Certificates-and-Trusted-CA-Certificates)
           * [Configure Trusted Directories](Configuring-Trusted-Directories)
-          * [Configure support for tls_client_auth (mTLS Authentication)](Configure-support-for-tls_client_auth-(mTLS-Authentication)))
     * [How to create test facility bank users with supplied data](How-to-create-test-facility-bank-users-and-data)
     * [Testing](Testing)
         * [Using the Test CA](Using-the-test-CA)
