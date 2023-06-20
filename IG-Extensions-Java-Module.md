@@ -119,7 +119,7 @@ Reference of the handler to use to call Identity Cloud or IDM; this handler must
            "name": "FetchApiClientFilter",
            "type": "FetchApiClientFilter",
            "config": {
-             "idmGetApiClientBaseUri": "https://&{identity.platform.fqdn}/openidm/managed/apiClient",
+             "idmGetApiClientBaseUri": "https://&{tenant_env_fqdn}/openidm/managed/apiClient",
              "clientHandler": "IDMClientHandler"
            }
 }
