@@ -25,7 +25,7 @@ For the Test Trusted Directory, IG will connect to itself via its Fully Qualifie
 
 This is required if you want to allow API clients to use `tls_client_auth` OAuth 2.0 token endpoint auth method for this Trusted Directory. 
 
-Note: No additional configuration is required to support `private_key_jwt` token endpoint auth method, support for this comes as standard.
+**NOTE**: No additional configuration is required to support `private_key_jwt` token endpoint auth method, support for this comes as standard.
 
 Steps to achieve this are documented here: [Configuring Identity Cloud to support tls_client_auth](Configure-Identity-Cloud-to-support-tls_client_auth-(mTLS-authentication))
 
