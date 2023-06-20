@@ -1,3 +1,4 @@
+## Introduction
 Secure API Gateway provides a feature to create your own set of `psu` users (bank users) and the related bank accounts data for those bank users,
 so that the customer can create his own users and bank account data for test purposes.
 
@@ -11,9 +12,19 @@ So that the user needs to be created first in the Identity Cloud Platform, befor
 
 > The feature supports the creation of several `PSU` users with their several related bank accounts data with some limitations
 
-## User accounts data file
-The user bank accounts data must be provided as json file, one or more per user. [:eyes: See limitations](#warning-limitations)
-To use the provided shell script ([you can find it here](#extras)), the file name must follow the pattern `<userName>.json` (ex. `customerUserName.json`) or when the user accounts data is split it up in few files `<userName>-<sequenceFileNumber>.json` (ex. `customerUserName-1.json`, `customerUserName-2.json`...`customerUserName-n.json`)
+Following this specification, the customer will be able to build his own solution to push the user bank accounts data to `test-facility-bank` for test purposes.
+
+### :warning: Limitations
+This specification defines the generic requisites to make an admin API call to push user bank accounts data. 
+Following this specification the customer can create his own solution to push his own user bank accounts, knowing the below:
+- The admin API to push the user bank accounts data is not public and only from a container in the same cluster can be reached it.
+    - Reach it using the service name, protocol and port, in the sandbox will be `test-facility-bank`
+        - Example: `http://test-facility-bank:8080/admin/data/user` [:eyes: see admin api](#admin-api) 
+- The process to push the user bank accounts data to `test-facility-bank` service must be run inside the cluster, in a container.
+
+## User bank accounts json payload definition
+The user bank accounts data must be provided as json payload, one or more per user.
+To use the provided shell script ([you can find it here](#extras)), the payload file name must follow the pattern `<userName>.json` (ex. `customerUserName.json`) or when the user accounts data is split it up in few files `<userName>-<sequenceFileNumber>.json` (ex. `customerUserName-1.json`, `customerUserName-2.json`...`customerUserName-n.json`)
 
 ```json
 {
@@ -244,41 +255,8 @@ To use the provided shell script ([you can find it here](#extras)), the file nam
 ```
 </details>
 
-## :warning: Limitations
 - The `userName` must not contains spaces
-- The files with user data should be no larger than ~20k lines: When the files that contains the user accounts data is larger than ~20k they should be split on the `accountDatas` array.
-<details>
-    <summary>Example</summary>
-
-**customerUserName-1.json**
-```json
-{
-  "userName": "customerUserName",
-  "accountDatas": [
-    {
-      "account": {}
-    },
-    {
-      "account": {}
-    }
-  ]
-}
-```
-**customerUserName-2.json**
-```json
-{
-  "userName": "customerUserName",
-  "accountDatas": [
-    {
-      "account": {}
-    },
-    {
-      "account": {}
-    }
-  ]
-}
-```
-</details>
+- The json payload with user data should be no larger than ~20k lines: When the payload that contains the user accounts data is larger than ~20k they should be split on the `accountDatas` array.
 
 # Hands on
 ## Creating the user/s
@@ -287,31 +265,32 @@ The user/s could be created manually using the Identity Cloud Platform UI, to do
 - Switch realm to `alpha`
 - Navigate to Identities / manage
 - Create the new user from `+ New User` button
-> The `UserName` must match with the username field value set in the user accounts data json file. [:eyes: See the examples above](#user-accounts-data-file)
+> The `UserName` must match with the username field value set in the user accounts data json file. [:eyes: See the examples above](#user-bank-accounts-json-payload-definition)
 
 The users could be created also using the tool `cs-config-manager` provided by Forgerock to push `service-objects` accounts, these service-objects could be an export from another Identity Cloud platform instance.
 - Use the command `fr-config-push service-objects` to push the configuration against Identity Cloud Platform to create the service object identities.
 > :warning: Currently, the `cs-config-manager` tool is not public, so that only users with access the repository could use the `cs-config-manager` tool.
 
-> If you not need to create a several users we suggest create the users manually, initially the cs-config-manager tool has been created to export the configuration from one instance of Identity Cloud platform to be pushed to another instance.
+> We suggest create the users manually.
 
 ## Push user accounts data
-Previously to push user accounts data the user must have been created in the Identity Cloud Platform.
+Previously to push user accounts data, the user must have been created in the Identity Cloud Platform.
 
 > :warning: The API published to perform the creation of user account data is not public and only can be reached from a container deployed in the same cluster and namespace of `test-facility-bank` service.
 
 ### Prerequisites
 - Have access a container deployed on the same cluster and namespace of `test-facility-bank`.
-- It must exist the user json files with the accounts data as `<userName>.json` following the json schema published above. [:eyes: See User accounts data file](#user-accounts-data-file). 
+- Prepare your user json payloads, we recommend create json files as `${userName}.json`
+- It must exist the user json files with the accounts data as `<userName>.json` following the json schema published above. [:eyes: See User bank accounts payload definition](#user-bank-accounts-json-payload-definition). 
 
-**API**
+#### Admin API
 
-| Request | endpoint                                                          | description                                | Curl command                                                                                                                                                |
-|---------|-------------------------------------------------------------------|--------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| GET     | `http://test-facility-bank:8080/admin/data/user?userId=<user-id>` | API to export user account data by user ID | curl -i --location --request GET "http://test-facility-bank:8080/admin/data/user?userId=<user-id>"                                                          |
-| POST    | `http://test-facility-bank:8080/admin/data/user`                  | API to import user account data            | curl -i --location --request POST "http://test-facility-bank:8080/admin/data/user" --header 'Content-Type: application/json' --data-binary "@userName.json" |
-| PUT     | `http://test-facility-bank:8080/admin/data/user`                  | API to update user account data            | curl -i --location --request PUT "http://test-facility-bank:8080/admin/data/user" --header 'Content-Type: application/json' --data-binary "@userName.json"  |
-| DELETE  | `http://test-facility-bank:8080/admin/data/user?userId=<user-id>` | API to delete user account data by user ID | curl -i --location --request DELETE "http://test-facility-bank:8080/admin/data/user?userId=<user-id>"                                                       |
+| Request | endpoint                                                           | description                                             | Curl command                                                                                                                                                |
+|---------|--------------------------------------------------------------------|---------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| GET     | `http://test-facility-bank:8080/admin/data/user?userId=${user-id}` | API to export user account data by user ID              | curl -i --location --request GET "http://test-facility-bank:8080/admin/data/user?userId=${user-id}"                                                         |
+| POST    | `http://test-facility-bank:8080/admin/data/user`                   | API to import user account data, using the json payload | curl -i --location --request POST "http://test-facility-bank:8080/admin/data/user" --header 'Content-Type: application/json' --data-binary "@userName.json" |
+| PUT     | `http://test-facility-bank:8080/admin/data/user`                   | API to update user account data, using the json payload | curl -i --location --request PUT "http://test-facility-bank:8080/admin/data/user" --header 'Content-Type: application/json' --data-binary "@userName.json"  |
+| DELETE  | `http://test-facility-bank:8080/admin/data/user?userId=${user-id}` | API to delete user account data by user ID              | curl -i --location --request DELETE "http://test-facility-bank:8080/admin/data/user?userId=${user-id}"                                                      |
 
 **Errors**
 - The API will return 404 when the user have not created in the Identity Cloud platform previously and rejects the data creation for the user specified in the file
@@ -437,5 +416,3 @@ Usage: ./pushUserData.sh '<user list>'
 Example: ./pushUserData.sh 'userName1 userName2'
 The 'username' can't have spaces
 ```
-
-
