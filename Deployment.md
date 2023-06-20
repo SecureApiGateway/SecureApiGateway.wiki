@@ -12,11 +12,11 @@ ForgeRock does not make production binary images, Docker images or executables a
 
 The following steps are necessary in order to build the binaries associated with the UK Open Banking Test Facility Bank: 
 
-1. Create the Kubernetes cluster onto which the deployment will be made.
-1. Build the binary images and publish them to a repository.
-1. Build Docker images containing those binaries and publish them to a repository. 
-1. Configure ForgeRock Identity Cloud. 
-1. Deploy the Docker images into the Kubernetes cluster. This step includes creating a deployment repository that contains the configuration specific to your deployment.
+1. [Create the Kubernetes cluster](Create-the-Kubernetes-cluster) onto which the deployment will be made.
+2. [Build the binary images](Build-Binary-Images) and publish them to a repository.
+3. [Build the Docker images](Build-Docker-Images) containing those binaries and publish them to a repository. 
+4. [Configure ForgeRock Identity Cloud](Configure-ForgeRock-Identity-Cloud). 
+5. [Deploy the Docker images](Deploy-the-Docker-images) into the Kubernetes cluster. This step includes creating a deployment repository that contains the configuration specific to your deployment.
 
 Each of these steps will be covered in more detail in this wiki.
 
