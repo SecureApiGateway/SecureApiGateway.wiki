@@ -21,10 +21,9 @@ Everything in the blue box is run and owned by you, the customer. You can deploy
 See [Components](Components) for further information about these individual components.
 
 ### The Green box
-This box represents the ForgeRock Identity Platform, which provides the authentication and authorization necessary to protect the secure API.
-This can either be [ForgeRock Identity Cloud](https://www.forgerock.com/platform/identity-cloud) or your own deployment of the [Identity Platform](https://www.forgerock.com/identity-and-access-management-platform) using [ForgeOps](https://backstage.forgerock.com/docs/forgeops/7.3/index.html).
+This box represents [ForgeRock Identity Cloud](https://www.forgerock.com/platform/identity-cloud), which provides the authentication and authorization necessary to protect the secure API. Alternatively, you can use your own deployment of the [Identity Platform](https://www.forgerock.com/identity-and-access-management-platform) using [ForgeOps](https://backstage.forgerock.com/docs/forgeops/7.3/index.html) to provide these services.
 
-SAPI-G provides the configuration necessary for the ForgeRock Identity Platform.
+SAPI-G provides the configuration necessary for ForgeRock Identity Cloud or ForgeRock Identity Platform.
 
 See [Components](Components) for further information about this configuration.
  
