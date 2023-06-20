@@ -264,7 +264,7 @@ Defaults to: "clientHandler" which is the default ClientHandler name.
 ```
 
 ### CaffeineCachingJwkSetService
-This service wraps a RestJwkSetService and provides caching support by utilising the [caffeine](https://github.com/ben-manes/caffeine) library. Note: this does not introduce an additional dependency, as caffeine is already used by IG.
+This service wraps a RestJwkSetService and provides caching support by utilising the [caffeine](https://github.com/ben-manes/caffeine) library. This does not introduce an additional dependency, as caffeine is already used by IG.
 
 Implements the `com.forgerock.sapi.gateway.jwks.JwkSetService` interface, which can be used whenever an instance of this interface is required.
 
