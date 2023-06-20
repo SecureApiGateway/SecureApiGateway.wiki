@@ -29,6 +29,11 @@
             * [IG Extensions Java Module](IG-Extensions-Java-Module)
             * [Test Certificate Authority](Test-Certificate-Authority)
     * [Deployment](Deployment)
+        * [Create the Kubernetes Cluster](Create-the-Kubernetes-Cluster)
+        * [Build Binary Images](Build-Binary-Images)
+        * [Build Docker Images](Build-Docker-Images)
+        * [Configure ForgeRock Identity Cloud](Configure-ForgeRock-Identity-Cloud)
+        * [Deploy the Docker images](Deploy-the-Docker-images)
     * Old Deployment topics
         * [Identity Gateway (IG)](Identity-Gateway)
             * [Configure IG](Configure-IG)
