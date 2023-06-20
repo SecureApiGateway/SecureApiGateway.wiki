@@ -30,7 +30,7 @@ The user bank accounts is a set of data that represents the holder bank accounts
 
 | SAPI-G release version | reference link                                                                                                     |
 |------------------------|--------------------------------------------------------------------------------------------------------------------|
-| v.1.0                  | [v.1.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-rs/blob/master/DataAPI-payload-definition.md) |
+| v.1.0                  | [v.1.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-rs/blob/v1.0-dataAPI/DataAPI-payload-definition.md) |
 
 To use the provided shell script ([you can find it here](#extras)), the payload file name must follow the pattern `<userName>.json` (ex. `customerUserName.json`) 
 or when the user accounts data is split it up in few files `<userName>-<sequenceFileNumber>.json` (ex. `customerUserName-1.json`, `customerUserName-2.json`...`customerUserName-n.json`)
