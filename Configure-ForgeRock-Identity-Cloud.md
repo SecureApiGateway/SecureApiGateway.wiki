@@ -2,7 +2,7 @@
 
 **NOTE**: This guide assumes you already have a working Identity Cloud tenant or you have deployed the Identity Platform using [ForgeOps](https://backstage.forgerock.com/docs/forgeops/7.3/index.html). 
 
-In the Secure API Gateway team’s deployments, all configuration is in the Alpha realm.
+**NOTE**: All configuration is in the Alpha realm in the Secure API Gateway team’s deployments.
 
 In order to configure Identity Cloud (or Identity Platform) for use with SAPI-G, you need to: 
 * [Add support for tls_client_auth (mTLS Authentication)](Add-support-for-tls_client_auth-(mTLS-Authentication))
