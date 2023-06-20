@@ -29,6 +29,7 @@ To use the provided shell script ([you can find it here](#extras)), the payload 
 ```json
 {
   "userName": "customerUserName",
+  "party": {},
   "accountDatas": [
     {
       "account": {},
@@ -46,7 +47,11 @@ To use the provided shell script ([you can find it here](#extras)), the payload 
   ]
 }
 ```
-
+| Root dictionary                    | Field          | References                                                                                                                                                                                                                                                             |
+|------------------------------------|----------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| String (no spaces)                 | `userName`     | N/A                                                                                                                                                                                                                                                                    | 
+| OBParty2                           | `party`        | [Diagram](https://openbankinguk.github.io/read-write-api-site3/v3.1.10/resources-and-data-models/aisp/Parties.html#uml-diagram) [dictionary](https://openbankinguk.github.io/read-write-api-site3/v3.1.10/resources-and-data-models/aisp/Parties.html#data-dictionary) |
+| Array of `account Data dictionary` | `accountDatas` | N/A                                                                                                                                                                                                                                                                    |
 
 | account Data dictionary | Field               | References                                                                                                                                                                                                                                                                                   |
 |-------------------------|---------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -68,7 +73,10 @@ To use the provided shell script ([you can find it here](#extras)), the payload 
 **customerUserName.json**
 ```json
 {
-  "userName": "customerUserName",
+  "userName": "test",
+  "party": {
+    "Name": "0123456789"
+  },
   "accountDatas": [
     {
       "account": {
@@ -88,66 +96,6 @@ To use the provided shell script ([you can find it here](#extras)), the payload 
       "party": {
         "PartyId": "0123456789",
         "Name": "0123456789"
-      },
-      "product": {
-        "ProductType": "BusinessCurrentAccount",
-        "ProductName": "BUSINESS EXTRA",
-        "BCA": {
-          "ProductDetails": {
-            "Notes": [
-              "Product details notes"
-            ]
-          },
-          "Overdraft": {
-            "OverdraftTierBandSet": [
-              {
-                "TierBandMethod": "Whole",
-                "AuthorisedIndicator": false,
-                "BufferAmount": "50.00",
-                "OverdraftTierBand": [
-                  {
-                    "TierValueMin": "11000.01",
-                    "OverdraftFeesCharges": [
-                      {
-                        "OverdraftFeeChargeDetail": [
-                          {
-                            "FeeType": "UnauthorisedBorrowing",
-                            "FeeRate": "26.40",
-                            "ApplicationFrequency": "ChargingPeriod",
-                            "CalculationFrequency": "Daily"
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "TierBandMethod": "Whole",
-                "AuthorisedIndicator": true,
-                "OverdraftTierBand": [
-                  {
-                    "TierValueMin": "0.01",
-                    "TierValueMax": "11000.00",
-                    "EAR": "10.65"
-                  }
-                ]
-              }
-            ]
-          },
-          "OtherFeesCharges": [
-            {
-              "FeeChargeDetail": [
-                {
-                  "FeeCategory": "Servicing",
-                  "FeeType": "ServiceCAccountFeeMonthly",
-                  "FeeAmount": "6.50",
-                  "ApplicationFrequency": "Monthly"
-                }
-              ]
-            }
-          ]
-        }
       },
       "transactions": [
         {
@@ -281,7 +229,7 @@ Previously to push user accounts data, the user must have been created in the Id
 ### Prerequisites
 - Have access a container deployed on the same cluster and namespace of `test-facility-bank`.
 - Prepare your user json payloads, we recommend create json files as `${userName}.json`
-- It must exist the user json files with the accounts data as `<userName>.json` following the json schema published above. [:eyes: See User bank accounts payload definition](#user-bank-accounts-json-payload-definition). 
+- It must exist the user json files with the accounts data as `<userName>.json` following the json published above. [:eyes: See User bank accounts payload definition](#user-bank-accounts-json-payload-definition). 
 
 #### Admin API
 
@@ -292,6 +240,339 @@ Previously to push user accounts data, the user must have been created in the Id
 | PUT     | `http://test-facility-bank:8080/admin/data/user`                   | API to update user account data, using the json payload | curl -i --location --request PUT "http://test-facility-bank:8080/admin/data/user" --header 'Content-Type: application/json' --data-binary "@userName.json"  |
 | DELETE  | `http://test-facility-bank:8080/admin/data/user?userId=${user-id}` | API to delete user account data by user ID              | curl -i --location --request DELETE "http://test-facility-bank:8080/admin/data/user?userId=${user-id}"                                                      |
 
+<details>
+<summary>Payload Example</summary>
+
+```json
+{
+  "userName": "test",
+  "party": {
+    "Name": "0123456789"
+  },
+  "accountDatas": [
+    {
+      "account": {
+        "Currency": "GBP",
+        "Nickname": "NICKNAME13",
+        "AccountType": "Business",
+        "AccountSubType": "CurrentAccount",
+        "OpeningDate": "2015-06-22T00:00:00.000Z",
+        "Account": [
+          {
+            "SchemeName": "UK.OBIE.SortCodeAccountNumber",
+            "Identification": "01020312345678",
+            "Name": "General Financial"
+          }
+        ]
+      },
+      "party": {
+        "PartyId": "0123456789",
+        "Name": "0123456789"
+      },
+      "transactions": [
+        {
+          "TransactionId": "Ta36790ac991b5cd8581875523c068d5d",
+          "Amount": {
+            "Amount": "11.00",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Debit",
+          "Status": "Booked",
+          "BookingDateTime": "2023-01-08T00:00:00+00:00",
+          "ValueDateTime": "2023-01-08T00:00:00+00:00",
+          "BankTransactionCode": {
+            "Code": "IssuedCreditTransfers",
+            "SubCode": "Charges"
+          },
+          "ProprietaryBankTransactionCode": {
+            "Code": "PAY",
+            "Issuer": "LBG"
+          },
+          "Balance": {
+            "Amount": {
+              "Amount": "828.00",
+              "Currency": "GBP"
+            },
+            "CreditDebitIndicator": "Credit",
+            "Type": "InterimBooked"
+          },
+          "TransactionInformation": "DEB"
+        }
+      ],
+      "balances": [
+        {
+          "Amount": {
+            "Amount": "828.00",
+            "Currency": "GBP"
+          },
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked",
+          "DateTime": "2023-05-15T11:57:04Z"
+        }
+      ],
+      "beneficiaries": [
+        {
+          "Reference": "BEN REF",
+          "CreditorAccount": {
+            "SchemeName": "UK.OBIE.SortCodeAccountNumber",
+            "Identification": "010203123456789",
+            "Name": "BEN REF"
+          }
+        }
+      ],
+      "directDebits": [
+        {
+          "MandateIdentification": "dir deb identification",
+          "DirectDebitStatusCode": "Active",
+          "Name": "REASSURE",
+          "PreviousPaymentAmount": {
+            "Amount": "0.00",
+            "Currency": "GBP"
+          },
+          "Frequency": "UK.OBIE.NotKnown"
+        }
+      ],
+      "standingOrders": [
+        {
+          "Frequency": "IntrvlMnthDay:01:16",
+          "Reference": "STAND reference",
+          "FirstPaymentDateTime": "2023-07-16T00:00:00+00:00",
+          "FirstPaymentAmount": {
+            "Amount": "55.00",
+            "Currency": "GBP"
+          },
+          "NextPaymentDateTime": "2023-08-16T00:00:00+00:00",
+          "NextPaymentAmount": {
+            "Amount": "55.00",
+            "Currency": "GBP"
+          },
+          "FinalPaymentAmount": {
+            "Amount": "55.00",
+            "Currency": "GBP"
+          },
+          "StandingOrderStatusCode": "Active",
+          "CreditorAccount": {
+            "SchemeName": "UK.OBIE.SortCodeAccountNumber",
+            "Identification": "80053210344564",
+            "Name": "CredName"
+          }
+        }
+      ],
+      "scheduledPayments": [],
+      "offers": [],
+      "statements": [],
+      "parties": [
+        {
+          "PartyId": "123456789",
+          "PartyType": "Delegate",
+          "FullLegalName": "General Financial",
+          "LegalStructure": "UK.OBIE.Sole"
+        }
+      ]
+    }
+  ]
+}
+```
+</details>
+
+<details>
+<summary>Responses</summary>
+
+```shell
+HTTP/1.1 200
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Tue, 20 Jun 2023 10:15:11 GMT
+```
+```json
+{
+  "userName": "test",
+  "userId": "53592193-ce56-4737-9bea-c0f9488bbeca",
+  "party": {
+    "PartyId": null,
+    "PartyNumber": null,
+    "PartyType": null,
+    "Name": "0123456789",
+    "FullLegalName": null,
+    "LegalStructure": null,
+    "BeneficialOwnership": null,
+    "AccountRole": null,
+    "EmailAddress": null,
+    "Phone": null,
+    "Mobile": null,
+    "Relationships": null,
+    "Address": null
+  },
+  "accountDatas": [
+    {
+      "account": {
+        "AccountId": "509e2d5a-7967-479e-8851-6b845ca8cd44",
+        "Status": null,
+        "StatusUpdateDateTime": null,
+        "Currency": "GBP",
+        "AccountType": "Business",
+        "AccountSubType": "CurrentAccount",
+        "Description": null,
+        "Nickname": "NICKNAME13",
+        "OpeningDate": "2015-06-22T00:00:00.000Z",
+        "MaturityDate": null,
+        "SwitchStatus": null,
+        "Account": [
+          {
+            "SchemeName": "UK.OBIE.SortCodeAccountNumber",
+            "Identification": "01020312345678",
+            "Name": "General Financial",
+            "SecondaryIdentification": null
+          }
+        ],
+        "Servicer": null
+      },
+      "balances": [
+        {
+          "AccountId": "509e2d5a-7967-479e-8851-6b845ca8cd44",
+          "CreditDebitIndicator": "Credit",
+          "Type": "InterimBooked",
+          "DateTime": "2023-05-15T11:57:04.000Z",
+          "Amount": {
+            "Amount": "828.00",
+            "Currency": "GBP"
+          },
+          "CreditLine": null
+        }
+      ],
+      "product": null,
+      "party": {
+        "PartyId": "26437f67-5880-4b71-b164-45f148d00639",
+        "PartyNumber": null,
+        "PartyType": null,
+        "Name": "0123456789",
+        "FullLegalName": null,
+        "LegalStructure": null,
+        "BeneficialOwnership": null,
+        "AccountRole": null,
+        "EmailAddress": null,
+        "Phone": null,
+        "Mobile": null,
+        "Relationships": null,
+        "Address": null
+      },
+      "beneficiaries": [
+        {
+          "AccountId": "509e2d5a-7967-479e-8851-6b845ca8cd44",
+          "BeneficiaryId": "a0446877-9899-4ff2-98cc-88c05b7419e3",
+          "BeneficiaryType": null,
+          "Reference": "BEN REF",
+          "SupplementaryData": null,
+          "CreditorAgent": null,
+          "CreditorAccount": {
+            "SchemeName": "UK.OBIE.SortCodeAccountNumber",
+            "Identification": "010203123456789",
+            "Name": "BEN REF",
+            "SecondaryIdentification": null
+          }
+        }
+      ],
+      "directDebits": [
+        {
+          "AccountId": "509e2d5a-7967-479e-8851-6b845ca8cd44",
+          "DirectDebitId": "ab069652-dbd0-4004-b5f6-43e444165c1b",
+          "MandateIdentification": "dir deb identification",
+          "DirectDebitStatusCode": "Active",
+          "Name": "REASSURE",
+          "PreviousPaymentDateTime": null,
+          "Frequency": "UK.OBIE.NotKnown",
+          "PreviousPaymentAmount": {
+            "Amount": "0.00",
+            "Currency": "GBP"
+          }
+        }
+      ],
+      "standingOrders": [
+        {
+          "AccountId": "509e2d5a-7967-479e-8851-6b845ca8cd44",
+          "StandingOrderId": "012743d8-b91b-453d-841d-f287d922ecce",
+          "Frequency": "IntrvlMnthDay:01:16",
+          "Reference": "STAND reference",
+          "FirstPaymentDateTime": "2023-07-16T00:00:00.000Z",
+          "NextPaymentDateTime": "2023-08-16T00:00:00.000Z",
+          "LastPaymentDateTime": null,
+          "FinalPaymentDateTime": null,
+          "NumberOfPayments": null,
+          "StandingOrderStatusCode": "Active",
+          "FirstPaymentAmount": {
+            "Amount": "55.00",
+            "Currency": "GBP"
+          },
+          "NextPaymentAmount": {
+            "Amount": "55.00",
+            "Currency": "GBP"
+          },
+          "LastPaymentAmount": null,
+          "FinalPaymentAmount": {
+            "Amount": "55.00",
+            "Currency": "GBP"
+          },
+          "CreditorAgent": null,
+          "CreditorAccount": {
+            "SchemeName": "UK.OBIE.SortCodeAccountNumber",
+            "Identification": "80053210344564",
+            "Name": "CredName",
+            "SecondaryIdentification": null
+          },
+          "SupplementaryData": null
+        }
+      ],
+      "transactions": [
+        {
+          "AccountId": "509e2d5a-7967-479e-8851-6b845ca8cd44",
+          "TransactionId": "ba21cd5d-f06b-46fc-bd42-3d36ffc11d6e",
+          "TransactionReference": null,
+          "StatementReference": null,
+          "CreditDebitIndicator": "Debit",
+          "Status": "Booked",
+          "TransactionMutability": null,
+          "BookingDateTime": "2023-01-08T00:00:00.000Z",
+          "ValueDateTime": "2023-01-08T00:00:00.000Z",
+          "TransactionInformation": "DEB",
+          "AddressLine": null,
+          "Amount": {
+            "Amount": "11.00",
+            "Currency": "GBP"
+          },
+          "ChargeAmount": null,
+          "CurrencyExchange": null,
+          "BankTransactionCode": {
+            "Code": "IssuedCreditTransfers",
+            "SubCode": "Charges"
+          },
+          "ProprietaryBankTransactionCode": {
+            "Code": "PAY",
+            "Issuer": "LBG"
+          },
+          "Balance": {
+            "CreditDebitIndicator": "Credit",
+            "Type": "InterimBooked",
+            "Amount": {
+              "Amount": "828.00",
+              "Currency": "GBP"
+            }
+          },
+          "MerchantDetails": null,
+          "CreditorAgent": null,
+          "CreditorAccount": null,
+          "DebtorAgent": null,
+          "DebtorAccount": null,
+          "CardInstrument": null,
+          "SupplementaryData": null
+        }
+      ],
+      "statements": [],
+      "scheduledPayments": [],
+      "offers": []
+    }
+  ]
+}
+```
 **Errors**
 - The API will return 404 when the user have not created in the Identity Cloud platform previously and rejects the data creation for the user specified in the file
 ```shell
@@ -315,6 +596,7 @@ Date: Wed, 14 Jun 2023 15:29:56 GMT
   ]
 }
 ```
+</details>
 
 ## Extras
 To help with the process to push the user accounts data you can use the below shell script:
