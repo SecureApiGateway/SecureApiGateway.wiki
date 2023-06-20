@@ -4,7 +4,7 @@
 To support this method of authentication, Identity Cloud or AM needs to know which certificate authorities to trust for this purpose: 
 
 * Identity Cloud - the rest of this document focuses on configuring Identity Cloud to support tls_client_auth.
-* AM - see [Mutual TLS](https://backstage.forgerock.com/docs/am/7.3/oauth2-guide/client-auth-mtls.html) for further information on configuring AM for mutual TLS.
+* AM - see [Mutual TLS](https://backstage.forgerock.com/docs/am/7.3/oauth2-guide/client-auth-mtls.html) for further information on configuring AM for mutual TLS.****
 
 # Configuring Identity Cloud
 
@@ -41,7 +41,7 @@ This is done by setting the following environment variables within the initializ
 IDENTITY.GOOGLE_SECRET_STORE_NAME: ESV
 IDENTITY.GOOGLE_SECRET_STORE_OAUTH2_CA_CERTS_SECRET_NAME: esv-am-oauth2-ca-certs
 ```
-NOTE: the store name `ESV` is the name of the store used for ESVs in Identity Cloud; the secret name must match the name of the secret created in the previous step.
+**NOTE**: the store name `ESV` is the name of the store used for ESVs in Identity Cloud; the secret name must match the name of the secret created in the previous step.
 
 ## Run the initializer
 Once the initializer configuration has been updated, you can run the initializer to apply the configuration.
