@@ -1,6 +1,6 @@
 The Secure API Gateway (SAPI-G) is an Open Source project initiated by [ForgeRock](https://www.forgerock.com).
 
-SAPI-G builds upon the functionality of [ForgeRock Identity Gateway](https://www.forgerock.com/platform/identity-gateway) and the [ForgeRock Identity Platform](https://www.forgerock.com/identity-and-access-management-platform) to provide an Identity and Access Management solution to protect APIs.
+SAPI-G builds upon the functionality of [ForgeRock Identity Gateway](https://www.forgerock.com/platform/identity-gateway) and [ForgeRock Identity Cloud](https://www.forgerock.com/platform/identity-cloud) (or your own deployment of the Identity Platform using ForgeOps) to provide an Identity and Access Management solution to protect APIs.
 
 PSD2 regulation, and the Open Banking and Open Data initiatives around the world have driven the need to develop secure APIs. These APIs enable data owners to share this sensitive data with third parties in a secure way. Along with the development of these APIs, we have seen the emergence of 'Security Profiles' which are opinionated ways of applying existing specifications to achieve the high level of security needed. Such profiles have emerged to support UK, Brazil and KSA flavours of Open Banking. They have now been adopted by the OIDC under the name of FAPI. Over time, it is likely that these profiles will unite and the ecosystems will move to adopt the FAPI 2.0 security profile. 
 
