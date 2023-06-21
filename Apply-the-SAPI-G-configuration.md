@@ -3,36 +3,48 @@ Identity Cloud needs additional configuration in order for it to run SAPI-G. Thi
 You can apply this configuration as follows:
 
 1. Clone the [configuration tool repository](https://github.com/ForgeRock/fr-config-manager).
-1. Install the software on the local/build server via the [readme](https://github.com/ForgeRock/fr-config-manager#readme) instructions
-1. Create a .env file, a template is available [here](https://github.com/SecureApiGateway/fr-platform-config/blob/master/sapig-overlay/.env.sample).
-To generate the service account ID and Key do the following;
-    * Go to tenant settings in the top right corner
-    * Select Global Settings > Service Accounts > New Service Account
-    * Enter a suitable name and description (optional)
-    * Select ‘fr:am’ ‘fr:idm’ ‘fr:idc:esv:*’
-    * Click Save and copy the generated service account id to the SERVICE_ACCOUNT_ID and copy the private key to SERVICE_ACCOUNT_KEY
-* Pull the current configuration from Identity Cloud via `fr-config-pull all`
-* Add pulled configuration to the deployment specification repository or repository under a folder, for example, id-cloud-config
-* If using a repository 
-    * Commit the changes
-    * Create a new branch
-* Checkout the [fr-platform-config](https://github.com/SecureApiGateway/fr-platform-config) repository, ensuring the tag commit is for the version you want to deploy.
-* Run ./scripts/create-config-archive.sh  to produce a .tar.gz containing the configuration
-* Copy the .tar.gz to the deployment specification repository or folder, so that it is a sibling of the top level config items
-* Extract the config tar -xvf sapig-config-overlay-*.tar.gz 
-* Remove the tar 
-* Set the ESV_ environment variables in the .env file (these are required by the tool to push variables and secrets)
+2. Install the software on the local/build server via the [readme](https://github.com/ForgeRock/fr-config-manager#readme) instructions
+3. Create a .env file - you can use the template [here](https://github.com/SecureApiGateway/fr-platform-config/blob/master/sapig-overlay/.env.sample) to get started.
+4. Generate the service account ID and Key as follows:
+    * In the Identity Cloud admin UI, go to tenant settings in the top right corner.
+    * Select Global Settings > Service Accounts > New Service Account.
+    * Enter a suitable name and description (optional).
+    * Select the following scopes: `fr:am:*`, `fr:idm:*` and `fr:idc:esv:*`.
+    * Click Save.
+5. Update the .env file with the service account ID and Key:
+    * Copy the generated service account ID to the `SERVICE_ACCOUNT_ID` variable.
+    * Copy the private key to the `SERVICE_ACCOUNT_KEY` variable.
+6. Pull the current configuration from Identity Cloud via `fr-config-pull all`.
+7. Add the pulled configuration to the deployment specification repository or the repository under a folder, for example, id-cloud-config.
+    * If you're using a repository:
+        * Commit the changes.
+        * Create a new branch.
+8. Check out the [fr-platform-config](https://github.com/SecureApiGateway/fr-platform-config) repository, ensuring the tag commit is for the version you want to deploy.
+9. Run the `./scripts/create-config-archive.sh` script to produce a .tar.gz containing the configuration.
+10. Copy the .tar.gz to the deployment specification repository or folder, so that it is a sibling of the top level configuration items.
+11. Extract the configuration tar: `-xvf sapig-config-overlay-*.tar.gz` 
+12. Remove the tar.
+13. Set the ESV environment variables and secrets in the .env file (these are required by the tool to push variables and secrets). These are described in the tables at the end of this page.
+    * If you're using a repository:
+        * Commit the changes.
+        * Create a PR to merge to main/master.
+14. Use the fr-config-push tool to deploy the configuration:
+    * fr-config-push variables
+    * fr-config-push secrets
+    * fr-config-push restart
+    * fr-config-push secret-mappings
+    * fr-config-push oauth2-agents
+    * fr-config-push authz-policies
+    * fr-config-push all-static
 
 
-#### v1.0.0 ESVs {#v1-0-0-esvs}
+### v1.0.0 ESVs
 
-
-##### Variables {#variables}
-
+#### Variables
 
 <table>
   <tr>
-   <td><strong>Variable Name</strong>
+   <td><strong>ESV Variable Name</strong>
    </td>
    <td><strong>Environment Variable Name</strong>
    </td>
@@ -52,7 +64,7 @@ To generate the service account ID and Key do the following;
    </td>
    <td>baseurl of the custom domain where SAPI-G is running
    </td>
-   <td><a href="https://sapig.nightly.forgerock.financial/">https://sapig.domain</a>
+   <td><a href="https://sapig.domain/">https://sapig.domain</a>
    </td>
   </tr>
   <tr>
@@ -66,7 +78,7 @@ To generate the service account ID and Key do the following;
 <p>
 This is used in the oauth-oidc config as one of the aud values
    </td>
-   <td><a href="https://mtls.sapig.nightly.forgerock.financial/">https://mtls.sapig.domain</a> 
+   <td><a href="https://mtls.sapig.domain/">https://mtls.sapig.domain</a> 
    </td>
   </tr>
   <tr>
@@ -78,11 +90,9 @@ This is used in the oauth-oidc config as one of the aud values
    </td>
    <td>List of accepted origins for CORS
 <p>
-Currently we configure a list containing only the esv-baseurl value.
-<p>
-We're using a separate esv for this in order to allow the customer the flexibility to extend this.
+We currently configure a list containing only the esv-baseurl value but we use a separate ESV for this to allow it to be extended if required.
    </td>
-   <td><a href="https://sapig.nightly.forgerock.financial/">https://sapig.domain</a> (list with single element)
+   <td><a href="https://sapig.domain/">https://sapig.domain</a> (list with single element)
    </td>
   </tr>
   <tr>
@@ -113,14 +123,11 @@ This is used in the policy script when the script makes calls to the token endpo
   </tr>
 </table>
 
-
-
-##### Secrets {#secrets}
-
+#### Secrets
 
 <table>
   <tr>
-   <td><strong>Secret Name</strong>
+   <td><strong>ESV Secret Name</strong>
    </td>
    <td><strong>Environment Variable Name</strong>
    </td>
@@ -140,8 +147,7 @@ This is used in the policy script when the script makes calls to the token endpo
    </td>
    <td>The name of the ESV secret being used for the trusted certificate authority certificates (mutual TLS)
    </td>
-   <td> \
-
+   <td> 
    </td>
   </tr>
   <tr>
@@ -229,6 +235,34 @@ Value from: openig-secrets-env.IG_IDM_PASSWORD
    </td>
   </tr>
   <tr>
+   <td>esv-policy-admin-username
+   </td>
+   <td>ESV_POLICY_ADMIN_USERNAME_1
+   </td>
+   <td>Generic
+   </td>
+   <td>User for ROPC with policy-client OAuth2 client
+<p>
+Value is used to create the "Service Account user"
+   </td>
+   <td>service_account.policy
+   </td>
+  </tr>
+  <tr>
+   <td>esv-policy-admin-password
+   </td>
+   <td>ESV_POLICY_ADMIN_PASSWORD_1
+   </td>
+   <td>Generic
+   </td>
+   <td>ESV policy admin password for the account created above
+<p>
+Value is used to create the "Service Account user"
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
    <td>esv-policy-client-username
    </td>
    <td>ESV_POLICY_CLIENT_USERNAME_1
@@ -257,60 +291,17 @@ Value only exists in the ESV
    </td>
   </tr>
   <tr>
-   <td>esv-policy-admin-username
-   </td>
-   <td>ESV_POLICY_ADMIN_USERNAME_1
-   </td>
-   <td>Generic
-   </td>
-   <td>User for ROPC with policy-client OAuth2 client
-<p>
-Value is used to create the "Service Account user"
-   </td>
-   <td>service_account.policy
-   </td>
-  </tr>
-  <tr>
-   <td>esv-policy-admin-password
-   </td>
-   <td>ESV_POLICY_ADMIN_PASSWORD_1
-   </td>
-   <td>Generic
-   </td>
-   <td>Esv policy admin password for the account created above
-<p>
-Value is used to create the "Service Account user"
-   </td>
-   <td>
-   </td>
-  </tr>
-  <tr>
    <td>esv-rcs-jwks
    </td>
    <td>ESV_RCS_JWKS_1
    </td>
    <td>Generic
    </td>
-   <td>JWKS containing the signing key (public key info only) used by the RCS
+   <td>JWKS containing the signing key (public key info only) used by the RCS.
 <p>
-Identity Cloud validates that the RCS response JWTs have been signed by the above key
+Identity Cloud validates that the RCS response JWTs have been signed by the above key.
    </td>
    <td>{"keys":[{"e":"AQAB","kid":"rcs-jwt-signer","kty":"RSA","n":"lLZDQdmmGq6VspA8wemBlPSxDDDtm-HtZp3zXXvozPOIe1SgpL5yitbArmvr0VRrojWEe2ffzHzsJ21aD0hVnfh_905bVHwkM8bzPpYZ_KJUgx3gE63sGKQ-ublKKley8LV-1kiTurXmD_jLLBYZtIVCWZuMbTxUdE6kEjgS2guLlf4QiG151QUlxhMzNzmm3weOnWcLry-mDo_c2Kj8qAgXbgYAx-GcwpwBRMYCWxk5D2kFhJj2r_WdTwXAPfCB-F7gEJdKLKEp3vJQZiutoIusBemYOmohsKJ7L7Gkgxoho218WlhmrIrn2glmhWmsRPGmoM5ekyqxkmiDZcbQYQ","use":"sig"}]}
    </td>
   </tr>
 </table>
-
-
-
-
-* If using a repository 
-    * Commit the changes
-    * Create a PR to merge to main/master
-* Use the fr-config-push tool to deploy the configuration
-    * fr-config-push variables
-    * fr-config-push secrets
-    * fr-config-push restart
-    * fr-config-push secret-mappings
-    * fr-config-push oauth2-agents
-    * fr-config-push authz-policies
-    * fr-config-push all-static
