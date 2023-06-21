@@ -19,9 +19,9 @@ There are a number of different certificates that can be created (by uploading C
     * **OBSeal certificates**: The OBSeal certificate only identifies the Organisation initiating the payment.
     * **OB Signing certificates (legacy)**: The OB Signing certificate is issued to a specific Software Statement that belongs to an organisation in the Open Banking directory. This means it could be used to identify a specific application that is initiating the payment. Do not use this legacy certificate.
 
-See [Open Banking Directory Usage - eIDAS release (Production) - v1.9](https://openbanking.atlassian.net/wiki/spaces/DZ/pages/1322979574/Open+Banking+Directory+Usage+-+eIDAS+release+Production+-+v1.9) for further information.
-
-See [Keystore](Keystore) for further information on configuring the signing key and the transport key.
+See the following links for further information: 
+* [Open Banking Directory Usage - eIDAS release (Production) - v1.9](https://openbanking.atlassian.net/wiki/spaces/DZ/pages/1322979574/Open+Banking+Directory+Usage+-+eIDAS+release+Production+-+v1.9)
+* [Keystore](Keystore) for further information on configuring the signing key and the transport key.
 
 ## Non-Open Banking APIs
 These APIs and UIs need to be protected with a standard SSL certificate issued by a trusted provider. This allows HTTPS connections for all UIs and other endpoints. 
