@@ -109,7 +109,7 @@ tls.key
   <tr>
    <td>test-trusted-dir-keystore
    </td>
-   <td>Jave keystore containing a CA and JWT used for signing - see <a href="https://github.com/SecureApiGateway/SecureApiGateway/wiki/Keystore">KeyStore</a> for further information
+   <td>Jave keystore containing a CA and JWT used for signing - see <a href="https://github.com/SecureApiGateway/SecureApiGateway/wiki/Configuring-Trusted-Directories#creating-a-keystore">Creating a KeyStore</a> for further information
    </td>
    <td>test-trusted-dir-keystore.p12
    </td>
