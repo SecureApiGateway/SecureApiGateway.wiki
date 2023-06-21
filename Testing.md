@@ -20,6 +20,6 @@ Below are the details of a test user:
 * **Password**: 0penBanking!
 * **Valid DebtorAccount**: `{"SchemeName":"UK.OBIE.SortCodeAccountNumber","Identification":"01233243245676","Name":"psu4test"}`
 
-## VRP periodic limit Tests simulation
+## VRP Periodic Limit Tests
 
-See [VRP periodic limits test simulation](Vrp-periodic-limits-test-simulation)
+You can simulate payment breaches as outlined in [VRP periodic limits test simulation](Vrp-periodic-limits-test-simulation).
