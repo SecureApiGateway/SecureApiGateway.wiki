@@ -21,6 +21,8 @@ There are a number of different certificates that can be created (by uploading C
 
 See [Open Banking Directory Usage - eIDAS release (Production) - v1.9](https://openbanking.atlassian.net/wiki/spaces/DZ/pages/1322979574/Open+Banking+Directory+Usage+-+eIDAS+release+Production+-+v1.9) for further information.
 
+See [Keystore](Keystore) for further information on configuring the signing key and the transport key.
+
 ## Non-Open Banking APIs
 These APIs and UIs need to be protected with a standard SSL certificate issued by a trusted provider. This allows HTTPS connections for all UIs and other endpoints. 
 
