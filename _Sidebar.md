@@ -33,9 +33,9 @@
         * [Build Binary Images](Build-Binary-Images)
         * [Build Docker Images](Build-Docker-Images)
         * [Configure ForgeRock Identity Cloud](Configure-ForgeRock-Identity-Cloud)
-            * [Add support for tls_client_auth (mTLS Authentication)](Add-support-for-tls_client_auth-(mTLS-Authentication))
-            * [Apply the SAPI-G configuration](Apply-the-SAPI-G-configuration)
-            * [Add a custom domain](Add-a-custom-domain)
+            * [Add Support for tls_client_auth (mTLS Authentication)](Add-support-for-tls_client_auth-(mTLS-Authentication))
+            * [Apply the SAPI-G Configuration](Apply-the-SAPI-G-configuration)
+            * [Add a Custom Domain](Add-a-custom-domain)
         * [Configure ForgeRock Identity Platform](Configure-ForgeRock-Identity-Platform)
         * [Deploy the Docker Images](Deploy-the-Docker-images)
     * Old Deployment topics
