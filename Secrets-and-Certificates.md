@@ -43,7 +43,7 @@ Used on all Ingresses other than the mtls Ingress
    <td>ig-truststore-pem
    </td>
    <td>Contains Open Banking Root and Issuing certificates, allows IG to make connections to the Open Banking Directory hosted APIs<br>
-See <a href="Trustore">Truststore</a> for further information
+See <a href="https://github.com/SecureApiGateway/SecureApiGateway/wiki/Truststore">Truststore</a> for further information
    </td>
    <td>ig-truststore.pem
    </td>
@@ -83,7 +83,7 @@ tls.key
    </td>
    <td>
    </td>
-   <td>See Secret.yaml in <a href="#kustomize">Kustomize</a>
+   <td>See Secret.yaml in <a href="https://github.com/SecureApiGateway/SecureApiGateway/wiki/Deployment-Specification#kustomize">Kustomize</a>
    </td>
   </tr>
   <tr>
