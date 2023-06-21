@@ -7,7 +7,7 @@ Before continuing with this documentation, an ASPSP must follow the Open Banking
 
 The Signing key (OBSeal) is used to sign Open Banking API response messages. TPPs can then verify this signature to ensure that the message was created by the ASPSP. For more information, see the Open Banking API spec: [Message Signing](https://openbankinguk.github.io/read-write-api-site3/v3.1.10/profiles/read-write-data-api-profile.html#message-signing-2).
 
-### Prerequisite
+### Prerequisites
 
 You will need the following to configure the Signing Key:
 - OBSeal.pem - public key for the OBSeal
