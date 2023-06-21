@@ -15,7 +15,7 @@ The following steps are necessary in order to build the binaries associated with
 1. [Create the Kubernetes cluster](Create-the-Kubernetes-cluster) onto which the deployment will be made.
 2. [Build the binary images](Build-Binary-Images) and publish them to a repository.
 3. [Build the Docker images](Build-Docker-Images) containing those binaries and publish them to a repository. 
-4. [Configure ForgeRock Identity Cloud](Configure-ForgeRock-Identity-Cloud) or [Configure ForgeRock Identity Platform](Configure-ForgeRock-Identity-Platform) depending on which one you are using with SAPI-G. 
+4. [Configure ForgeRock Identity Cloud](Configure-ForgeRock-Identity-Cloud) (or [Configure ForgeRock Identity Platform](Configure-ForgeRock-Identity-Platform) if you are using your own deployment). 
 5. [Deploy the Docker images](Deploy-the-Docker-images) into the Kubernetes cluster. This step includes creating a deployment repository that contains the configuration specific to your deployment.
 
 
