@@ -1,10 +1,7 @@
 # Overview
 `tls_client_auth` is one of the FAPI compliant OAuth 2.0 client authentication methods.
 
-To support this method of authentication, Identity Cloud or AM needs to know which certificate authorities to trust for this purpose: 
-
-* Identity Cloud - the rest of this document focuses on configuring Identity Cloud to support tls_client_auth.
-* AM - see [Mutual TLS](https://backstage.forgerock.com/docs/am/7.3/oauth2-guide/client-auth-mtls.html) for further information on configuring AM for mutual TLS.
+To support this method of authentication, Identity Cloud needs to know which certificate authorities to trust for this purpose. 
 
 # Configuring Identity Cloud
 
