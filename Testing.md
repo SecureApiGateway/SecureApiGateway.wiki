@@ -4,12 +4,12 @@ The toolkit provides support for certificates that have been issued by the Open 
 See [Using the test CA](https://github.com/SecureApiGateway/SecureApiGateway/wiki/Using-the-test-CA) for details on how to use the test CA.
 
 ## Open Banking Flows
-A Postman collection is provided for end-to-end testing of the following Open Banking flows:
+A Postman collection is provided for end-to-end testing of Open Banking flows, including:
 - OIDC dynamic client registration
 - Account access
 - Domestic payment
 
-Two versions of the collection are provided: one is for use with certificates issued by the OBIE and one is for use with certificates issued by the internal test CA.
+You can find the Postman collection here:
 
 ## PSU (End User) Test Data
 In order to authorise consents, a TPP needs to be able to login as a PSU (End User).
