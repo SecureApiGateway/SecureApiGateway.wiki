@@ -1,5 +1,5 @@
 ## Open Banking Certificates
-The toolkit provides support for certificates that have been issued by the Open Banking Implementation Entity (OBIE) as well as certificates issued by the internal test CA, which doesn't have any external dependencies. See [Certificates and Trusted CA Certificates](https://github.com/SecureApiGateway/SecureApiGateway/wiki/Certificates-and-Trusted-CA-Certificates) for further information on Open Banking certificates.
+SAPI-G provides support for certificates that have been issued by the Open Banking Implementation Entity (OBIE) as well as certificates issued by the internal test CA, which doesn't have any external dependencies. See [Certificates and Trusted CA Certificates](https://github.com/SecureApiGateway/SecureApiGateway/wiki/Certificates-and-Trusted-CA-Certificates) for further information on Open Banking certificates.
 
 See [Using the test CA](https://github.com/SecureApiGateway/SecureApiGateway/wiki/Using-the-test-CA) for details on how to use the test CA.
 
@@ -9,17 +9,16 @@ A Postman collection is provided for end-to-end testing of Open Banking flows, i
 - Account access
 - Domestic payment
 
-You can find the Postman collection here:
+You can find the Postman collection here: [https://postman.ob-sandbox-v1.forgerock.financial](https://postman.ob-sandbox-v1.forgerock.financial/)
 
 ## PSU (End User) Test Data
-In order to authorise consents, a TPP needs to be able to login as a PSU (End User).
+In order to authorise consents, a TPP needs to be able to log in as a PSU (End User).
+
 Below are the details of a test user:
 
-Username: psu4test
-
-Password: 0penBanking!
-
-Valid DebtorAccount: `{"SchemeName":"UK.OBIE.SortCodeAccountNumber","Identification":"01233243245676","Name":"psu4test"}`
+* **Username**: psu4test
+* **Password**: 0penBanking!
+* **Valid DebtorAccount**: `{"SchemeName":"UK.OBIE.SortCodeAccountNumber","Identification":"01233243245676","Name":"psu4test"}`
 
 ## VRP periodic limit Tests simulation
 
