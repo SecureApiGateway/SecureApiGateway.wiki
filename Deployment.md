@@ -18,7 +18,6 @@ The following steps are necessary in order to build the binaries associated with
 4. [Configure ForgeRock Identity Cloud](Configure-ForgeRock-Identity-Cloud). 
 5. [Deploy the Docker images](Deploy-the-Docker-images) into the Kubernetes cluster. This step includes creating a deployment repository that contains the configuration specific to your deployment.
 
-Each of these steps will be covered in more detail in this wiki.
 
 ### Prerequisite Skills and Knowledge
 The deployment of SAPI-G is a non-trivial exercise. In order to follow this guide, you should have experience with Kubernetes deployments and the skills to deploy software in a containerized environment. As such, you should be familiar with the following technologies:
@@ -29,7 +28,7 @@ The deployment of SAPI-G is a non-trivial exercise. In order to follow this guid
 * Kustomize 
 * Kubernetes 
 
-Additionally, it is necessary to have a working knowledge of the following:
+Additionally, you should have a working knowledge of the following:
 * DNS
 * Certificates
 * Secret Management 
