@@ -43,7 +43,7 @@ Used on all Ingresses other than the mtls Ingress
    <td>ig-truststore-pem
    </td>
    <td>Contains Open Banking Root and Issuing certificates, allows IG to make connections to the Open Banking Directory hosted APIs<br>
-See [Trustore](Truststore) for further information
+See <a href="Trustore">Truststore</a> for further information
    </td>
    <td>ig-truststore.pem
    </td>
