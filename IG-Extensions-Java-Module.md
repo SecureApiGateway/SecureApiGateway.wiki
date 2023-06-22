@@ -394,7 +394,7 @@ Spec for JWK.x5c field: https://www.rfc-editor.org/rfc/rfc7517#section-4.7
 ##### "validKeyUse": string, optional
 Tests the `JWK.use` field of a matching JWK to see if the use is correct for a transport cert.
 
-Note: For Open Banking, the use will be `tls`. This is a custom Open Banking use value; it does not form part of the JWK spec.
+> **NOTE**: For Open Banking, the use will be `tls`. This is a custom Open Banking use value; it does not form part of the JWK spec.
 
 Defaults to null, which skips validating the use.
 
