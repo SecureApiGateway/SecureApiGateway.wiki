@@ -1,6 +1,6 @@
 In the article [Dynamic Client Registration](Dynamic-Client-Registration), we looked at the role a Trusted Directory plays in a high value, high security protected API ecosystem such as that of Open Banking. In this article, we will look at the built in Trusted Directory that comes with SAPI-G and how it can be used to allow low friction, low security access to protected APIs. This can be extremely useful in certain situations, such as when developing a system, providing demo systems or encouraging developers to explore APIs before signing up with the ecosystem's real Trusted Directory.
 
-**NOTE**: The Secure API Gateway's Trusted Directory is not intended for use in production systems or in systems where access to the APIs must be restricted to a trusted ecosystem.
+> **NOTE**: The Secure API Gateway's Trusted Directory is not intended for use in production systems or in systems where access to the APIs must be restricted to a trusted ecosystem.
 
 ## How does a typical Trusted Directory work?
 
@@ -22,3 +22,5 @@ SAPI-G's Trusted Directory works in a convenient but insecure way because it is 
 3. Obtain a SSA signed by SAPI-G. This is done by passing the JSON body of the Software Statement you wish to have signed, along with the JWKS issued by SAPI-G in step 1. 
 
 It should be noted that the Software Statements provided to SAPI-G in step 3 are not stored. It is not possible to retrieve the Software Statement or SSA. SAPI-G simply builds an SSA using the provided Software Statement data and signs it with the provided JWKS signing key. 
+
+See [Trusted Directories](Trusted-Directories) for further information.
