@@ -3,7 +3,7 @@ SAPI-G can be deployed in any cloud environment or local environment. However, t
 ## What will the cluster look like?
 ![l2PBaGkif_JmBqxoVDmwVx6biy6ZDTzgJuc0rg1j8hGbT3O_ask2F4rY-5Bt7J7Ci9WKtPRkdRIEikl223a_j0WQdJXtY_6U4gqTOe1OrbUpIfPbeQQkAhY7Lrmo](https://github.com/SecureApiGateway/SecureApiGateway/assets/33862261/4d610695-5927-4e72-a8e4-de72aeb81325)
 
-**NOTE**: The configmap and secrets are attached to various pods but would make the chart unreadable if the connections were on display.
+> **NOTE**: The configmap and secrets are attached to various pods but would make the chart unreadable if the connections were on display.
 
 ## Recommendations
 
