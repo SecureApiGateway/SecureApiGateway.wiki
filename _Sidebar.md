@@ -47,7 +47,7 @@
                 * [Trusted Directories](Trusted-Directories)
                 * [Truststore](Truststore)
             * [Cluster Deployment](Cluster-Deployment)
-            * [Third Party Deployment](Third-Party-Deployment)
+            * [Third-Party Deployment](Third-Party-Deployment)
             * [Secure API Gateway Helpers Deployment](Secure-API-Gateway-Helpers-Deployment)
             * [Secure API Gateway Deployment](Secure-API-Gateway-Deployment)
     * Old Deployment topics
