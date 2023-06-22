@@ -30,7 +30,7 @@ This is required if you want to allow API clients to use the `tls_client_auth` O
 
 > **NOTE**: No additional configuration is required to support the `private_key_jwt` token endpoint authentication method; this is supported by default.
 
-Steps to achieve this are documented here: [Configuring Identity Cloud to support tls_client_auth](Configure-Identity-Cloud-to-support-tls_client_auth-(mTLS-authentication))
+Steps to achieve this are documented here: [Add Support for tls_client_auth (mTLS Authentication)](Add-support-for-tls_client_auth-(mTLS-Authentication))
 
 ## Configuring the Test Trusted Directory
 The Test Trusted Directory is supported out of the box. Secrets need to be provided to IG to allow it to act as a Trusted Directory.
