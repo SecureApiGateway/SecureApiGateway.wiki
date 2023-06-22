@@ -8,4 +8,4 @@ helm repo add forgerock-helm https://maven.forgerock.org/artifactory/forgerock-h
 helm repo update
 ```
 
-**NOTE**: You must have a valid ForgeRock [subscription](https://backstage.forgerock.com/knowledge/kb/article/a57648047#XAYQfS) to obtain the `backstage_username` and `backstage_password` values.
+> **NOTE**: You must have a valid ForgeRock [subscription](https://backstage.forgerock.com/knowledge/kb/article/a57648047#XAYQfS) to obtain the `backstage_username` and `backstage_password` values.
