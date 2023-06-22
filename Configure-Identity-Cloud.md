@@ -1,1 +1,0 @@
-The configuration for the Identity Cloud is stored in the [fr-platform-config](https://github.com/SecureApiGateway/fr-platform-config) repository.
