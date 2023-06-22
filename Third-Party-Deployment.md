@@ -2,7 +2,7 @@ Unlike the [Cluster Deployment](Cluster-Deployment), each version of SAPI-G need
 
 ForgeRock have provided an umbrella chart so that these third-party components can easily be installed via Helm. The chart and readme for this can be found [here](https://github.com/SecureApiGateway/secure-api-gateway-releases/tree/master/third-party). 
 
-**NOTE**: The [artifacts](Artifacts) repository or files must be set up before proceeding with this step. 
+> **NOTE**: The [artifacts](Artifacts) repository or files must be set up before proceeding with this step. 
 
 To install the third-party charts for SAPI-G, run the following command:
 
@@ -19,4 +19,4 @@ Where the options are:
  REPOFORDEPLOYMENT | Location of the deployment `values.yaml` file containing the deployment overrides | ../secure-api-gateway-overrides/v1 
 
 
-**NOTE**: The `DEPLOYMENTNAME` will be prefixed onto the Charts name, and therefore cannot exceed the recommended 67 characters in length. For example, if the `DEPLOYMENTNAME` is secure-api-gateway-v1, the MongoDB deployment name will be `secure-api-gateway-v1-mongodb`.
+> **NOTE**: The `DEPLOYMENTNAME` will be prefixed onto the Charts name, and therefore cannot exceed the recommended 67 characters in length. For example, if the `DEPLOYMENTNAME` is secure-api-gateway-v1, the MongoDB deployment name will be `secure-api-gateway-v1-mongodb`.
