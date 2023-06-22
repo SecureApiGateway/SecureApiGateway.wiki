@@ -50,7 +50,6 @@
             * [Third Party Deployment](Third-Party-Deployment)
     * Old Deployment topics
         * [Identity Gateway (IG)](Identity-Gateway)
-            * [Configure IG](Configure-IG)
         * [Remote Consent Service (RCS)](Remote-Consent-Service-(RCS))
         * [Resource Server (RS)](Resource-Server-(RS))
     * [How to create test facility bank users with supplied data](How-to-create-test-facility-bank-users-and-data)
