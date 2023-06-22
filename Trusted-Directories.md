@@ -18,7 +18,7 @@ This directory can issue certificates to TPPs for transport and signing purposes
 ### Configuring IG
 This configuration is required to allow IG to make connections to the Trusted Directory. An example use case is to validate that a JWT was signed by the directory by retrieving the JWKS from a directory endpoint.
 
-Each trusted directory must have its CA certificate chain installed into the IG truststore; see [Configuring the IG truststore](Configure-IG#configure-the-truststore) for steps to achieve this.
+Each trusted directory must have its CA certificate chain installed into the IG truststore; see [Truststore](Truststore) for steps to achieve this.
 
 For the Test Trusted Directory, IG will connect to itself via its Fully Qualified Domain Name. This means that IG must be able to trust the certificate that is used to terminate TLS. If you are using a self-signed certificate for this purpose, you will also need to add this to the IG truststore.
 
