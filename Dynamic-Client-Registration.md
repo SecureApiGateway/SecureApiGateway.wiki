@@ -78,11 +78,11 @@ SAPI-G requires that:
 - The Software Statement Assertion has been signed by a Trusted Directory, which is trusted by SAPI-G (see Note 1 below).
 - The jwks_uri claim must be present in the software statement. It must point to the JWKS that was created by the Trusted Directory to hold the public keys associated with the Software Statement (see Note 2 below).
 
-**NOTE 1**: SAPI-G must be configured for each Trusted Directory. It must be able to:
-  - Trust the certificates used to create the HTTPS connection with any JWKS hosted by the Trusted Directory.
-  - Validate the SSAs issued by the Trusted Directory against a pre-configured JWKS holding public certificates that can validate the Trusted Directory's signing keys.  
+> **NOTE 1**: SAPI-G must be configured for each Trusted Directory. It must be able to:
+>  - Trust the certificates used to create the HTTPS connection with any JWKS hosted by the Trusted Directory.
+>  - Validate the SSAs issued by the Trusted Directory against a pre-configured JWKS holding public certificates that can validate the Trusted Directory's signing keys.  
 
-**NOTE 2**: Open Banking issued SSAs don't contain a jwks_uri claim. Instead, they contain a claim called `software_jwks_endpoint`. The field of the SSA that SAPI-G will use to obtain the URL of the JWKS can be configured to handle such situations. 
+> **NOTE 2**: Open Banking issued SSAs don't contain a jwks_uri claim. Instead, they contain a claim called `software_jwks_endpoint`. The field of the SSA that SAPI-G will use to obtain the URL of the JWKS can be configured to handle such situations. 
 
 
 ### Validation of the request
