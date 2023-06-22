@@ -1,6 +1,6 @@
 This page is kept up to date with information about the functionality offered by the Secure API Gateway (SAPI-G). v1.0.0 of SAPI-G has been released but development is ongoing. As more functionality and routes are implemented, this page will be updated to reflect that. 
 
-**NOTE:** The tags can be found on the repositories and indicate only the functionality provided by the code associated with that tag. For pre-release tags, the tags do not tally with the versions found in the Java Pom files because the team used SNAPSHOT project versions during development. For example, checking out and building the Alpha1 version of the secure-api-gateway-ob-uk-rs project will produce a 1.1.1-SNAPSHOT jar file. 
+> ****NOTE**:** The tags can be found on the repositories and indicate only the functionality provided by the code associated with that tag. For pre-release tags, the tags do not tally with the versions found in the Java Pom files because the team used SNAPSHOT project versions during development. For example, checking out and building the Alpha1 version of the secure-api-gateway-ob-uk-rs project will produce a 1.1.1-SNAPSHOT jar file. 
 
 ## How Status is reported 
 
