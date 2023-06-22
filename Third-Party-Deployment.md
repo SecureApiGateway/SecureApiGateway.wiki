@@ -11,51 +11,12 @@ Helm upgrade [DEPLOYMENTNAME] forgerock-helm/third-party --version [PACKAGE_VERS
 ```
 
 Where the options are:
-
-<table>
-  <tr>
-   <td>
-
-<strong>Key</strong>
-   </td>
-   <td><strong>Description</strong>
-   </td>
-   <td><strong>Example</strong>
-   </td>
-  </tr>
-  <tr>
-   <td>DEPLOYMENTNAME
-   </td>
-   <td>Helm name for the deployment, must be unique
-   </td>
-   <td>secure-api-gateway-helpers-v1
-   </td>
-  </tr>
-  <tr>
-   <td>PACKAGE_VERSION
-   </td>
-   <td>Version of the Charts to install
-   </td>
-   <td>1.0.0
-   </td>
-  </tr>
-  <tr>
-   <td>NAMESPACE
-   </td>
-   <td>Namespace to deploy to
-   </td>
-   <td>v1
-   </td>
-  </tr>
-  <tr>
-   <td>REPOFORDEPLOYMENT
-   </td>
-   <td>Location of the deployment `values.yaml` file containing the deployment overrides
-   </td>
-   <td>../secure-api-gateway-overrides/v1
-   </td>
-  </tr>
-</table>
+ Key               | Description                                                                     | Example                            
+-------------------|---------------------------------------------------------------------------------|------------------------------------
+ DEPLOYMENTNAME    | Helm name for the deployment, must be unique                                    | secure-api-gateway-helpers-v1      
+ PACKAGE_VERSION   | Version of the Charts to install                                                | 1.0.0                              
+ NAMESPACE         | Namespace to deploy to                                                          | v1                                 
+ REPOFORDEPLOYMENT | Location of the deployment `values.yaml` file containing the deployment overrides | ../secure-api-gateway-overrides/v1 
 
 
 **NOTE**: The `DEPLOYMENTNAME` will be prefixed onto the Charts name, and therefore cannot exceed the recommended 67 characters in length. For example, if the `DEPLOYMENTNAME` is secure-api-gateway-v1, the MongoDB deployment name will be `secure-api-gateway-v1-mongodb`.
