@@ -1,6 +1,6 @@
 [ForgeRock Identity Platform](https://www.forgerock.com/identity-and-access-management-platform) provides Identity and Access Management services to SAPI-G that enables it to support the UK Open Banking Security Profile.
 
-**NOTE**: This guide assumes you have already deployed the Identity Platform using [ForgeOps](https://backstage.forgerock.com/docs/forgeops/7.3/index.html). 
+> **NOTE**: This guide assumes you have already deployed the Identity Platform using [ForgeOps](https://backstage.forgerock.com/docs/forgeops/7.3/index.html). 
 
 In order to configure Identity Platform for use with SAPI-G, you need to: 
 * Add support for tls_client_auth (mTLS Authentication)
