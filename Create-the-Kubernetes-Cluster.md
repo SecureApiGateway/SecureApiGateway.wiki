@@ -33,49 +33,11 @@ These values are only a suggestion for the specification of the cluster to deplo
     * Create a new Zone with the domain that will be used to access SAPI-G
     * Create a record set for the following:
 
-<table>
-  <tr>
-   <td>
-<strong>Name</strong>
-   </td>
-   <td><strong>Type</strong>
-   </td>
-   <td><strong>TTL</strong>
-   </td>
-   <td><strong>Routing</strong>
-   </td>
-  </tr>
-  <tr>
-   <td>iam
-   </td>
-   <td>CNAME
-   </td>
-   <td>300
-   </td>
-   <td>URL of Identity Cloud
-   </td>
-  </tr>
-  <tr>
-   <td>sapig
-   </td>
-   <td>A
-   </td>
-   <td>300
-   </td>
-   <td>Static IP Created Above 
-   </td>
-  </tr>
-  <tr>
-   <td>mtls.sapig
-   </td>
-   <td>A
-   </td>
-   <td>300
-   </td>
-   <td>Static IP Created Above 
-   </td>
-  </tr>
-</table>
+ Name       | Type  | TTL | Routing                  
+------------|-------|-----|--------------------------
+ iam        | CNAME | 300 | URL of Identity Cloud    
+ sapig      | A     | 300 | Static IP Created Above  
+ mtls.sapig | A     | 300 | Static IP Created Above  
 
 
 ### Cluster
