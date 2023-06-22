@@ -60,10 +60,3 @@
     * [Troubleshooting](Troubleshooting)
     * [Contribute](Contribute)
 
-* Project Management
-    * [ForgeRock Project Implementation Plan](Project-Implementation-Plan)
-    * [Developers guideline](Developers-guideline)
-    * [Code Naming Conventions](code-naming-conventions)
-    * [Links](Links)
-    * [Report an Issue](Report-an-issue)
-    * [Demo: How to](Demo)
