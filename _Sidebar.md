@@ -48,8 +48,9 @@
                 * [Truststore](Truststore)
             * [Cluster Deployment](Cluster-Deployment)
             * [Third Party Deployment](Third-Party-Deployment)
+            * [Secure API Gateway Helpers Deployment](Secure-API-Gateway-Helpers-Deployment)
+            * [Secure API Gateway Deployment](Secure-API-Gateway-Deployment)
     * Old Deployment topics
-        * [Identity Gateway (IG)](Identity-Gateway)
         * [Remote Consent Service (RCS)](Remote-Consent-Service-(RCS))
         * [Resource Server (RS)](Resource-Server-(RS))
     * [How to create test facility bank users with supplied data](How-to-create-test-facility-bank-users-and-data)
