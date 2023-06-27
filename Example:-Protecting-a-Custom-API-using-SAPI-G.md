@@ -1,13 +1,12 @@
-## How to secure a custom API using the Secure API Gateway:
+## Introduction
 
-For a clearer picture of `'how to secure a custom API'` using the `Secure API Gateway`, we will rely on an `"Age verification API"` to serve as an example. 
+For a clearer picture of how you can secure a custom API using SAPI-G, we will use the Age Verification API as an example. 
 
-This type of `API` is an eloquent type of `API` for verifying the `identity` of an individual or business, widely known in the industry as "a quick and easy way to `validate` `credentials` or `identity proofs` on `real-time API platforms`". It basically performs several `checks` for both the `identity` and the `age` of the subject. 
+This type of API verifies the identity of an individual and is widely known in the industry as "a quick and easy way to validate credentials or identity proofs on real-time API platforms". It basically performs several checks on both the identity and age of the user.
 
-The step by step process involves:
+## Route
 
-* creating a new route in the [secure-api-gateway-ob-uk](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/tree/3921c74b1846b73e46d8c21b7123979ad34adc4c/config/7.1.0/securebanking/ig/routes/routes-service) repository 
-* using the `template/generic layout` for an `IG` `route` which is the following:
+You can achieve this by creating a new route in the [secure-api-gateway-ob-uk](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/tree/3921c74b1846b73e46d8c21b7123979ad34adc4c/config/7.1.0/securebanking/ig/routes/routes-service) repository. The route should use the standard layout for an IG route, for example:
 
 ```json
 {
