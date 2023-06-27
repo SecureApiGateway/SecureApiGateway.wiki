@@ -30,6 +30,7 @@
             * [IG Extensions Java Module](IG-Extensions-Java-Module)
             * [Test Certificate Authority](Test-Certificate-Authority)
     * [Protect Custom APIs using SAPI-G](Protect-Custom-APIs-using-SAPI-G)
+        * [Secure a Custom API using SAPI G](Secure-a-Custom-API-using-SAPI-G)
         * [Add New Routes](Add-New-Routes) 
     * [Deployment](Deployment)
         * [Create the Kubernetes Cluster](Create-the-Kubernetes-Cluster)
