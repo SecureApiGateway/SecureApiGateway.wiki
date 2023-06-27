@@ -31,7 +31,7 @@
             * [Test Certificate Authority](Test-Certificate-Authority)
     * [Protect Custom APIs using SAPI-G](Protect-Custom-APIs-using-SAPI-G)
         * [Add New Routes](Add-New-Routes) 
-        * [Example - Protecting a Custom API using SAPI-G](Example:-Protecting-a-Custom-API-using-SAPI-G)
+        * [Example - Protecting a Custom API using SAPI-G](Example---Protecting-a-Custom-API-using-SAPI-G)
     * [Deployment](Deployment)
         * [Create the Kubernetes Cluster](Create-the-Kubernetes-Cluster)
         * [Build Binary Images](Build-Binary-Images)
