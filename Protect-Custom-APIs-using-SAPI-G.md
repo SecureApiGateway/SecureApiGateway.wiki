@@ -43,4 +43,4 @@ It processes HTTP requests and responses by passing them through user-defined ch
 ## Next steps
 Refer to the following pages for further information:
 * [Add New Routes](Add-New-Routes)
-* [Example: Protecting a Custom API using SAPI-G](Example:-Protecting-a-Custom-API-using-SAPI-G)
+* [Example - Protecting a Custom API using SAPI-G](Example---Protecting-a-Custom-API-using-SAPI-G)
