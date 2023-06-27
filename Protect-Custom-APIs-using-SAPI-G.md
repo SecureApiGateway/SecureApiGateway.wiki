@@ -29,7 +29,7 @@ It processes HTTP requests and responses by passing them through user-defined ch
 
 * Routes are configuration files used to manage requests. They are flat files in JSON format. 
 * Every route consists of a chain of filters, including one that dispatches a request and context to an ordered list of filters, and then one that passes the request to a handler.
-* The SAPI-G routes are a mix of Out Of The Box (OOTB) and scriptable [filters](https://backstage.forgerock.com/docs/ig/2023.4/reference/Filters.html#ScriptableFilter) and [handlers](https://backstage.forgerock.com/docs/ig/2023.4/reference/Handlers.html).
+* The SAPI-G routes utilise a mix of Out Of The Box (OOTB) and scriptable [filters](https://backstage.forgerock.com/docs/ig/2023.4/reference/Filters.html#ScriptableFilter) and [handlers](https://backstage.forgerock.com/docs/ig/2023.4/reference/Handlers.html).
 * The filters and handlers provide access to both the requests and responses for each step in the chain, and also make it possible to alter them and collect contextual information.
 * Each route must call a handler to process requests and produce responses to requests.
 * When a route has a condition, it can only handle requests that meet that condition. If there is no condition, the route can handle any requests.
@@ -42,5 +42,5 @@ It processes HTTP requests and responses by passing them through user-defined ch
 
 ## Next steps
 Refer to the following pages for further information:
-* [Secure a Custom API using SAPI G](Secure-a-Custom-API-using-SAPI-G)
+* [Secure a Custom API using SAPI-G](Secure-a-Custom-API-using-SAPI-G)
 * [Add New Routes](https://github.com/Add-New-Routes)
