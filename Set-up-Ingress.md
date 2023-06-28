@@ -68,8 +68,8 @@ Template variables:
 | ASPSP_OBWAC_SECRET | Name of k8s secret containing the ASPSP OBWac Certificate and Private Key | The OBWac must contain a Subject Alternative Name entry which matches the MTLS_FQDN |
 | IG_SVC | Name of k8s service for IG component |  |
 | IG_SVC_PORT | Port that IG_SVC is listening on |  |
-| AM_TOKEN_ENDPOINT_PATH | Path to the OAuth 2 token endpoint route of the Secure API Gateway  | Must match the [54 - Open Banking OAuth 2.0 Token Endpoint](IG-Routes#54---open-banking-oauth-20-token-endpoint) IG Route <br/>Example: `/am/oauth2/realms/root/realms/alpha/access_token` |
-| AM_REGISTER_PATH | Path to the OAuth 2 register endpoint route of the Secure API Gateway  | Must match the [03 - Open Banking DCR - Dynamic Client Registration](IG-Routes#03---open-banking-dcr---dynamic-client-registration) IG Route <br/>Example: `/am/oauth2/realms/root/realms/alpha/register` |
+| AM_TOKEN_ENDPOINT_PATH | Path to the OAuth 2 token endpoint route of the Secure API Gateway  | Must match the [54 - Open Banking OAuth 2.0 Token Endpoint](Token-Endpoint-Routes#54---open-banking-oauth-20-token-endpoint) IG Route <br/>Example: `/am/oauth2/realms/root/realms/alpha/access_token` |
+| AM_REGISTER_PATH | Path to the OAuth 2 register endpoint route of the Secure API Gateway  | Must match the [03 - Open Banking DCR - Dynamic Client Registration](Dynamic-Client-Registration-Routes#03---open-banking-dcr---dynamic-client-registration) IG Route <br/>Example: `/am/oauth2/realms/root/realms/alpha/register` |
 | RS_PATH | Path to the RS (Resource Server) route of the Secure API Gateway | There are many IG Routes that call the resource server, by default they all have an /rs/ prefix. <br/> Example: `/rs/` |
 
 ## Customer Ingress
@@ -137,6 +137,6 @@ Template variables:
 | IG_SVC | Name of k8s service for IG component |  |
 | IG_SVC_PORT | Port that IG_SVC is listening on |  |
 | AM_PATH | Path to the access management route of the Secure API Gateway  | Must match all IG Routes for access management.<br/>Example: `/am/` |
-| RCS_API_PATH | Path to the RCS API route of the Secure API Gateway  | Must match the IG Route for the RCS API: [83 - RCS API](IG-Routes#83---rcs-api)Example: `/rcs/api` |
-| RCS_UI_PATH | Path RCS UI route of the Secure API Gateway  | Must match the IG Routes for RCS UI: [81 - RCS UI](IG-Routes#81---rcs-ui), [82 - RCS UI](IG-Routes#82---rcs-ui-assets)<br/>Example: `/rcs/ui` |
+| RCS_API_PATH | Path to the RCS API route of the Secure API Gateway  | Must match the IG Route for the RCS API: [83 - RCS API](RCS-Routes#83---RCS-API-Access) </br>Example: `/rcs/api` |
+| RCS_UI_PATH | Path RCS UI route of the Secure API Gateway  | Must match the IG Routes for the RCS UI: [81 - RCS UI](RCS-Routes#81---rcs-ui-access) and [82 - RCS UI](RCS-Routes#82---rcs-ui-access-assets)<br/>Example: `/rcs/ui` |
 | JWKS_PROXY_PATH | Path to the JWKS Proxy route of the Secure API Gateway  | Example: `/jwksproxy` |
