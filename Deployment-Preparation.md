@@ -4,6 +4,8 @@ It is possible to have multiple instances of SAPI-G, however, you would need to 
 
 You must complete the following preparation steps before proceeding with the actual deployment:
 * [Artifacts](Artifacts)
+* [Remote Consent Service (RCS)](Remote-Consent-Service-(RCS))
+* [Resource Server](Resource-Server-(RS))
 * [Deployment Specification](Deployment-Specification)
 * [Secrets and Certificates](Secrets-and-Certificates)
 * [Keystore](Keystore)
