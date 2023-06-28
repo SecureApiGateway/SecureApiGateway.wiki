@@ -1,8 +1,8 @@
 In this article we are going to address the following questions:
-- [What is FAPI?](What-is-FAPI?)
-- [How does FAPI relate to various PSD2 and Open Banking initiatives?](How-does-FAPI-relate-to-various-PSD2-and-Open-Banking-initiatives?)
-- [What is FAPI conformance?](What-is-FAPI-conformance?)
-- [How does SAPI-G use and enforce FAPI?](How-does-SAPI-G-use-and-enforce-FAPI?)
+- [What is FAPI?](#What-is-FAPI?)
+- [How does FAPI relate to various PSD2 and Open Banking initiatives?](#How-does-FAPI-relate-to-various-PSD2-and-Open-Banking-initiatives?)
+- [What is FAPI conformance?](#What-is-FAPI-conformance?)
+- [How does SAPI-G use and enforce FAPI?](#How-does-SAPI-G-use-and-enforce-FAPI?)
 
 ## What is FAPI?
 FAPI has an air of mystique around it because it is often talked about in the same way as a standard or a protocol. "Supports FAPI", for example. However, FAPI is not a standard, nor is it a protocol. 
