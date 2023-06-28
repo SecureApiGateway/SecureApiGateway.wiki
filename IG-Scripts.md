@@ -2,8 +2,6 @@ The prebuilt ScriptableFilters and ScriptableHandlers for IG are located in the 
 
 These [ScriptableFilters](#ScriptableFilters) and [ScriptableHandlers](#ScriptableHandlers) are used in the prebuilt [routes](IG-Routes) alongside OOTB filters and handlers. 
 
-Additionally, there are [other scripts](#Other-Scripts) that are not used in routes; these are detailed below.
-
 ## ScriptableFilters
 
 ### AddDetachedSig
@@ -372,22 +370,3 @@ This handler sets the content type for the JWT to text/plain.
 * Handler source: [SetContentTypeToPlainText.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/SetContentTypeToPlainText.groovy)
 * Process type: **REQUEST**
 
-## Other Scripts
-
-### BasicAuthResourceServerFilter
-
-This script is a simple implementation of HTTP Basic Authentication on the server side and is used by admin.json.
-
-* Script source: [BasicAuthResourceServerFilter.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/BasicAuthResourceServerFilter.groovy)
-
-### FapiCompliantAuthorizeRequestFilter
-
-This script checks that calls to the /authorize endpoint are correctly formed and valid.
-
-* Script source: [FapiCompliantAuthorizeRequestFilter.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/FapiCompliantAuthorizeRequestFilter.groovy)
-
-### FapiTransactionIdFilter
-
-This script sets the TransactionIdContext (`X-ForgeRock-TransactionID` header) to the same value as the `x-fapi-interaction-id` header if it is set.
-
-* Script source: [FapiTransactionIdFilter.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/FapiTransactionIdFilter.groovy)
