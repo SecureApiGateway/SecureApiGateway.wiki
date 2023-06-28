@@ -1,7 +1,7 @@
 ## Open Banking Certificates
 SAPI-G provides support for certificates that have been issued by the Open Banking Implementation Entity (OBIE) as well as certificates issued by the internal test CA, which doesn't have any external dependencies. See [Certificates and Trusted CA Certificates](https://github.com/SecureApiGateway/SecureApiGateway/wiki/Certificates-and-Trusted-CA-Certificates) for further information on Open Banking certificates.
 
-See [Using the test CA](https://github.com/SecureApiGateway/SecureApiGateway/wiki/Using-the-test-CA) for details on how to use the test CA.
+See [Use the test CA](Use-the-test-CA) for details on how to use the test CA.
 
 ## Open Banking Flows
 A Postman collection is provided for end-to-end testing of Open Banking flows, including:
@@ -19,6 +19,8 @@ Below are the details of a test user:
 * **Username**: psu4test
 * **Password**: 0penBanking!
 * **Valid DebtorAccount**: `{"SchemeName":"UK.OBIE.SortCodeAccountNumber","Identification":"01233243245676","Name":"psu4test"}`
+
+See [Create Test Facility Bank Users and Data](Create-Test-Facility-Bank-Users-and-Data) for details on how to create test facility bank users and data.
 
 ## VRP Periodic Limit Tests
 
