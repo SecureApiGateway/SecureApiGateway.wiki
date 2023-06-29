@@ -285,11 +285,11 @@ Date: Wed, 14 Jun 2023 15:29:56 GMT
 To help with the process of pushing user account data to the `test-facility-bank`, you can use the provided shell script.
 
 This script:
-    - Expects a folder named `ingest` with the user account data JSON files.
-    - Creates a folder named `ingested` with the output of each request for each user.
-    - Pushes all files related to the user(s) specified in the <user list> parameter at runtime.
-    - Catches the error response.
-    - Writes a response per `POST` request in a file in the `ingested` folder.
+* Expects a folder named `ingest` that contains the user account data JSON files.
+* Creates a folder named `ingested` with the output of each request for each user.
+* Pushes all files related to the user(s) specified in the `user list` parameter at runtime.
+* Catches the error response.
+* Writes a response per `POST` request to a file in the `ingested` folder.
 
 To use this script:
 
