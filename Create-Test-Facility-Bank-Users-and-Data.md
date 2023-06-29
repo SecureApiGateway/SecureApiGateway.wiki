@@ -16,45 +16,36 @@ Following this specification, you will be able to build your own solution to pus
       `http://test-facility-bank:8080/admin/data/user`<br>
 
   See [Admin API](#admin-api) for further information.
-- The process to push the users' bank account data to the `test-facility-bank` service must be run inside the cluster, in a container.
+- The API for pushing the user bank account data is not public and can only be reached from a container deployed in the same cluster and namespace as the `test-facility-bank` service.
 
-# User bank accounts
+## User bank accounts
 
-The user bank accounts is a set of data that represents the holder bank accounts, balances, transactions, etc... of the user as resources managed by the Bank.
+A user bank account consists of a set of data representing the bank account, balances, transactions, and so on for the user and is a resource managed by the Bank.
 
-## json payload spec versions table
+### JSON payload specification versions
 
 | SAPI-G release version | reference link                                                                                                     |
 |------------------------|--------------------------------------------------------------------------------------------------------------------|
 | v.1.0                  | [v.1.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-rs/blob/v1.0-dataAPI/DataAPI-payload-definition.md) |
 
-To use the provided shell script ([you can find it here](#extras)), the payload file name must follow the pattern `<userName>.json` (ex. `customerUserName.json`) 
-or when the user accounts data is split it up in few files `<userName>-<sequenceFileNumber>.json` (ex. `customerUserName-1.json`, `customerUserName-2.json`...`customerUserName-n.json`)
+The payload file name should be in the format: `<userName>.json` or, if the user's bank account data is split over multiple files, they should be named using the following format: `<userName>-<sequenceFileNumber>.json`. For example, `customerUserName-1.json`, `customerUserName-2.json`...`customerUserName-n.json`
 
-# Hands on
-## Creating the user/s
-The user/s could be created manually using the Identity Cloud Platform UI, to do it you will need an admin user with the proper permissions to create new users.
-- Log in the Identity Cloud Platform with an admin user
-- Switch realm to `alpha`
-- Navigate to Identities / manage
-- Create the new user from `+ New User` button
-> The `UserName` must match with the username field value set in the user accounts data json file. [:eyes: See the examples above](#user-bank-accounts-json-payload-definition)
+## Example process in Identity Cloud
+### Creating users
+You should create the users manually in Identity Cloud:
+1. Log in to the Identity Cloud Admin UI as an admin user.
+1. Go to Identities > Manage and click the **+ New Alpha realm - User** button.
+1. Enter details for the new user. The `Username` should match the username field value set in the user accounts data JSON file.
 
-The users could be created also using the tool `cs-config-manager` provided by Forgerock to push `service-objects` accounts, these service-objects could be an export from another Identity Cloud platform instance.
-- Use the command `fr-config-push service-objects` to push the configuration against Identity Cloud Platform to create the service object identities.
-> :warning: Currently, the `cs-config-manager` tool is not public, so that only users with access the repository could use the `cs-config-manager` tool.
+You could alternatively create users by importing them. See [Bulk import identities](https://backstage.forgerock.com/docs/idcloud/latest/identities/bulk-import-identities.html) for further information.
 
-> We suggest create the users manually.
+### Pushing user account data to the test-facility-bank
+You can either use the [Admin API](#Admin-API) to push the data to the `test-facility-bank`, or the provided [shell script](shell-script).
 
-## Push user accounts data
-Previously to push user accounts data, the user must have been created in the Identity Cloud Platform.
-
-> :warning: The API published to perform the creation of user account data is not public and only can be reached from a container deployed in the same cluster and namespace of `test-facility-bank` service.
-
-### Prerequisites
-- Have access a container deployed on the same cluster and namespace of `test-facility-bank`.
-- Prepare your user json payloads, we recommend create json files as `${userName}.json`
-- It must exist the user json files with the accounts data as `<userName>.json` following the json published above. [:eyes: See User bank accounts payload definition](#user-bank-accounts-json-payload-definition). 
+#### Prerequisites
+- You must have created the user in Identity Cloud before pushing the user's bank account data.
+- You have access to a container deployed in the same cluster and namespace as `test-facility-bank`.
+- You have prepared your user JSON payload files and they are named correctly, for example: `${userName}.json`. See [JSON payload specification versions](#JSON-payload-specification-versions) for further information on the required definition.
 
 #### Admin API
 
@@ -64,8 +55,6 @@ Previously to push user accounts data, the user must have been created in the Id
 | POST    | `http://test-facility-bank:8080/admin/data/user`                   | API to import user account data, using the json payload | curl -i --location --request POST "http://test-facility-bank:8080/admin/data/user" --header 'Content-Type: application/json' --data-binary "@userName.json" |
 | PUT     | `http://test-facility-bank:8080/admin/data/user`                   | API to update user account data, using the json payload | curl -i --location --request PUT "http://test-facility-bank:8080/admin/data/user" --header 'Content-Type: application/json' --data-binary "@userName.json"  |
 | DELETE  | `http://test-facility-bank:8080/admin/data/user?userId=${user-id}` | API to delete user account data by user ID              | curl -i --location --request DELETE "http://test-facility-bank:8080/admin/data/user?userId=${user-id}"                                                      |
-
-> You can find a payload example in the reference link on [payload version definitions](#user-bank-accounts-json-payload-definitions)
 <details>
 <summary>Responses</summary>
 
@@ -264,8 +253,11 @@ Date: Tue, 20 Jun 2023 10:15:11 GMT
   ]
 }
 ```
-**Errors**
-- The API will return 404 when the user have not created in the Identity Cloud platform previously and rejects the data creation for the user specified in the file
+</details>
+<details>
+<summary>Errors</summary>
+The API will return a 404 response if the user does not exist in Identity Cloud and will reject the data creation for the user specified in the file.
+
 ```shell
 HTTP/1.1 404
 Content-Type: application/json
@@ -289,23 +281,37 @@ Date: Wed, 14 Jun 2023 15:29:56 GMT
 ```
 </details>
 
-## Extras
-To help with the process to push the user accounts data you can use the below shell script:
-- Copy it into the container with the folder that contains the user accounts data json files as `pushUserData.sh` and make it executable `chmod +x pushUserData.sh`
-- This script:
-    - Expects a folder named `ingest` with the user accounts data json files
-    - Creates a folder named `ingested` with the output of each request for each user
-    - Push all files related with the user or users list provided as parameter
-    - Catch the error response
-    - Write the response per `POST` request in a file on the `ingested` folder
+#### Shell script
+To help with the process of pushing user account data to the `test-facility-bank`, you can use the provided shell script.
 
-**pushUserData shell script sample**
+This script:
+    - Expects a folder named `ingest` with the user account data JSON files.
+    - Creates a folder named `ingested` with the output of each request for each user.
+    - Pushes all files related to the user(s) specified in the <user list> parameter at runtime.
+    - Catches the error response.
+    - Writes a response per `POST` request in a file in the `ingested` folder.
+
+To use this script:
+
+1. Copy the shell script to the container with the `ingest` folder that contains the users' bank account data JSON files and name it `pushUserData.sh`.
+1. Make this script executable: `chmod +x pushUserData.sh`
+1. Run the script.
+
+**Usage**
+```shell
+./pushUserData.sh -h
+Usage: ./pushUserData.sh '<user list>'
+Example: ./pushUserData.sh 'userName1 userName2'
+The 'username' can't have spaces
+```
+
+**pushUserData shell script**
 ```shell
 #!/bin/bash
 
 #########################################################################################################
 # This script has been defined to be used internally to create the customer user account data in SAPI-G
-# Needs to be ran inside of a container
+# Needs to be run inside of a container
 #########################################################################################################
 
 # Internal service name in kubernetes cluster
@@ -381,11 +387,4 @@ for user in $users; do
         echo -e "Data pushed for user: $user to $DOMAIN \n"
     fi
 done
-```
-**Usage**
-```shell
-./pushUserData.sh -h
-Usage: ./pushUserData.sh '<user list>'
-Example: ./pushUserData.sh 'userName1 userName2'
-The 'username' can't have spaces
 ```
