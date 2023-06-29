@@ -1,26 +1,22 @@
 ## Introduction
-Secure API Gateway provides a feature to create your own set of `psu` users (bank users) and the related bank accounts data for those bank users,
-so that the customer can create his own users and bank account data for test purposes.
+SAPI-G provides a feature that lets you create your own set of `PSU` users (bank users) and their bank account data for test purposes.
 
-The bank users are managed as entities by the Identity Cloud Platform to offer user-managed access to unified control point for authentication and authorizing to access their digital data.
+The bank users are managed as identities in Identity Cloud (or IDM) and the bank accounts are managed by SAPI-G's `test-facility-bank` service component. Therefore, the users and their bank accounts are managed by different components in SAPI-G.
 
-The user bank accounts data are managed by the Secure API Gateway `test-facility-bank` service component.
+As such, you first need to create the user in Identity Cloud (or IDM) before pushing their bank account data to the `test-facility-bank`.
 
-Therefore, the users and the user bank accounts data are manage by different components in Secure API Gateway.
+This specification defines the generic requirements needed to make an admin API call to push user bank accounts data. 
+Following this specification, you will be able to build your own solution to push the user bank account data to the `test-facility-bank` for test purposes.
 
-So that the user needs to be created first in the Identity Cloud Platform, before push their related bank accounts data to be created on the `test-facility-bank`.
+> **NOTE**: This feature supports the creation of several `PSU` users and their bank accounts with some limitations.
 
-> The feature supports the creation of several `PSU` users with their several related bank accounts data with some limitations
+### Limitations
+- The Admin API to push the users' bank account data is not public. It can only be reached from a container in the same cluster using the service name, protocol and port. 
+    - For example, in the sandbox:
+      `http://test-facility-bank:8080/admin/data/user`<br>
 
-Following this specification, the customer will be able to build his own solution to push the user bank accounts data to `test-facility-bank` for test purposes.
-
-### :warning: Limitations
-This specification defines the generic requisites to make an admin API call to push user bank accounts data. 
-Following this specification the customer can create his own solution to push his own user bank accounts, knowing the below:
-- The admin API to push the user bank accounts data is not public and only from a container in the same cluster can be reached it.
-    - Reach it using the service name, protocol and port, in the sandbox will be `test-facility-bank`
-        - Example: `http://test-facility-bank:8080/admin/data/user` [:eyes: see admin api](#admin-api) 
-- The process to push the user bank accounts data to `test-facility-bank` service must be run inside the cluster, in a container.
+  See [Admin API](#admin-api) for further information.
+- The process to push the users' bank account data to the `test-facility-bank` service must be run inside the cluster, in a container.
 
 # User bank accounts
 
