@@ -1,4 +1,4 @@
-The following describes the sequence of events for the Open Banking Domestic Payment flow.
+The following describes the sequence of events for the Open Banking Domestic Payment flow. The same sequence applies to all Domestic and International payment flows, with the only difference being the endpoints and API objects used.
 
 ![Payment Initiation](https://user-images.githubusercontent.com/1516395/163178172-7f53a62f-c7ff-4d20-a010-b658838aa6f4.png)
 
