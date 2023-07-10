@@ -31,7 +31,7 @@
     * [Deployment](Deployment)
         * [Create the Kubernetes Cluster](Create-the-Kubernetes-Cluster)
         * [Set up Ingress](Set-up-Ingress)
-        * [Build Binary Images](Build-Binary-Images)
+        * [Build Binaries](Build-Binaries)
         * [Build Docker Images](Build-Docker-Images)
         * [Configure ForgeRock Identity Cloud](Configure-ForgeRock-Identity-Cloud)
             * [Add Support for tls_client_auth (mTLS Authentication)](Add-support-for-tls_client_auth-(mTLS-Authentication))
