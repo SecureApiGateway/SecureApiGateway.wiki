@@ -41,8 +41,6 @@
         * [Deploy the Docker Images](Deploy-the-Docker-images)
             * [Deployment Preparation](Deployment-Preparation)
                 * [Artifacts](Artifacts)
-                * [Remote Consent Service (RCS)](Remote-Consent-Service-(RCS))
-                * [Resource Server (RS)](Resource-Server-(RS))
                 * [Deployment Specification](Deployment-Specification)
                 * [Secrets and Certificates](Secrets-and-Certificates)
                 * [Keystore](Keystore)
