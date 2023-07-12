@@ -13,11 +13,11 @@ A binary represents a Java library used as a dependency by SAPI-G components or 
 
 ## Build
 
-**Prerequisites**
+### Prerequisites
 - JDK 14 or higher (The ForgeRock development team uses OpenJDK 14)
 - Maven 3.6
 
-**Build Java artifacts**
+### Build Java artifacts
 ```shell
 mvn clean install
 ```
