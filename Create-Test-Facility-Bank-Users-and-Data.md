@@ -343,7 +343,7 @@ users=("$@")
 for user in $users; do
     echo -e "\nPushing $user user data to $DOMAIN \n"
     echo -e "Deleting user data for $user \n"
-    HTTP_CODE=$(curl --write-out "%{http_code}\n" -i -X DELETE "$SCHEME://$DOMAIN/admin/data/user?userId=$user" --output /dev/null --silent)
+    HTTP_CODE=$(curl --write-out "%{http_code}\n" -i -X DELETE "$SCHEME://$DOMAIN/admin/data/user?userName=$user" --output /dev/null --silent)
 
     echo "Http response to delete: $HTTP_CODE"
     if [ $HTTP_CODE -eq 200 ]; then
