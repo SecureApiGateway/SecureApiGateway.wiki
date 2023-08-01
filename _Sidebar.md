@@ -13,6 +13,7 @@
                 * [Dynamic Client Registration Flow](Dynamic-Client-Registration-Flow)
                 * [Account Access Flow](Account-Access-Flow)
                 * [Domestic Payment Flow](Domestic-Payment-Flow)
+                * [Funds Confirmation flow](Funds-confirmation-flow)
         * [Repositories Overview](Repositories-Overview)
         * [Architecture](Architecture)
         * [Components](Components)
