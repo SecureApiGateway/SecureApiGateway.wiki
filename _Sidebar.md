@@ -22,6 +22,7 @@
                 * [Dynamic Client Registration](Dynamic-Client-Registration-Routes)
                 * [Accounts Access](Accounts-Access-Routes)
                 * [Payments](Payments-Routes)
+                * [Funds Confirmation](Funds-Confirmation-Routes)
                 * [Token Endpoint](Token-Endpoint-Routes)
                 * [Internal Repo](Internal-Repo-Routes)
                 * [JWKMS](JWKMS-Routes)
