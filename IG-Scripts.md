@@ -95,7 +95,7 @@ This filter base64 encodes the payment request for safe transmission to the poli
 ### FapiAuthorizeRequestFilter
 
 This filter ensures the authorize request object is FAPI compliant.
-* Filter source: * Filter source: [FapiCompliantAuthorizeRequestFilter.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/FapiCompliantAuthorizeRequestFilter.groovy)
+* Filter source: [FapiCompliantAuthorizeRequestFilter.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/FapiCompliantAuthorizeRequestFilter.groovy)
 * Process type: **REQUEST**
 
 ### FilterRSUrls
