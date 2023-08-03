@@ -1,8 +1,8 @@
 Discovery routes include the following:
-* [01 - Open Banking RS Metadata](#01---Open-Banking-RS-Metadata)
-* [02 - Open Banking AS Metadata](#02---Open-Banking-AS-Metadata)
-* [04 - Open Banking Authorize Endpoint](#04---Open-Banking-Authorize-Endpoint)
-* [99 - OBIE AS General](#99---OBIE-AS-General)
+* [01 - Open Banking RS Metadata](#01---open-banking-rs-metadata)
+* [02 - Open Banking AS Metadata](#02---open-banking-as-metadata)
+* [04 - Open Banking Authorize Endpoint](#04---open-banking-authorize-endpoint)
+* [99 - OBIE AS General](#99---obie-as-general)
 
 ## 01 - Open Banking RS Metadata
 
