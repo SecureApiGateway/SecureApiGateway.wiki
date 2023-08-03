@@ -14,7 +14,7 @@ Refer to [Routes](IG-Routes) and [Scripts](IG-Scripts) for examples of prebuilt 
 
 To add a new route for a custom API:
 
-1. Navigate to config > 7.1.0 > securebanking > ig > routes > routes-service in the [secure-api-gateway-ob-uk](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk) repository.
+1. Navigate to config > 7.2.0 > securebanking > ig > routes > routes-service in the [secure-api-gateway-ob-uk](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk) repository.
 1. Create a new route in this location.
 1. Add the route condition endpoint defined in the relevant specification. For Open Banking APIs, see the [Open Banking specification](https://openbankinguk.github.io/read-write-api-site3/v3.1.10/profiles/read-write-data-api-profile.html#overview).
 1. Add the SAPI-G FAPI compliant chain of filters and handlers: [SBAT Fapi Interaction Filter Chain](#SBAT-Fapi-Interaction-Filter-Chain).
