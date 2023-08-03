@@ -1,8 +1,8 @@
 The Secure API Gateway (SAPI-G) consists of the following components:
-* [ForgeRock Identity Gateway configuration](#ForgeRock-Identity-Gateway-configuration)
-* [ForgeRock Identity Cloud configuration](#ForgeRock-Identity-Cloud-configuration)
-* [Remote consent service (RCS)](#Remote-consent-service-RCS)
-* [Resource server (RS)](#Resource-server-RS)
+* [ForgeRock Identity Gateway configuration](#forgerock-identity-gateway-configuration)
+* [ForgeRock Identity Cloud configuration](#forgerock-identity-cloud-configuration)
+* [Remote consent service (RCS)](#remote-consent-service-rcs)
+* [Resource server (RS)](#resource-server-rs)
 
 See [Architecture](Architecture) for further information on how these components interact.
 
