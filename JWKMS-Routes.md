@@ -1,7 +1,7 @@
 JWKMS routes include the following:
 * [71 - API Client Onboarding - Create Certificates](#71---api-client-onboarding---create-certificates)
 * [72 - API Client Onboarding - Generate Test SSA](#72---api-client-onboarding---generate-test-ssa)
-* [73 - Test TPP Signing Service](#73---Test-TPP-Signing-Service)
+* [73 - Test TPP Signing Service](#73---test-tpp-signing-service)
 * [74 - API Client Onboarding - Extract TLS Certificate](#74---api-client-onboarding---extract-tls-certificate)
 * [75 - API Client Onboarding - Extract Signing Certificate](#75---api-client-onboarding---extract-signing-certificate)
 * [76 - JWK Set service for Test Directory JWT issuer](#76---jwk-set-service-for-test-directory-jwt-issuer)
