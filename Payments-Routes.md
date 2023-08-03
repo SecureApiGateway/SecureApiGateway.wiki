@@ -537,8 +537,8 @@ This route is used to patch IDM with the content of the JSON / XML file payment 
 | [Grant Type Verifier](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#grant-type-verifier)                     | Scriptable | Request    | Checks the access token grant type is allowed according to the configured value |
 | [ProcessDetachedSig](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#processdetachedsig)                       | Scriptable | Request    | Checks incoming detached signature and saves to the route state. If the detached signature is for an unencoded payload, validation is also performed          | 
 | [ValidateIdempotencyKey](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#validateidempotencykey) | Scriptable | Request | Checks the incoming `x-idempotency-key` header |
-| [Validate File](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#validatefileconsent) | Scriptable | Request    | Sends an asynchronous request to the RS backend in order to validate the XML or JSON file payment file content                                  | 
-| [Patch File Consent](https://github.com/SecureApiGateway/SecureApiGateway/wiki/patchfileconsent) | Scriptable | Request    | Sends an asynchronous request to Identity Cloud or IDM to patch a file payment consent with the status AwaitingAuthorisation                                  | 
+| [Validate File Consent](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#validate-file-consent) | Scriptable | Request    | Sends an asynchronous request to the RS backend in order to validate the XML or JSON file payment file content                                  | 
+| [Patch File Consent](https://github.com/SecureApiGateway/SecureApiGateway/wiki/patch-file-consent) | Scriptable | Request    | Sends an asynchronous request to Identity Cloud or IDM to patch a file payment consent with the status AwaitingAuthorisation                                  | 
 
 ## 60 - Open Banking File Payments Submission
 * Protected system: Resource Server
