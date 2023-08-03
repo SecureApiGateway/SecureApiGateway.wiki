@@ -1,6 +1,6 @@
 The prebuilt routes for IG are located in the [secure-api-gateway-ob-uk](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk) repository. You can access them by navigating to config > 7.2.0 > securebanking > ig > routes > routes-service.
 
-These routes use a mix of Out Of The Box (OOTB) [filters](https://backstage.forgerock.com/docs/ig/2023.4/reference/Filters.html) and prebuilt [ScriptableFilters](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts/#scriptablefilters), and OOTB [handlers](https://backstage.forgerock.com/docs/ig/2023.6/reference/Handlers.html) and prebuilt [ScriptableHandlers](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts/#scriptablehandlers). 
+These routes use a mix of Out Of The Box (OOTB) [filters](https://backstage.forgerock.com/docs/ig/2023.6/reference/Filters.html) and prebuilt [ScriptableFilters](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts/#scriptablefilters), and OOTB [handlers](https://backstage.forgerock.com/docs/ig/2023.6/reference/Handlers.html) and prebuilt [ScriptableHandlers](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts/#scriptablehandlers). 
 
 These routes fall into the following categories:
 * [Discovery](https://github.com/SecureApiGateway/SecureApiGateway/wiki/Discovery-Routes)
