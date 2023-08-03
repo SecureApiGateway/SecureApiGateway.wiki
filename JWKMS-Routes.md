@@ -15,7 +15,7 @@ JWKMS routes include the following:
 
 | Handler name                                                                                                                         | Type       | Applies on | Description                                                                        |
 |--------------------------------------------------------------------------------------------------------------------------------------|------------|------------|------------------------------------------------------------------------------------|
-| [JwkmsIssueCert](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-ScriptableHandlers#jwkmsissuecert) | Scriptable | Request    | Generates test certificates (transport and signing), and returns them as a JWK set |
+| [JwkmsIssueCert](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#jwkmsissuecert) | Scriptable | Request    | Generates test certificates (transport and signing), and returns them as a JWK set |
 
 ## 72 - API Client Onboarding - Generate Test SSA
 
@@ -33,7 +33,7 @@ JWKMS routes include the following:
 
 | Handler name                                                                                                                                               | Type       | Applies on | Description                                     |
 |------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|------------|-------------------------------------------------|
-| [SetContentTypeToPlainText](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-ScriptableHandlers#setcontenttypetoplaintext) | Scriptable | Request    | Sets the content type for the JWT to text/plain |
+| [SetContentTypeToPlainText](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#setcontenttypetoplaintext) | Scriptable | Request    | Sets the content type for the JWT to text/plain |
 
 ## 73 - Test TPP Signing Service
 
@@ -43,7 +43,7 @@ JWKMS routes include the following:
 
 | Handler name                                                                                                                                       | Type       | Applies on | Description                                                                       |
 |----------------------------------------------------------------------------------------------------------------------------------------------------|------------|------------|-----------------------------------------------------------------------------------|
-| [JwkmsSignClientClaims](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-ScriptableHandlers#jwkmssignclientclaims) | Scriptable | Request    | Signs claims found in the request using the signing key from the incoming JWK set |
+| [JwkmsSignClientClaims](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#jwkmssignclientclaims) | Scriptable | Request    | Signs claims found in the request using the signing key from the incoming JWK set |
 
 ## 74 - API Client Onboarding - Extract TLS Certificate
 
@@ -53,7 +53,7 @@ JWKMS routes include the following:
 
 | Handler name                                                                                                                           | Type       | Applies on | Description                                                                 |
 |----------------------------------------------------------------------------------------------------------------------------------------|------------|------------|-----------------------------------------------------------------------------|
-| [JwkmsGetTlsCert](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-ScriptableHandlers#jwkmsgettlscert) | Scriptable | Request    | Converts the incoming JWK set to PEM encoded TLS client certificate and key |
+| [JwkmsGetTlsCert](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#jwkmsgettlscert) | Scriptable | Request    | Converts the incoming JWK set to PEM encoded TLS client certificate and key |
 
 ## 75 - API Client Onboarding - Extract Signing Certificate
 
@@ -63,7 +63,7 @@ JWKMS routes include the following:
 
 | Handler name                                                                                                                         | Type       | Applies on | Description                                                                        |
 |--------------------------------------------------------------------------------------------------------------------------------------|------------|------------|------------------------------------------------------------------------------------|
-| [JwkmsGetTlsCert](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-ScriptableHandlers#jwkmsgettlscert) | Scriptable | Request    | Converts the incoming JWK set to PEM encoded Signing client certificate and key |
+| [JwkmsGetTlsCert](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#jwkmsgettlscert) | Scriptable | Request    | Converts the incoming JWK set to PEM encoded Signing client certificate and key |
 
 
 ## 76 - JWK Set service for Test Directory JWT issuer
