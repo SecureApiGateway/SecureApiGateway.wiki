@@ -1,5 +1,5 @@
 Dynamic client registration routes include the following:
-* [03 - Open Banking DCR - Dynamic Client Registration](03---Open-Banking-DCR---Dynamic-Client-Registration)
+* [03 - Open Banking DCR - Dynamic Client Registration](03---open-banking-dcr---dynamic-client-registration)
 
 ## 03 - Open Banking DCR - Dynamic Client Registration
 
