@@ -162,7 +162,7 @@ This filter retrieves the certificate from the header, processes it and saves it
         * If the header is not found, an error response is returned.
         * If the header is found, the value is URL decoded and then initialised as an X.509 certificate. The resulting object is saved to the attributes context under the **clientCertificate** object.
 
-### Patch File
+### Patch File Consent
 
 This filter sends an asynchronous request to Identity Cloud or IDM to patch a file payment consent with the status AwaitingAuthorisation.
 
