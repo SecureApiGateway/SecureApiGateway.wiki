@@ -104,7 +104,7 @@ This filter converts the RS endpoints to IG protected URLs.
 * Filter source: [ProcessRs.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/ProcessRs.groovy)
 * Process type: **REQUEST**
 
-### GetResourceOwnerIdFromConsent payments
+### GetResourceOwnerIdFromConsent
 
 This filter fetches the Open Banking consent from Identity Cloud or IDM to get the resource owner ID.
 * Filter source: [GetResourceOwnerIdFromConsent.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/GetResourceOwnerIdFromConsent.groovy)
