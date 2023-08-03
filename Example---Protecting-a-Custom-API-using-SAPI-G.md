@@ -6,7 +6,7 @@ This type of API verifies the identity of an individual and is widely known in t
 
 ## Example
 
-1. Navigate to config > 7.1.0 > securebanking > ig > routes > routes-service in the [secure-api-gateway-ob-uk](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk) repository.
+1. Navigate to config > 7.2.0 > securebanking > ig > routes > routes-service in the [secure-api-gateway-ob-uk](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk) repository.
 1. Create a new route in this location using the standard layout for an IG route:
 
 ```json
