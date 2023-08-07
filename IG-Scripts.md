@@ -49,15 +49,7 @@ This filter prepares the consent audit trail in JSON format.
 * Filter source: [AuditConsent.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/AuditConsent.groovy)
 * Process type: **REQUEST**
 
-### CheckFrequencyValue
 
-This filter validates if the current request entity contains a valid value for the **Frequency** field. The **Frequency** field should be found under this hierarchy in the request JSON payload: `Data.Initiation.Frequency`
-* Filter source: [CheckFrequencyValue.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/CheckFrequencyValue.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * The filter only applies if the request method is POST.
-    * If the frequency value is validated, continue the filter chain.
-    * If the frequency value is not found or the value found doesn't match the defined pattern, the filter returns a `403 Bad Request` and interrupts the filter chain.
 
 ### CreateApiClient
 
