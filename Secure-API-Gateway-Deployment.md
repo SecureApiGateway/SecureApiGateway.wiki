@@ -1,4 +1,4 @@
-These files are a version of SAPI-G, but do not hold any specific deployment configuration. Installing these files alone will not work. You must have the [deployment specification](#Deployment-Specification) repository or folders created before you deploy. This allows you to potentially install different versions of SAPI-G. 
+These files are a version of SAPI-G, but do not hold any specific deployment configuration. Installing these files alone will not work. You must have the [deployment specification](https://github.com/SecureApiGateway/SecureApiGateway/wiki/Deployment-Specification) repository or folders created before you deploy. This allows you to potentially install different versions of SAPI-G. 
 
 This repository contains an umbrella chart and a Kustomize folder. The umbrella chart will install the core components that comprise SAPI-G. The Kustomize folder has the base files required for deploying IG.
 
