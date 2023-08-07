@@ -34,11 +34,11 @@ It processes HTTP requests and responses by passing them through user-defined ch
 * Each route must call a handler to process requests and produce responses to requests.
 * When a route has a condition, it can only handle requests that meet that condition. If there is no condition, the route can handle any requests.
 * Each filter references a script that does specific checks for each case. 
-* The prebuilt routes can be found in the [secure-api-gateway-ob-uk](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/tree/3921c74b1846b73e46d8c21b7123979ad34adc4c/config/7.1.0/securebanking/ig/routes/routes-service) repository.
+* The prebuilt routes can be found in the [secure-api-gateway-ob-uk](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/tree/3921c74b1846b73e46d8c21b7123979ad34adc4c/config/7.2.0/securebanking/ig/routes/routes-service) repository.
 * Details about the prebuilt routes, and scriptable filters and handlers can be found on the wiki:
     * [Routes](IG-Routes)
-    * [ScriptableFilters](IG-Scripts/#ScriptableFilters) 
-    * [ScriptableHandlers](IG-Scripts/#ScriptableHandlers) 
+    * [ScriptableFilters](IG-Scripts/#scriptablefilters) 
+    * [ScriptableHandlers](IG-Scripts/#scriptablehandlers) 
 
 ## Next steps
 Refer to the following pages for further information:
