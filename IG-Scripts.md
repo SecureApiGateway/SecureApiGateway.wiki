@@ -231,9 +231,15 @@ This filter resolves the location of the consent request JWT for calls to the RC
     * For calls to the /details endpoint (which populates the UI), the JWT is included in the POST body as a raw string.
     * For calls to the /decision endpoint (which submits the consent decision), the JWT is included in the *consentJwt* field of a JSON object in the POST body. 
 
+### RequestEntityConsentIdValidator
+
+This filter checks the consent submitted matches the consent from the access token.
+* Filter source: [RequestEntityConsentIdValidator.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/RequestEntityConsentIdValidator.groovy)
+* Process type: **REQUEST**
+
 ### RequestPathConsentIdValidator
 
-This filter checks the consentId in the URI path matches the access_token.
+This filter checks the consentId in the URI path matches the access token.
 * Filter source: [RequestPathConsentIdValidator.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/RequestPathConsentIdValidator.groovy)
 * Process type: **REQUEST**
 
