@@ -188,7 +188,7 @@ This filter checks the consentId in the URI path matches the access token.
 
 This filter gets the intent ID from the access token claims found on the OAuth2 context and saves it on the attributes context.
 * Filter source: [SaveIntentIdOnAttributesContext.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/SaveIntentIdOnAttributesContext.groovy)
-* Process type: **REQUEST*
+* Process type: **REQUEST**
 
 
 ## ScriptableHandlers
@@ -225,12 +225,6 @@ This handler fetches OAuth 2.0 client details from Identity Cloud or IDM.
 * Handler processing:
     * If the client ID cannot be parsed from the inbound request, a `Bad Request` response is returned.
 
-### RepoConsent
-
-This handler fetches Open Banking consent from Identity Cloud or IDM. 
-
-* Handler source: [RepoConsent.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/RepoConsent.groovy)
-* Process type: **REQUEST**
 
 ### RepoUser
 
