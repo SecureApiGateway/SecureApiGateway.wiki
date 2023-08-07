@@ -28,6 +28,7 @@ Payments routes include the following:
 * [63 - Open Banking RS Domestic VRP Funds Confirmation](#63---open-banking-rs-domestic-vrp-funds-confirmation)
 * [64 - Open Banking Domestic VRPS Submission](#64---open-banking-domestic-vrps-submission)
 * [65 - Open Banking Domestic VRPS Access](#65---open-banking-domestic-vrps-access)
+* [66 - Open Banking RS Funds Confirmation Consent](#66---open-banking-rs-funds-confirmation-consent)
 
 ## 30 - Open Banking RS Payment Consent Funds Confirmation
 * Protected system: Resource Server
@@ -671,3 +672,19 @@ This route is used to patch IDM with the content of the JSON / XML file payment 
 | [AuditConsent](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#auditconsent)                                   | Scriptable | Request    | Prepares the consent audit trail in JSON format                                                 |
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/2023.6/reference/HeaderFilter.html)                                                                           | OOTB       | Request    | Adds host header for downstream resource server                                                 |
 
+## 66 - Open Banking RS Funds Confirmation Consent
+
+* Protected system: Resource Server
+* Resources protected by the route: `/cbpii/funds-confirmation-consents`
+* Filters chain:
+
+| Filter name                                                                                                                                                       | Type       | Applies on | Description                                                                                     |
+|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|------------|-------------------------------------------------------------------------------------------------|
+| [ObResponseCheck](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#obresponsecheck)                             | Scriptable | Response   | Ensures the response is compliant with the Open Banking specifications                          |
+| [CertificateThumbprintFilter](https://backstage.forgerock.com/docs/ig/2023.6/reference/CertificateThumbprintFilter.html)                                             | OOTB       | Request    | Extracts the client certificate thumbprint for use in certificate bound access tokens                                                                         |
+| [OAuth2ResourceServerFilter](https://backstage.forgerock.com/docs/ig/2023.6/reference/OAuth2ResourceServerFilter.html)                                               | OOTB       | Request    | Checks the access token                                                                         |
+| [ApiClientRoleCheck](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#apiclientrolecheck) | Scriptable | Request | Ensures the client certificate includes the PISP role |
+| [Grant Type Verifier](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#grant-type-verifier)                     | Scriptable | Request    | Checks the access token grant type is allowed according to the configured value |
+| [AuditConsent](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#auditconsent)                                   | Scriptable | Request    | Prepares the consent audit trail in JSON format                                                 |
+| [UriPathRewriteFilter](https://backstage.forgerock.com/docs/ig/2023.6/reference/UriPathRewriteFilter.html)                                                           | OOTB       | Request    | Adjusts URL for downstream resource server                                                      |
+| [HeaderFilter](https://backstage.forgerock.com/docs/ig/2023.6/reference/HeaderFilter.html)                                                                           | OOTB       | Request    | Adds host header for downstream resource server                                                 |
