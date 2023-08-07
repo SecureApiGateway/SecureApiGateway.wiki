@@ -136,27 +136,6 @@ This filter retrieves the certificate from the header, processes it and saves it
         * If the header is not found, an error response is returned.
         * If the header is found, the value is URL decoded and then initialised as an X.509 certificate. The resulting object is saved to the attributes context under the **clientCertificate** object.
 
-### Patch File Consent
-
-This filter sends an asynchronous request to Identity Cloud or IDM to patch a file payment consent with the status AwaitingAuthorisation.
-
-* Filter source: [PatchFileConsent.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/PatchFileConsent.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * A request containing the current request payload (the file content) is sent to Identity Cloud or IDM, to patch the consent with the status AwaitingAuthorisation
-    * If the status returned by the Identity Cloud or IDM patch request is OK, the filter chain is interrupted with a `200 OK` status.
-    * If the status returned by the Identity Cloud or IDM patch request is not OK, the filter chain is interrupted with a `400 Bad Request` response.
-
-### ProcessAccountConsent
-
-This filter prepares account consent for Identity Cloud or IDM. 
-* Filter source: [ProcessAccountConsent.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/ProcessAccountConsent.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * Retrieves the Open Banking account access intent JSON.
-    * Verifies the TPP is allowed to access the consent by ensuring the consent's oauth2ClientId matches the access_token's oauth2ClientId when doing a GET.
-    * Creates a managed object in Identity Cloud or IDM.
-
 ### ProcessDetachedSig
 
 This filter checks the incoming detached signature and saves it to the route state. If the detached signature is for an unencoded payload, validation is also performed.
