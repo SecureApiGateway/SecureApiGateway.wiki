@@ -49,15 +49,6 @@ This filter prepares the consent audit trail in JSON format.
 * Filter source: [AuditConsent.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/AuditConsent.groovy)
 * Process type: **REQUEST**
 
-### CalculateResponseElementsInRS
-
-The script sends an asynchronous request to the RS backend (CalculateElements controller) in order to enrich the consent with charges and/or exchange rate information, depending on the API, before the request is allowed to proceed to Identity Cloud or IDM.
-
-* Filter source: [CalculateResponseElementsInRS.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/CalculateResponseElementsInRS.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * For each consent API, the filter identifies the resource and accesses the right RS API in order to calculate the elements needed in the consent - charges and/or exchange rate information.
-
 ### CheckFrequencyValue
 
 This filter validates if the current request entity contains a valid value for the **Frequency** field. The **Frequency** field should be found under this hierarchy in the request JSON payload: `Data.Initiation.Frequency`
@@ -67,15 +58,6 @@ This filter validates if the current request entity contains a valid value for t
     * The filter only applies if the request method is POST.
     * If the frequency value is validated, continue the filter chain.
     * If the frequency value is not found or the value found doesn't match the defined pattern, the filter returns a `403 Bad Request` and interrupts the filter chain.
-
-### ConsumeThePaymentIntent
-
-This filter changes the payment intent status to Consumed.
-* Filter source: [ConsumeThePaymentIntent.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/ConsumeThePaymentIntent.groovy)
-* Process type: **RESPONSE**
-* Filter processing:
-    * If the response status is `201 Created`, the intent status is changed to Consumed.
-    * If the consent type from the inbound request cannot be parsed, a `Bad Request` response is returned.
 
 ### CreateApiClient
 
@@ -199,12 +181,6 @@ This filter checks the incoming detached signature and saves it to the route sta
         * If the b64 claim exists and the API version is 3.1.4 or higher, then it is rejected.
         * If the b64 claim does not exist and the API version is 3.1.4 or higher, then it is accepted and the detached signature is validated as a standard base64 payload.
 
-### ProcessPaymentConsent
-
-This filter prepares the request for Identity Cloud or IDM depending on the request method. On POST, it will prepare the create operation and on GET, the query operation.
-* Filter source: [ProcessPaymentConsent.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/ProcessPaymentConsent.groovy)
-* Process type: **REQUEST**
-
 ### ProcessRegistration
 
 This filter verifies the registration request and prepares the Identity Cloud or AM dynamic client registration JSON.
@@ -247,89 +223,8 @@ This filter checks the consentId in the URI path matches the access token.
 
 This filter gets the intent ID from the access token claims found on the OAuth2 context and saves it on the attributes context.
 * Filter source: [SaveIntentIdOnAttributesContext.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/SaveIntentIdOnAttributesContext.groovy)
-* Process type: **REQUEST**
+* Process type: **REQUEST*
 
-### ScheduledPaymentExecutionTimeVerification
-
-This filter validates if the **requestedExecutionDateTime** parameter in the payload contains a valid date.
-* Filter source: [ScheduledPaymentExecutionTimeVerification.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/ScheduledPaymentExecutionTimeVerification.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * The filter only applies if the request method is POST.
-    * If the requestedExecutionDateTime value is valid, continue the filter chain.
-    * If the requestedExecutionDateTime value is invalid, the filter will return `403 Bad Request` and interrupt the filter chain.
-
-### TranslateAccountsResource
-
-This filter checks permissions and accounts in the authorization response from Identity Cloud or AM.
-* Filter source: [TranslateAccountsResource.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/TranslateAccountsResource.groovy)
-* Process type: **REQUEST**
-* Filter processing: As a prerequisite, a successful policy validation must happen before the policyDecision context can be populated:
-    * Reads the list of granted accounts from the policyDecision context.
-    * Reads the list of granted permissions from the policyDecision context:
-        * If granted accounts or granted permissions are not found, an `Internal Server Error` is returned.
-        * If granted accounts and permissions are found, the filter creates two lists:
-            * grantedAccounts - all the accounts separated by a comma.
-            * grantedPermissions - all the permissions separated by a comma.
-    * The two resulting lists are added to the headers configured in the filter configuration. By default, the accounts are added to the `x-ob-account-ids` header and the permissions are added to the `x-ob-permissions` header.
-
-### TranslateDomesticPaymentFundsConfirmationResource
-
-This filter adjusts the URL for the downstream resource server.
-* Filter source: [TranslatePaymentFundsConfirmationResource.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/TranslatePaymentFundsConfirmationResource.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * Adds amount and version query parameters to the URL. 
-
-### TranslatePaymentResource
-
-This filter adjusts the URL for the downstream resource server.
-* Filter source: [TranslatePaymentResource.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/TranslatePaymentResource.groovy)
-* Process type: **REQUEST**
-
-### ValidateDebtorAccountInRS
-
-This filter validates that the debtor account exists on the RS using account identifiers.
-* Filter source: [ValidateDebtorAccountInRS.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/ValidateDebtorAccountInRS.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * A request is sent to the RS /backoffice/accounts/search/findByAccountIdentifiers endpoint to check if the debtor account is valid.
-        * If the status returned by the backoffice API is `OK`, the filter chain is allowed to continue.
-        * If the status returned by the backoffice API is not `OK`, a `Failed to find the debtor account by account identifiers` error is thrown.
-        * If the status returned by the backoffice API is `BAD_REQUEST`, an `Invalid debtor account, the debtor account provided in the consent does not exist` error is thrown.
-
-### Validate File Consent
-
-This filter sends an asynchronous request to the RS backend in order to validate the XML or JSON file payment file content.
-
-* Filter source: [ValidateFileConsent.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/ValidateFileConsent.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * A request is sent to the RS /backoffice/version/file-payment-consent endpoint to check if the file is valid:
-        * If the status returned by the backoffice API is `OK`, the filter chain is allowed to continue.
-        * If the status returned by the backoffice API is not `OK`, the filter chain is interrupted with a `400 Bad Request` response.
-
-### ValidateIdempotencyKey
-
-This filter checks the incoming `x-idempotency-key` header.
-
-* Filter source: [CheckIdempotencyKey.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/CheckIdempotencyKey.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * The `x-idempotency-key` header is only checked for POST requests.
-        * If the `x-idempotency-key` header is blank, a `Failed to get create the resource, 'x-idempotency-key' header / value expected' error is thrown.
-    * The `x-idempotency-key` header is checked to make sure it does not exceed 40 characters in length.
-    * The `x-idempotency-key` header is checked to make sure it has not expired.
-
-### VRPTypeVerifier
-
-This filter checks the VRPType is equal to Sweeping.
-
-* Filter source: [VRPTypeVerifier.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/VRPTypeVerifier.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * The VRTType only exists if the consent has been submitted via a POST request.
-    * The VRTType is checked to make sure it only exists once and has a value of **Sweeping** as only Sweeping payments are supported.
 
 ## ScriptableHandlers
 
