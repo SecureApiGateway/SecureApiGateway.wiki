@@ -51,4 +51,4 @@ The Transport Key (OBWac) is used to terminate TLS for traffic accessing the Ope
 
 The default configuration of IG assumes that TLS has been terminated in the network ingress layer.
 
-See [Ingress Requirements](Ingress-Requirements-for-Open-Banking#mtls-ingress) for further information.
+See [Set up Ingress](https://github.com/SecureApiGateway/SecureApiGateway/wiki/Set-up-Ingress#mtls-ingress) for further information.
