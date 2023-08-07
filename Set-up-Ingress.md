@@ -137,6 +137,6 @@ Template variables:
 | IG_SVC | Name of k8s service for IG component |  |
 | IG_SVC_PORT | Port that IG_SVC is listening on |  |
 | AM_PATH | Path to the access management route of the Secure API Gateway  | Must match all IG Routes for access management.<br/>Example: `/am/` |
-| RCS_API_PATH | Path to the RCS API route of the Secure API Gateway  | Must match the IG Route for the RCS API: [83 - RCS API](RCS-Routes#83---RCS-API-Access) <br>Example: `/rcs/api` |
+| RCS_API_PATH | Path to the RCS API route of the Secure API Gateway  | Must match the IG Route for the RCS API: [83 - RCS API](RCS-Routes#83---rcs-api-access) <br>Example: `/rcs/api` |
 | RCS_UI_PATH | Path RCS UI route of the Secure API Gateway  | Must match the IG Routes for the RCS UI: [81 - RCS UI](RCS-Routes#81---rcs-ui-access) and [82 - RCS UI](RCS-Routes#82---rcs-ui-access-assets)<br/>Example: `/rcs/ui` |
 | JWKS_PROXY_PATH | Path to the JWKS Proxy route of the Secure API Gateway  | Example: `/jwksproxy` |
