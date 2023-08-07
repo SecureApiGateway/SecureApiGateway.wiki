@@ -89,9 +89,9 @@ Filter configuration for Open Banking UK:
 ### FetchApiClientFilter
 This filter retrieves [ApiClient](#ApiClient) data from Identity Cloud or IDM using the `client_id` from the access_token provided with the request.
 
-The [ApiClient](#ApiClient) object is then made accessible to subsequent filters in the chain via [AttributesContext](https://backstage.forgerock.com/docs/ig/7.3/reference/AttributesContext.html) as key: `"apiClient"`
+The [ApiClient](#ApiClient) object is then made accessible to subsequent filters in the chain via [AttributesContext](https://backstage.forgerock.com/docs/ig/2023.6/reference/AttributesContext.html) as key: `"apiClient"`
 
-This filter relies on the OAuth2Context being present, as this ensures that the request has been authenticated and that the access token is valid; the client_id is extracted from this context. Therefore, this filter must be installed after a filter that adds the context, such as: [OAuth2ResourceServerFilter](https://backstage.forgerock.com/docs/ig/7.3/reference/Filters.html#OAuth2ResourceServerFilter).
+This filter relies on the OAuth2Context being present, as this ensures that the request has been authenticated and that the access token is valid; the client_id is extracted from this context. Therefore, this filter must be installed after a filter that adds the context, such as: [OAuth2ResourceServerFilter](https://backstage.forgerock.com/docs/ig/2023.6/reference/Filters.html#OAuth2ResourceServerFilter).
 
 #### Usage
 ```
@@ -125,7 +125,7 @@ Reference of the handler to use to call Identity Cloud or IDM; this handler must
 }
 ```
 ### FetchTrustedDirectoryFilter
-This filter retrieves [TrustedDirectory](#TrustedDirectory) configuration from a [TrustedDirectoryService](#TrustedDirectoryService) and adds it to the [AttributesContext](https://backstage.forgerock.com/docs/ig/7.3/reference/AttributesContext.html) so that it can be used by subsequent filters. The configuration is available via the `"trustedDirectory"` key of the AttributesContext.
+This filter retrieves [TrustedDirectory](#TrustedDirectory) configuration from a [TrustedDirectoryService](#TrustedDirectoryService) and adds it to the [AttributesContext](https://backstage.forgerock.com/docs/ig/2023.6/reference/AttributesContext.html) so that it can be used by subsequent filters. The configuration is available via the `"trustedDirectory"` key of the AttributesContext.
 
 This filter must be installed after a filter that adds the ApiClient context, typically: [FetchApiClientFilter](#fetchapiclientfilter).
 
@@ -156,7 +156,7 @@ Reference to a [TrustedDirectoryService](#TrustedDirectoryService) instance. Thi
 ### FetchApiClientJwksFilter
 This filter retrieves the [JWKS](https://www.rfc-editor.org/rfc/rfc7517) (JWK Set) containing the keys for an ApiClient that is registered with a TrustedDirectory.
 
-The data is then made available as an `org.forgerock.json.jose.jwk.JWKSet` via key: `"apiClientJwkSet"` of the [AttributesContext](https://backstage.forgerock.com/docs/ig/7.3/reference/AttributesContext.html).
+The data is then made available as an `org.forgerock.json.jose.jwk.JWKSet` via key: `"apiClientJwkSet"` of the [AttributesContext](https://backstage.forgerock.com/docs/ig/2023.6/reference/AttributesContext.html).
 
 This filter relies on both ApiClient and TrustedDriectory data being available in the attributes context, therefore it needs to be installed after filters that set these attributes, typically: [FetchApiClientFilter](#FetchApiClientFilter) and [FetchTrustedDirectoryFilter](#FetchTrustedDirectoryFilter).
 
@@ -295,7 +295,7 @@ Defaults to: 100
 
 Specifies that each entry should be automatically removed from the cache once a fixed duration has elapsed after either the entry was created or the entry's value was updated.
 
-The [duration](https://backstage.forgerock.com/docs/ig/7.3/reference/preface.html#definition-duration) type is a lapse of time expressed in English.
+The [duration](https://backstage.forgerock.com/docs/ig/2023.6/reference/preface.html#definition-duration) type is a lapse of time expressed in English.
 
 Defaults to: "5 minutes"
 
