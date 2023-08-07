@@ -1,6 +1,6 @@
 ## Introduction
 
-As previously noted, SAPI-G meets the FAPI standards; see [How does SAPI-G use and enforce FAPI?](FAPI-Security-Profiles#How-does-SAPI-G-use-and-enforce-FAPI) for further information. 
+As previously noted, SAPI-G meets the FAPI standards; see [How does SAPI-G use and enforce FAPI?](FAPI-Security-Profiles#how-does-sapi-g-use-and-enforce-fapi) for further information. 
 
 For all types of business API, the following types of routes need to be implemented for SAPI-G:
  
@@ -17,7 +17,7 @@ To add a new route for a custom API:
 1. Navigate to config > 7.2.0 > securebanking > ig > routes > routes-service in the [secure-api-gateway-ob-uk](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk) repository.
 1. Create a new route in this location.
 1. Add the route condition endpoint defined in the relevant specification. For Open Banking APIs, see the [Open Banking specification](https://openbankinguk.github.io/read-write-api-site3/v3.1.10/profiles/read-write-data-api-profile.html#overview).
-1. Add the SAPI-G FAPI compliant chain of filters and handlers: [SBAT Fapi Interaction Filter Chain](#SBAT-Fapi-Interaction-Filter-Chain).
+1. Add the SAPI-G FAPI compliant chain of filters and handlers: [SBAT Fapi Interaction Filter Chain](#sbat-fapi-interaction-filter-chain).
 1. Add custom filters and handlers as needed to meet your requirements for specific use cases.
 
 
