@@ -14,8 +14,6 @@ Discovery routes include the following:
 |---------------------------------------------------------------------------------------------------------------------------------|------------|------------|---------------------------------------------------------|
 | [UriPathRewriteFilter](https://backstage.forgerock.com/docs/ig/2023.6/reference/UriPathRewriteFilter.html)                         | OOTB       | Response   | Adjusts the inbound URL to the resource server base URL |
 | [HeaderFilter](https://backstage.forgerock.com/docs/ig/2023.6/reference/HeaderFilter.html)                                         | OOTB       | Request    | Adds host header to downstream request                  |
-| [FilterRSUrls](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#filterrsurls) | Scriptable | Request    | Adjusts RS endpoints to IG protected URLs               |
-
 
 ## 02 - Open Banking AS Metadata
 
