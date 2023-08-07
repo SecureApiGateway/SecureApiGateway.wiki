@@ -72,12 +72,6 @@ This filter ensures the authorize request object is FAPI compliant.
 * Filter source: [FapiCompliantAuthorizeRequestFilter.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/FapiCompliantAuthorizeRequestFilter.groovy)
 * Process type: **REQUEST**
 
-### FilterRSUrls
-
-This filter converts the RS endpoints to IG protected URLs. 
-* Filter source: [ProcessRs.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/ProcessRs.groovy)
-* Process type: **REQUEST**
-
 ### GetResourceOwnerIdFromConsent
 
 This filter fetches the Open Banking consent from Identity Cloud or IDM to get the resource owner ID.
