@@ -17,7 +17,7 @@ To add a new route for a custom API:
 1. Navigate to config > 7.2.0 > securebanking > ig > routes > routes-service in the [secure-api-gateway-ob-uk](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk) repository.
 1. Create a new route in this location.
 1. Add the route condition endpoint defined in the relevant specification. For Open Banking APIs, see the [Open Banking specification](https://openbankinguk.github.io/read-write-api-site3/v3.1.10/profiles/read-write-data-api-profile.html#overview).
-1. Add the SAPI-G FAPI compliant chain of filters and handlers: [SBAT Fapi Interaction Filter Chain](#sbat-fapi-interaction-filter-chain).
+1. Add the SAPI-G FAPI compliant chain of filters and handlers: [SBAT Fapi Interaction Filter Chain](s#sbat-fapi-interaction-filter-chain).
 1. Add custom filters and handlers as needed to meet your requirements for specific use cases.
 
 
@@ -31,7 +31,7 @@ Refer to the Open Banking conformant routes that are prebuilt for more informati
 #### SBAT Fapi Interaction Filter Chain
 
 This filter chain sets the `x-fapi-interaction-id` header (if it's not provided in the request) and also sets the transaction context to the `x-fapi-interaction-id` value. This means that if the `TransactionIdOutboundFilter` is specified on any handlers used by the chain, the `x-fapi-interaction-id` value will be passed onward in the `X-ForgeRock-TransactionId` header.
-* Filter chain source: [SBAT Fapi Interaction Filter Chain](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.1.0/securebanking/ig/config/dev/config/config.json#L147)
+* Filter chain source: [SBAT Fapi Interaction Filter Chain](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/config/dev/config/config.json#L147)
 
 ##### FapiInteractionIdFilter
 
@@ -41,7 +41,7 @@ This filter adds the `x-fapi-interaction-id` header to the request if it does no
 ##### FapiTransactionIdFilter
 
 This filter copies the `x-fapi-interaction-id` header to the TransactionIdContext (`X-ForgeRock-TransactionID` header).
-* Filter source: [FapiTransactionIdFilter](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/FapiTransactionIdFilter.groovy)
+* Filter source: [FapiTransactionIdFilter](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/FapiTransactionIdFilter.groovy)
 * Filter processing:
     * The script sets the TransactionIdContext to the same value as the `x-fapi-interaction-id` header if it is set. This means that the `X-ForgeRock-TransactionID` header sent to Identity Cloud or the Identity Platform will have the same value as the `x-fapi-interaction-id` header, which allows you to find all related log entries when a TPP provides a customer with the `x-fapi-interaction-id` value returned in a failing request's response headers.
 
@@ -56,8 +56,8 @@ This filter logs any unhandled exceptions, installed after the FapiTransactionId
 ##### FapiCompliantAuthorizeRequestFilter
 
 This filter checks that calls to the /authorize endpoint are correctly formed and valid.
-* Filter source: [FapiCompliantAuthorizeRequestFilter.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/FapiCompliantAuthorizeRequestFilter.groovy)
+* Filter source: [FapiCompliantAuthorizeRequestFilter.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/FapiCompliantAuthorizeRequestFilter.groovy)
 * Filter processing:
-  * This filter ensures that the API is both OAuth 2.0 and FAPI compliant. See details inside the [script implementation](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.1.0/securebanking/ig/scripts/groovy/FapiCompliantAuthorizeRequestFilter.groovy).  
+  * This filter ensures that the API is both OAuth 2.0 and FAPI compliant. See details inside the [script implementation](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/FapiCompliantAuthorizeRequestFilter.groovy).  
 
 
