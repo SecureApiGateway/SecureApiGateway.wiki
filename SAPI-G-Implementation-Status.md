@@ -5,7 +5,7 @@ This page is kept up to date with information about the functionality offered by
 ## Contents
 
 [How Status is Reported](SAPI-G-Implementation-Status#how-status-is-reported)  
-[Supported UK Open Banking Journeys](SAPI-G-Implementation-Status#journeys)
+[Supported UK Open Banking Journeys](SAPI-G-Implementation-Status#journeys)  
 [What will be in the next version?](SAPI-G-Implementation-Status#what-will-be-in-the-next-version?)
 
 ## How Status is reported 
