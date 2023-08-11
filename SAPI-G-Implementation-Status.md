@@ -6,6 +6,7 @@ This page is kept up to date with information about the functionality offered by
 
 [How Status is Reported](SAPI-G-Implementation-Status#how-status-is-reported)  
 [Supported UK Open Banking Journeys](SAPI-G-Implementation-Status#journeys)
+[What will be in the next version?](SAPI-G-Implementation-Status#what-will-be-in-the-next-version?)
 
 ## How Status is reported 
 
@@ -98,3 +99,7 @@ As can be seen, each journey will involve most of the repositories that make up 
 | CIBA    | Not Implemented |
 
 
+## What will be in the next version?
+The team are currently working on v2.0, which is due for release in Q3 2023. Version 2.0 changes how Consents are managed. The feedback we've had from customers is that the architecure of v1.0 of SAPI-G makes sense when running a test facility or API sandbox, it doesn't lend itself to production sysetems. This is because SAPI-G has taken the approach of managing consents when in almost all cases the API provider will have existing complex consent management systems in place, and have a hard requirement to manage consents within those existing systems. 
+
+So in v2 of SAPI-G, consents will be managed by the RS. This is actually a much cleaner architecture, and it means SAPI-G becomes even more focused on providing IAM for APIs, with consent being simply another resource managed by the API Provider.
