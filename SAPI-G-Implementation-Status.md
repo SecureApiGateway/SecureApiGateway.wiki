@@ -104,4 +104,4 @@ The team are currently working on v2.0, which is due for release in Q3 2023. Ver
 
 So in v2 of SAPI-G, consents will be managed by the RS. This is actually a much cleaner architecture, and it means SAPI-G becomes even more focused on providing IAM for APIs, with consent being simply another resource managed by the API Provider.
 
-> Release 2.0 released August 2023 [Release 2.0.x (Blur) - Breaking changes](ChangeLog-2.0.x.md)
+> Release 2.0 released August 2023 [Release 2.0.x (Blur) - Breaking changes](ChangeLog-2-0-x.md)
