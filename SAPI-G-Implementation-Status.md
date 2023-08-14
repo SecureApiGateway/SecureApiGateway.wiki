@@ -75,12 +75,12 @@ As can be seen, each journey will involve most of the repositories that make up 
 | Domestic VRP Payments Consents | v1.0.0 | v2.0.0 |
 | Domestic VRP Payments          | v1.0.0 | v2.0.0 |
 
-#### Funds Conformation API
+#### Funds Confirmation API
 
 | Open Banking API           | Tag    |
 |----------------------------|--------|
-| Funds Conformation Consent | v2.0.0 |
-| Funds Conformation         | v2.0.0 |
+| Funds Confirmation Consent | v2.0.0 |
+| Funds Confirmation         | v2.0.0 |
 
 #### Event Notification API
 
@@ -93,10 +93,10 @@ As can be seen, each journey will involve most of the repositories that make up 
 
 ### Security Profiles
 
-| Profile | Tag            |
-|---------|-----------------|
-| FAPI    | v1.0.0          |
-| CIBA    | Not Implemented |
+| Profile | Tag             | Tag             |
+|---------|-----------------|-----------------|
+| FAPI    | v1.0.0          | v2.0.0          |
+| CIBA    | Not Implemented | Not Implemented |
 
 
 ## What will be in the next version?
