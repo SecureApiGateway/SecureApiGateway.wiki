@@ -4,15 +4,6 @@
 
 **Last versions**
 
-| component        | Helm chart version | Full changelog                                                                                                          |
-|------------------|--------------------|-------------------------------------------------------------------------------------------------------------------------|
-| Common           | `2.0.0`            | [compare v1.0.5 vs v2.0.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-common/compare/v1.0.5...v2.0.0) |
-| IG               | `2.0.0`            | [compare v1.0.3 vs v2.0.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/compare/v1.0.3...v2.0.0)        |
-| RS               | `2.0.1`            | [compare v2.0.0 vs v2.0.1](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-rs/compare/v2.0.0...v2.0.1)     |
-| RCS              | `2.0.1`            | [compare v2.0.0 vs v2.0.1](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-rcs/compare/v2.0.0...v2.0.1)    |
-| RCS-UI           | `2.0.0`            | [compare v1.0.4 vs v2.0.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-ui/compare/v1.0.4...v2.0.0)     |
-| Functional Tests | `2.0.0`            | N/A                                                                                                                     |
-
 | Component          | tag    | artifact | docker | helm chart | Change log                                                                                       |
 |--------------------|--------|----------|--------|------------|--------------------------------------------------------------------------------------------------|
 | Parent             | v2.0.0 | 2.0.0    |        |            | [2.0.0](https://github.com/SecureApiGateway/secure-api-gateway-parent/releases/tag/v2.0.0)       |
