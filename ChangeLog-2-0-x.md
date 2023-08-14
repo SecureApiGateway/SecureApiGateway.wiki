@@ -31,6 +31,7 @@
 #### Breaking Changes
 
 ---
+
 In the previous versions the business logic regarding consent flows are delegated to IG
 as it is the component used to store the intents in IDM
 but from the customer point of view could be tricky to understand which are the processes of filter routes,
@@ -50,6 +51,7 @@ from the current version the SAPIG will achieve the below specs
 
 | IG |
 |----|
+
 - Upgrade `IG` version to 7.2.0
 - Upgrade routes to work with `Test Facility Bank (RS)` through a reverse proxy
 - Clean up and removed OB Consent Biz logic filters and deprecated Filters
@@ -59,22 +61,26 @@ from the current version the SAPIG will achieve the below specs
 
 | Remote Consent Service (RCS) |
 |------------------------------|
+
 - Now is responsible to managing the consent objects in a MongoDB as dedicated consent store
 - Expose a `Consent Store Client API` to be used by other components to do operations on consents
     - Provides an Internal API to support the persistence operations for consents stored in mongoDB
 
 | Remote Consent Service User Interface (RCS-UI) |
 |------------------------------------------------|
+
 - Support for `Confirmation of funds consent` PSU authorisation journey.
 
 | Test Facility Bank (RS) |
 |-------------------------|
+
 - Implements all consents and access resources OB APIs
 - Extendable validation framework [secure-api-gateway-ob-uk-rs-validation](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-rs/tree/master/secure-api-gateway-ob-uk-rs-validation)
 - Added a register File payment service to manage file types payment processors, supported as default the OB file types defined, now the customer can register new custom file types to support different formats plugging custom file payment processors to process custom file types.
 
 | Confirmation of Funds API |
 |---------------------------|
+
 - Confirmation of Funds API profile implementation [confirmation-of-funds-api-profile v3.1.10](https://openbankinguk.github.io/read-write-api-site3/v3.1.10/profiles/confirmation-of-funds-api-profile.html)
 
 

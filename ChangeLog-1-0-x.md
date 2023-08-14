@@ -31,6 +31,7 @@
 
 | Trusted Directory |
 |-------------------|
+
 There was an API to obtain the pem and key file for the TLS certs, but not for the Signing certs.
 
 Added new method to allow clients to obtain the tls key/pem pair from the `JWKS` issued by IG and one for the sig key/pem pair too, 
@@ -43,6 +44,7 @@ One that uses OB Certs and one that uses IG issues certs, and the rest of the co
 
 | Payment initiation |
 |--------------------|
+
 In the payment initiation, the debtor account is optional as the `PISP` may not know the account
 identification details for the PSU.
 
@@ -51,6 +53,7 @@ When the `PISP` knows the account identification, the debtor account is provided
 Now the Resource Consent Service user App, displays the consent details with a preselected
 account that match with the debtor account provided in the consent, otherwise the app will display the
 user accounts to be selected.
+
 ---
 The `Initiation` and `Risk sections` of the `domestic-payment` request must match the `Initiation` and `Risk` sections of the corresponding `domestic-payment-consent` request.
 
@@ -65,6 +68,7 @@ To compare date times between different objects using the date time must have th
 
 | Payment initiation |
 |--------------------|
+
 All elements in the Initiation payload that are specified by the `PISP` must not be changed via the ASPSP as this is part of formal consent from the PSU.
 
 In the payment initiation, the debtor account is optional as the `PISP` may not know the account
@@ -82,6 +86,7 @@ in an external field without modify the payment consent that will remain exactly
 
 | FAPI |
 |------|
+
 The OB spec, since version v3.1.2 are aligned with FAPI Implementer's Draft 2.
 
 Changes for alignment with FAPI Implementer's Draft 2:
@@ -163,6 +168,7 @@ This comparison prevents access the resources with an access token obtained from
 
 | Validation Framework |
 |----------------------|
+
 Now the Secure API Gateway provides a validation framework which can be used to validate the consents and payment actions.
 This framework has been designed:
 - To be plugged into any `Test facility Bank`, so that it can be leveraged in our `Test facility Bank` simulator or a custom written `Test facility Bank` provided by a client.
@@ -171,11 +177,13 @@ This framework has been designed:
 
 | Test Facility |
 |---------------|
+
 Now Secure API Gateway provides an API to push `psu` (bank customers) account data, so that the customers can push to the platform his own users and accounts data for test purposes.
 See: https://github.com/SecureApiGateway/SecureApiGateway/wiki/Create-test-facility-bank-users-and-data
 
 | Architecture |
 |--------------|
+
 The current architecture is hampered by storing consents in IDM, which has forced a lot of OB biz logic to get pushed into IG.
 This release has been build to make ready the switch from IDM to MongoDB to store the consents.
 
@@ -191,22 +199,27 @@ Preparing the Secure API Gateway platform transition to:
 
 | Payment initiation |
 |--------------------|
+
 `ReadRefundAccount` optional field has been fixed for all payments to populate properly the `Refund.Account` in the payment response when the `ReadRefundAccount` is `Yes`.
 
 | VRP payments |
 |--------------|
+
 VRP funds confirmation request must call the API using POST instead of GET.
 
 | International Payments |
 |------------------------|
+
 Deleted wrong validation, required that the values of `CurrencyOfTransfer` and `ExchangeRateInformation/UnitCurrency` matches.
 
 | Consent Journey |
 |-----------------|
+
 Fixed `Bad Request` error when the `psu` (bank customer) rejects a consent.
 
 | IG |
 |----|
+
 Fixed IG groovy script that validates the consent status when a TPP call the API `Payment Funds Confirmation` before submit a payment, the consent status must be `Authorised` to accept the request, otherwise the request will be rejected with the proper error `"ErrorCode": "UK.OBIE.Resource.InvalidConsentStatus"`
 
 </details>
