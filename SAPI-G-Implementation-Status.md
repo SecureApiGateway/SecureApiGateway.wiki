@@ -7,6 +7,7 @@ This page is kept up to date with information about the functionality offered by
 [How Status is Reported](SAPI-G-Implementation-Status#how-status-is-reported)  
 [Supported UK Open Banking Journeys](SAPI-G-Implementation-Status#journeys)  
 [What will be in the next version?](SAPI-G-Implementation-Status#what-will-be-in-the-next-version?)
+[Releases](SAPI-G-Implementation-Status#Releases)
 
 ## How Status is reported 
 
@@ -105,3 +106,9 @@ The team are currently working on v2.0, which is due for release in Q3 2023. Ver
 So in v2 of SAPI-G, consents will be managed by the RS. This is actually a much cleaner architecture, and it means SAPI-G becomes even more focused on providing IAM for APIs, with consent being simply another resource managed by the API Provider.
 
 > Release 2.0 released August 2023 [Release 2.0.x (Blur) - Breaking changes](ChangeLog-2-0-x.md)
+
+## Releases
+| Release       | Date        | Change log                                                 |
+|---------------|-------------|------------------------------------------------------------|
+| Release 1.0.x | May 2023    | [Release 1.0.x (Aerosmith)](ChangeLog-1-0-x)               |
+| Release 2.0.x | August 2023 | [Release 2.0.x (Blur) - Breaking changes](ChangeLog-2-0-x) |
