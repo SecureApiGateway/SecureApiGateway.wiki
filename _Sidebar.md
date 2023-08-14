@@ -1,5 +1,7 @@
 * [The Secure API Gateway (SAPI-G) Documentation](Home)
     * [SAPI-G Implementation Status](SAPI-G-Implementation-Status)
+        * [Release 1.0.x (Aerosmith)](ChangeLog-1.0.x.md)
+        * [Release 2.0.x (Blur) - Breaking changes](ChangeLog-2.0.x.md)
     * [Understanding SAPI-G](Understanding-SAPI-G)
         * [What is SAPI-G?](What-is-SAPI-G%3F)
             * [Supported Use Cases](Supported-Use-Cases)

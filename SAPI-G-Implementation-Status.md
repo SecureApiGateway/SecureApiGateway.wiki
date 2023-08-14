@@ -34,53 +34,53 @@ As can be seen, each journey will involve most of the repositories that make up 
 
 #### Accounts and Transactions APIs
 
-| Open Banking API   | Tag    | Tag    | Tag  |
-|--------------------|--------|--------|------|
-| Account Consents   | Alpha1 | Alpha2 |v1.0.0|
-| Accounts           | Alpha1 | Alpha2 |v1.0.0|
-| Balances           | Alpha1 | Alpha2 |v1.0.0|
-| Transactions       | Alpha1 | Alpha2 |v1.0.0|
-| Beneficiaries      | Alpha1 | Alpha2 |v1.0.0|
-| Direct Debits      | Alpha1 | Alpha2 |v1.0.0|
-| Standing Orders    | Alpha1 | Alpha2 |v1.0.0|
-| Products           | Alpha1 | Alpha2 |v1.0.0|
-| Offers             | Alpha1 | Alpha2 |v1.0.0|
-| Parties            | Alpha1 | Alpha2 |v1.0.0|
-| Scheduled Payments | Alpha1 | Alpha2 |v1.0.0|
-| Statements         | Alpha1 | Alpha2 |v1.0.0|
+| Open Banking API   | Tag    | Tag    | Tag    | Tag    |
+|--------------------|--------|--------|--------|--------|
+| Account Consents   | Alpha1 | Alpha2 | v1.0.0 | v2.0.0 |
+| Accounts           | Alpha1 | Alpha2 | v1.0.0 | v2.0.0 |
+| Balances           | Alpha1 | Alpha2 | v1.0.0 | v2.0.0 |
+| Transactions       | Alpha1 | Alpha2 | v1.0.0 | v2.0.0 |
+| Beneficiaries      | Alpha1 | Alpha2 | v1.0.0 | v2.0.0 |
+| Direct Debits      | Alpha1 | Alpha2 | v1.0.0 | v2.0.0 |
+| Standing Orders    | Alpha1 | Alpha2 | v1.0.0 | v2.0.0 |
+| Products           | Alpha1 | Alpha2 | v1.0.0 | v2.0.0 |
+| Offers             | Alpha1 | Alpha2 | v1.0.0 | v2.0.0 |
+| Parties            | Alpha1 | Alpha2 | v1.0.0 | v2.0.0 |
+| Scheduled Payments | Alpha1 | Alpha2 | v1.0.0 | v2.0.0 |
+| Statements         | Alpha1 | Alpha2 | v1.0.0 | v2.0.0 |
 
 #### Payments Initiation APIs
 
-| Open Banking API                         | Tag             | Tag    | Tag  |
-|------------------------------------------|-----------------|--------|------|
-| Domestic Payment Consents                | Alpha1          | Alpha2 |v1.0.0|
-| Domestic Payments                        | Alpha1          | Alpha2 |v1.0.0|
-| Domestic Scheduled Payment Consents      | Alpha1          | Alpha2 |v1.0.0|
-| Domestic Scheduled Payment               | Alpha1          | Alpha2 |v1.0.0|
-| Domestic Standing Order Consents         | Alpha1          | Alpha2 |v1.0.0|
-| Domestic Standing Order                  | Alpha1          | Alpha2 |v1.0.0|
-| International Payment Consents           | Not Implemented | Alpha2 |v1.0.0|
-| International Payment                    | Not Implemented | Alpha2 |v1.0.0|
-| International Scheduled Payment Consents | Not Implemented | Alpha2 |v1.0.0|
-| International Scheduled Payment          | Not Implemented | Alpha2 |v1.0.0|
-| International Standing Order Consents    | Not Implemented | Alpha2 |v1.0.0|
-| International Standing Order             | Not Implemented | Alpha2 |v1.0.0|
-| File Payment Consents                    | Not Implemented | Alpha2 |v1.0.0|
-| File Payments                            | Not Implemented | Alpha2 |v1.0.0|
+| Open Banking API                         | Tag             | Tag    | Tag    | Tag    |
+|------------------------------------------|-----------------|--------|--------|--------|
+| Domestic Payment Consents                | Alpha1          | Alpha2 | v1.0.0 | v2.0.0 |
+| Domestic Payments                        | Alpha1          | Alpha2 | v1.0.0 | v2.0.0 |
+| Domestic Scheduled Payment Consents      | Alpha1          | Alpha2 | v1.0.0 | v2.0.0 |
+| Domestic Scheduled Payment               | Alpha1          | Alpha2 | v1.0.0 | v2.0.0 |
+| Domestic Standing Order Consents         | Alpha1          | Alpha2 | v1.0.0 | v2.0.0 |
+| Domestic Standing Order                  | Alpha1          | Alpha2 | v1.0.0 | v2.0.0 |
+| International Payment Consents           | Not Implemented | Alpha2 | v1.0.0 | v2.0.0 |
+| International Payment                    | Not Implemented | Alpha2 | v1.0.0 | v2.0.0 |
+| International Scheduled Payment Consents | Not Implemented | Alpha2 | v1.0.0 | v2.0.0 |
+| International Scheduled Payment          | Not Implemented | Alpha2 | v1.0.0 | v2.0.0 |
+| International Standing Order Consents    | Not Implemented | Alpha2 | v1.0.0 | v2.0.0 |
+| International Standing Order             | Not Implemented | Alpha2 | v1.0.0 | v2.0.0 |
+| File Payment Consents                    | Not Implemented | Alpha2 | v1.0.0 | v2.0.0 |
+| File Payments                            | Not Implemented | Alpha2 | v1.0.0 | v2.0.0 |
 
 #### Variable Recurring Payments
 
-| Open Banking API               | Tag             | Tag            |  Tag   |
-|--------------------------------|-----------------|----------------|--------|
-| Domestic VRP Payments Consents | Not Implemented |Not Implemented |V.1.0.0 |
-| Domestic VRP Payments          | Not Implemented |Not Implemented |V.1.0.0 |
+| Open Banking API               | Tag    | Tag    |
+|--------------------------------|--------|--------|
+| Domestic VRP Payments Consents | v1.0.0 | v2.0.0 |
+| Domestic VRP Payments          | v1.0.0 | v2.0.0 |
 
 #### Funds Conformation API
 
-| Open Banking API           | Tag             |
-|----------------------------|-----------------|
-| Funds Conformation Consent | Not Implemented |
-| Funds Conformation         | Not Implemented |
+| Open Banking API           | Tag    |
+|----------------------------|--------|
+| Funds Conformation Consent | v2.0.0 |
+| Funds Conformation         | v2.0.0 |
 
 #### Event Notification API
 
@@ -103,3 +103,5 @@ As can be seen, each journey will involve most of the repositories that make up 
 The team are currently working on v2.0, which is due for release in Q3 2023. Version 2.0 changes how Consents are managed. The feedback we've had from customers is that the architecure of v1.0 of SAPI-G makes sense when running a test facility or API sandbox, it doesn't lend itself to production sysetems. This is because SAPI-G has taken the approach of managing consents when in almost all cases the API provider will have existing complex consent management systems in place, and have a hard requirement to manage consents within those existing systems. 
 
 So in v2 of SAPI-G, consents will be managed by the RS. This is actually a much cleaner architecture, and it means SAPI-G becomes even more focused on providing IAM for APIs, with consent being simply another resource managed by the API Provider.
+
+> Release 2.0 released August 2023 [Release 2.0.x (Blur) - Breaking changes](ChangeLog-2.0.x.md)
