@@ -25,10 +25,10 @@ As can be seen, each journey will involve most of the repositories that make up 
 
 ### Dynamic Client Registration
 
-| Version | Tag                       | Tag                       |
-|---------|---------------------------|---------------------------|
-| 3.2     | Alpha1                    | Alpha2                    |
-| 3.3     | Not Implemented (No CIBA) | Not Implemented (No CIBA) |
+| Version | Tag                       | Tag                       | Tag                       | Tag                       |
+|---------|---------------------------|---------------------------|---------------------------|---------------------------|
+| 3.2     | Alpha1                    | Alpha2                    | 1.0.0                     | 2.0.0                     |
+| 3.3     | Not Implemented (No CIBA) | Not Implemented (No CIBA) | Not Implemented (No CIBA) | Not Implemented (No CIBA) |
 
 ### Open Banking APIs 
 
