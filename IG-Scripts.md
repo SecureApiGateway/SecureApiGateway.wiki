@@ -60,25 +60,11 @@ This filter registers the TPP organisation and OAuth 2.0 client in Identity Clou
     * Reads the OIDC dynamic registration response and creates the **apiClientOrg** managed object in Identity Cloud or IDM.
         * If there isn't any registration data in the response, a `Bad Request` response is returned.
 
-### EncodeInitiation
-
-This filter base64 encodes the payment request for safe transmission to the policy engine.
-* Filter source: [EncodeInitiation.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/EncodeInitiation.groovy)
-* Process type: **REQUEST**
-
 ### FapiAuthorizeRequestFilter
 
 This filter ensures the authorize request object is FAPI compliant.
 * Filter source: [FapiCompliantAuthorizeRequestFilter.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/FapiCompliantAuthorizeRequestFilter.groovy)
 * Process type: **REQUEST**
-
-### GetResourceOwnerIdFromConsent
-
-This filter fetches the Open Banking consent from Identity Cloud or IDM to get the resource owner ID.
-* Filter source: [GetResourceOwnerIdFromConsent.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/GetResourceOwnerIdFromConsent.groovy)
-* Process type: **REQUEST**
-* Filter processing:
-    * If the consent status is invalid, it can't be parsed from the inbound request or doesn't have an associated apiClient, a `Bad Request` response is returned.
 
 ### Grant Type Verifier
 
