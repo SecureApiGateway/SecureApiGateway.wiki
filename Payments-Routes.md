@@ -553,7 +553,7 @@ This route is used to patch IDM with the content of the JSON / XML file payment 
 | [SaveIntentIdOnAttributesContext](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#saveintentidonattributescontext) | Scriptable | Request    | Gets the intent id from the access token claims and saves it on the attributes context    |
 | [RequestEntityConsentIdValidator](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#requestentityconsentidvalidator) | Scriptable | Request    | Checks the consent submitted matches the consent from the access token    |
 | [AuditConsent](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Scripts#auditconsent)                                                                           | Scriptable | Request    | Prepares the consent audit trail in JSON format                                                 |
-| [HeaderFilter](https://backstage.forgerock.com/docs/ig/2023.6/reference/HeaderFilter.html)                                                                                                                   | OOTB       | Request    | Adds host header for downstream resource server  
+| [HeaderFilter](https://backstage.forgerock.com/docs/ig/2023.6/reference/HeaderFilter.html)                                                                                                                   | OOTB       | Request    | Adds host header for downstream resource server  |
 
 ## 64 - Open Banking Domestic VRPS Submission
 * Protected system: Resource Server
