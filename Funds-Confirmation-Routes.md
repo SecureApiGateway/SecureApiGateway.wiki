@@ -3,7 +3,7 @@ Funds Confirmation routes include the following:
 * [67 - Open Banking Funds Confirmation Availability](#67---open-banking-funds-confirmation-availability)
 
 ## 66 - Open Banking RS Funds confirmation Consent
-* Protect system: Identity Cloud
+* Protect system: Resource Server
 * Resources protected by te route: `/cbpii/funds-confirmation-consents`
 * Filters chain:
 

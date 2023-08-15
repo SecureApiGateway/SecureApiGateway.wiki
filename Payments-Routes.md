@@ -51,7 +51,7 @@ Payments routes include the following:
 
 
 ## 31 - Open Banking RS Payment Consent
-* Protected system: Identity Cloud or IDM
+* Protected system: Resource Server
 * Resources protected by the route: `/pisp/domestic-payment-consents((?!funds-confirmation).)*$`
 * Filters chain:
 
@@ -109,7 +109,7 @@ Payments routes include the following:
 
 ## 35 - Open Banking RS Scheduled Payment Consent
 
-* Protected system: Identity Cloud or IDM
+* Protected system: Resource Server
 * Resources protected by the route: `/pisp/domestic-scheduled-payment-consents((?!funds-confirmation).)*$`
 * Filters chain:
 
@@ -167,7 +167,7 @@ Payments routes include the following:
 
 ## 40 - Open Banking RS Domestic Standing Order Consent
 
-* Protected system: Identity Cloud or IDM
+* Protected system: Resource Server
 * Resources protected by the route: `/pisp/domestic-standing-order-consents`
 * Filters chain:
 
@@ -225,7 +225,7 @@ Payments routes include the following:
 
 ## 45 - Open Banking RS International Payment Consent
 
-* Protected system: Identity Cloud or IDM
+* Protected system: Resource Server
 * Resources protected by the route: `/pisp/international-payment-consents`
 * Filters chain:
 
@@ -302,7 +302,7 @@ Payments routes include the following:
 
 ## 50 - Open Banking RS International Scheduled Payment Consent
 
-* Protected system: Identity Cloud or IDM
+* Protected system: Resource Server
 * Resources protected by the route: `/pisp/international-scheduled-payment-consents`
 * Filters chain:
 
@@ -379,7 +379,7 @@ Payments routes include the following:
 
 ## 55 - Open Banking RS International Standing Order Consent
 
-* Protected system: Identity Cloud or IDM
+* Protected system: Resource Server
 * Resources protected by the route: `/pisp/international-standing-order-consents`
 * Filters chain:
 
@@ -438,7 +438,7 @@ Payments routes include the following:
 
 ## 58 - Open Banking RS File Payment Consent
 
-* Protected system: Identity Cloud or IDM
+* Protected system: Resource Server
 * Resources protected by the route: `/pisp/file-payment-consents`
 * Filters chain:
 
@@ -460,7 +460,7 @@ Payments routes include the following:
 
 This route is used to patch IDM with the content of the JSON / XML file payment content.
 
-* Protected system: Identity Cloud or IDM
+* Protected system: Resource Server
 * Resources protected by the route: `/pisp/file-payment-consents`
 * Filters chain:
 
@@ -519,7 +519,7 @@ This route is used to patch IDM with the content of the JSON / XML file payment 
 
 ## 62 - Open Banking RS Domestic VRP Consent
 
-* Protected system: Identity Cloud or IDM
+* Protected system: Resource Server
 * Resources protected by the route: `/pisp/domestic-vrp-consents`
 * Filters chain:
 

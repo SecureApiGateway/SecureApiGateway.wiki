@@ -5,7 +5,7 @@ Accounts access routes include the following:
 
 ## 10 - Open Banking Account Access Consent
 
-* Protected system: Identity Cloud or IDM
+* Protected system: Resource Server
 * Resources protected by the route: `/aisp/account-access-consents`
 * Filters chain:
 
