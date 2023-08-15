@@ -10,7 +10,7 @@
 | Commons            | v2.0.0 | 2.0.0    |        |            | [2.0.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-common/releases/tag/v2.0.0) |
 | IG                 | v2.0.0 | 2.0.0    | 2.0.0  |            | [2.0.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/releases/tag/v2.0.0)        |
 | RCS                | v2.0.1 | 2.0.1    | 2.0.1  | 2.0.1      | [2.0.1](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-rcs/releases/tag/v2.0.1)    |
-| RS                 | v2.0.1 | 2.0.1    | 2.0.1  | 2.0.1      | [2.0.1](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-rcs/releases/tag/v2.0.1)    |
+| RS                 | v2.0.1 | 2.0.1    | 2.0.1  | 2.0.1      | [2.0.1](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-rs/releases/tag/v2.0.1)     |
 | RCS-UI             | v2.0.0 | 2.0.0    | 2.0.0  | 2.0.0      | [2.0.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-ui/releases/tag/v2.0.0)     |
 | Functional Tests   | v2.0.0 |          | 2.0.0  |            |                                                                                                  |
 
