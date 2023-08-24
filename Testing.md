@@ -25,3 +25,13 @@ See [Create Test Facility Bank Users and Data](Create-Test-Facility-Bank-Users-a
 ## VRP Periodic Limit Tests
 
 You can simulate payment breaches as outlined in [VRP periodic limits test simulation](Vrp-periodic-limits-test-simulation).
+
+## Event Notification messages
+
+The [Event Notification API Profile](https://openbankinguk.github.io/read-write-api-site3/v3.1.11/profiles/event-notification-api-profile.html) describes the flows and common functionality to allow a TPP to receive event notifications.
+
+Since SAPI-G is not allowed to simulate a real bank events to generate event messages.
+SAPI-G provides support to push event messages for test purposes, so that the api Client (TPP) is able to push events
+to request common functionalities provided by event notifications API.
+
+See [Create Test Facility Bank Event Notification messages](Create-Test-Facility-Bank-Event-Notification-Messages-Data)
