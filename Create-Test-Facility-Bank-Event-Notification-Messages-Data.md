@@ -22,17 +22,15 @@ rs:
       limit:
         events: 10
 ```
+> Default value is 10, we suggest not modify the default value to avoid the abuse of the API,
+> since the event messages are for test purposes,
+> to consume minimal resources when a collection of events per TPP are imported, exported or deleted.
 
 An Event Notification message needs to be structured as JWT aligned with Security Event Token standard (SET) (https://datatracker.ietf.org/doc/html/rfc8417)
 and must be signed for non-repudiation.
 
 IG have the responsibility of:
 * Sign each event from the request payload to be import through Event Admin API as Signed JWT SET
-
-> Default value 10, we suggest not modify the default value to avoid the abuse of the API, 
-> since the event messages are for test purposes,
-> to consume minimal resources when a collection of events per TPP are imported, exported or deleted.
-
 
 ### Events Admin API
 
@@ -215,7 +213,8 @@ An `Event Notification messages` consists of a collection of `Event messages` da
 
 #### Response example
 **Import**
-http code: 201
+
+http code: `201`
 ```json
 {
   "apiClientId": "3ffb98cc-be98-4b10-a405-bde41e88c2c7",
@@ -228,7 +227,8 @@ http code: 201
 }
 ```
 **Update**
-http code: 200
+
+http code: `200`
 ```json
 {
   "apiClientId": "3ffb98cc-be98-4b10-a405-bde41e88c2c7",
@@ -241,7 +241,8 @@ http code: 200
 }
 ```
 **Export**
-http code: 200
+
+http code: `200`
 ```json
 {
   "apiClientId": "3ffb98cc-be98-4b10-a405-bde41e88c2c7",
@@ -254,8 +255,9 @@ http code: 200
 }
 ```
 **Delete**
-Http code: 204
-Empty body
+
+Http code: `204`
+`No body`
 
 #### Validate the signature
 As the event messages (SET) are signed you can validate the signature, for example, following the below steps:
