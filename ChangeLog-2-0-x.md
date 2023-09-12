@@ -7,12 +7,12 @@
 | Component          | tag    | artifact | docker | helm chart | Change log                                                                                       |
 |--------------------|--------|----------|--------|------------|--------------------------------------------------------------------------------------------------|
 | Parent             | v2.0.0 | 2.0.0    |        |            | [2.0.0](https://github.com/SecureApiGateway/secure-api-gateway-parent/releases/tag/v2.0.0)       |
-| Commons            | v2.0.0 | 2.0.0    |        |            | [2.0.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-common/releases/tag/v2.0.0) |
+| Commons            | v2.0.3 | 2.0.3    |        |            | [2.0.3](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-common/releases/tag/v2.0.3) |
 | IG                 | v2.0.0 | 2.0.0    | 2.0.0  |            | [2.0.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/releases/tag/v2.0.0)        |
-| RCS                | v2.0.1 | 2.0.1    | 2.0.1  | 2.0.1      | [2.0.1](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-rcs/releases/tag/v2.0.1)    |
-| RS                 | v2.0.1 | 2.0.1    | 2.0.1  | 2.0.1      | [2.0.1](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-rs/releases/tag/v2.0.1)     |
+| RCS                | v2.0.2 | 2.0.2    | 2.0.2  | 2.0.2      | [2.0.2](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-rcs/releases/tag/v2.0.2)    |
+| RS                 | v2.0.2 | 2.0.2    | 2.0.2  | 2.0.2      | [2.0.2](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-rs/releases/tag/v2.0.2)     |
 | RCS-UI             | v2.0.0 | 2.0.0    | 2.0.0  | 2.0.0      | [2.0.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-ui/releases/tag/v2.0.0)     |
-| Functional Tests   | v2.0.0 |          | 2.0.0  |            |                                                                                                  |
+| Functional Tests   | v2.0.2 |          | 2.0.2  |            |                                                                                                  |
 
 ### Change log
 <details>
@@ -80,5 +80,25 @@ from the current version the SAPIG will achieve the below specs
 <summary>Release 2.0.1</summary>
 
 - Upgrade helm charts of `Consent Resource Service (RCS)` and `Test Facility Bank (RS)` to be aligned with pom version.
+
+</details>
+
+<details>
+<summary>Release 2.0.2</summary>
+
+| Remote Consent Service (RCS) |
+|------------------------------|
+
+- Configuring `DateToUTCDateTimeConverter` to ensure that data retrieved from Mongo comes back as `UTC`, otherwise equality checks fail as incoming data from the REST API is always `UTC`
+- Adding `IDEMPOTENCY_ERROR` to the `ConsentStoreClientException` so that it can be handled by the caller
+- Check that duplicate requests using the same idempotency key have the same request body
+- Fixed an `IllegalStateException` consent type is not supported when a PSU submit a consent decision.
+
+| Test Facility Bank (RS) |
+|-------------------------|
+
+- Defaulting `rs.data.upload.limit.events` property in the annotation to 10. This makes upgrading easier for extensions projects which have their own spring configuration file.
+- The `FileParseException` does not allow implementations enough flexibility in choosing specific error codes to return to the user. Changing `processFileImpl` method to throw `OBErrorException` so that subclasses are able to specify the errorCode.
+- Fix discovery endpoint implementation to display event notification APIs.
 
 </details>
