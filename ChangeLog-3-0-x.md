@@ -1,7 +1,7 @@
 ## Release 3.0.x
 - Catatonia
 
-> NO RELEASE YET
+> NO RELEASED YET
 
 ### Components
 
