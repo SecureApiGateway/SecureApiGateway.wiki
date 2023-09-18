@@ -50,9 +50,13 @@ This filter prepares the consent audit trail in JSON format.
 * Process type: **REQUEST**
 
 ### VerifyAccessTokenScopes
+
 This filter ensures that the access token required for accessing the API must have at last one scope of configured 'allowedScopes'
 * Filter source: [VerifyAccessTokenScopes.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/VerifyAccessTokenScopes.groovy)
 * Process type: **REQUEST**
+* Filter Processing:
+    * Requires the filter `OAuth2ResourceServerFilter` to inject the access token in the OAuth2Context before validate the scopes
+    * Get the `access_token info` from the OAuth2Context and validates the scopes against the allowed scopes configured
 
 ### CreateApiClient
 
