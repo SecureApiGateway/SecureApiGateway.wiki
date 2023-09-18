@@ -7,6 +7,8 @@ These routes fall into the following categories:
 * [Dynamic client registration](https://github.com/SecureApiGateway/SecureApiGateway/wiki/Dynamic-Client-Registration-Routes)
 * [Accounts access](https://github.com/SecureApiGateway/SecureApiGateway/wiki/Accounts-Access-Routes)
 * [Payments](https://github.com/SecureApiGateway/SecureApiGateway/wiki/Payments-Routes)
+* [Confirmation of Funds](https://github.com/SecureApiGateway/SecureApiGateway/wiki/Funds-Confirmation-Routes)
+* [Event Notifications](https://github.com/SecureApiGateway/SecureApiGateway/wiki/Event-Notifications-Routes)
 * [Token endpoint](https://github.com/SecureApiGateway/SecureApiGateway/wiki/Token-Endpoint-Routes)
 * [Internal repo](https://github.com/SecureApiGateway/SecureApiGateway/wiki/Internal-Repo-Routes)
 * [JWKMS](https://github.com/SecureApiGateway/SecureApiGateway/wiki/JWKMS-Routes)

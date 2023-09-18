@@ -49,7 +49,10 @@ This filter prepares the consent audit trail in JSON format.
 * Filter source: [AuditConsent.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/AuditConsent.groovy)
 * Process type: **REQUEST**
 
-
+### VerifyAccessTokenScopes
+This filter ensures that the access token required for accessing the API must have at last one scope of configured 'allowedScopes'
+* Filter source: [VerifyAccessTokenScopes.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/VerifyAccessTokenScopes.groovy)
+* Process type: **REQUEST**
 
 ### CreateApiClient
 
