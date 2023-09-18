@@ -1,4 +1,4 @@
-Funds Confirmation routes include the following:
+Event Notifications routes include the following:
 * [68 - Open Banking Aggregated polling](#68---open-banking-rs-aggregated-polling)
 
 ## 68 - Open Banking RS Aggregated Polling

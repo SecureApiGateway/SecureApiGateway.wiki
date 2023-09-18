@@ -28,6 +28,7 @@
                 * [Accounts Access](Accounts-Access-Routes)
                 * [Payments](Payments-Routes)
                 * [Funds Confirmation](Funds-Confirmation-Routes)
+                * [Event Notification](Event-Notifications-Routes)
                 * [Token Endpoint](Token-Endpoint-Routes)
                 * [Internal Repo](Internal-Repo-Routes)
                 * [JWKMS](JWKMS-Routes)
