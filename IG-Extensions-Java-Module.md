@@ -19,6 +19,7 @@ The following filters, services and data models are included:
 - [Data Models](#data-models)
   - [ApiClient](#apiclient)
   - [TrustedDirectory](#trusteddirectory)
+  - [DefaultSapiJwsSignerResult](#defaultsapijwssignerresult)
 
 ## Filters
 ### FAPIAdvancedDCRValidationFilter
@@ -468,7 +469,9 @@ SAPI-G IG extension library provides a set of interfaces to implement a custom S
 
 To create a custom signer must implement a set of interfaces:
 - `SapiJwsSigner`
-- `SapiJwsSignerResponse`
+- `SapiJwsSignerResult`([data model](#defaultsapijwssignerresult))
+
+DefaultSapiJwsSignerResult
 
 > The `DefaultSapiJwsSigner` implementation is a nice how to example to implement a custom signer
 
@@ -592,3 +595,16 @@ The software statement claim that contains the embedded JWKS object that can be 
 The software statement claim that contains the Organisation Id of the Organisation which owns the software.
 ##### softwareStatementSoftwareIdClaimName: String
 The software statement claim that contains the unique Id of the software.
+
+### DefaultSapiJwsSignerResult
+The `DefaultSapiJwsSignerResult` is the implementation of `SapiJwsSignerResult`, the object returned after compute a signature calling the `DefaultSapiJwsSigner#sign(..)`.
+Where the caller can get the signedJwt as String or can check the error event messages produced by the signing process if it has failures.
+
+#### Fields 
+| name        | type         | description                            provides                             |
+|-------------|--------------|-----------------------------------------------------------------------------|
+| `signedJwt` | String       | Attribute to store the signed JWT                                           |
+| `errors`    | List<String> | Attribute to store the list of error events messages when the process fails |
+
+- When the process finish successfully the value of _signedJwt_ must be used to store the signed JWT, and the _error list_ is `empty`
+- When the process fails, the result object must provide a list of these error messages, and the _signedJwt_ is `null`
