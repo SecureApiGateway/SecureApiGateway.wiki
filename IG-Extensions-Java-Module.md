@@ -15,6 +15,7 @@ The following filters, services and data models are included:
   - [RsaJwtSignatureValidator](#rsajwtsignaturevalidator)
   - [TrustedDirectoryService](#trusteddirectoryservice)
   - [DefaultTransportCertValidator](#defaulttransportcertvalidator)
+  - [DefaultSapiJwsSigner](#defaultsapijwssigner)
 - [Data Models](#data-models)
   - [ApiClient](#apiclient)
   - [TrustedDirectory](#trusteddirectory)
@@ -390,6 +391,7 @@ Spec for JWK.x5c field: https://www.rfc-editor.org/rfc/rfc7517#section-4.7
       }
 }
 ```
+
 #### Configuration
 ##### "validKeyUse": string, optional
 Tests the `JWK.use` field of a matching JWK to see if the use is correct for a transport cert.
@@ -409,6 +411,137 @@ This example is for a validator of Open Banking Transport Certificates.
       }
 }
 ```
+
+### DefaultSapiJwsSigner
+It is a default signing functionality for use by the filters and/or the IG scripts.
+
+Provides a default implementation of SapiJwsSigner to sign messages as JSON Web Signature (JWS), 
+using RSA `PS256` algorithm to compute the signature, 
+is an object instantiated by IG that provides signing functionality for use by the filters and/or the IG scripts.
+- JWS spec: https://datatracker.ietf.org/doc/html/rfc7515
+- RSA algorithm spec: https://datatracker.ietf.org/doc/html/rfc3447
+
+
+#### Usage
+```
+{
+  "name": string,
+  "type": "ScriptableFilter",
+  "config": {
+    "type": "application/x-groovy",
+    "file": "SignEventsResponse.groovy",
+    "args": {
+      "signer": "${heap['DefaultSapiJwsSigner-RSASSA-PSS']}",
+      "aspspOrgId": string
+    }
+  }
+}
+```
+**Script sample**
+```
+// script sample
+Map<String, Object> critClaims = Map.of("key", "value")
+
+def payloadMap = [
+  "example": "value",
+  "key": "value",
+  "key2": "value"
+]
+
+signer.sign(payloadMap, critClaims).then(result -> {
+            if (result.hasErrors()) {
+                response.status = Status.INTERNAL_SERVER_ERROR
+                var message = "Causes: " + result.getErrors().join(",")
+                response.entity = "{ \"error\":\"" + message + "\"}"
+                return response
+            }
+            String jws = result.getSignedJwt()
+            .......
+        })
+```
+
+**Signed JWT Validation**
+- JWKs URL endpoint to validate the signature: `https://keystore.openbankingtest.org.uk/[aspspOrgId]/[aspspOrgId].jwks`
+
+#### Extending SapiJwsSigner
+SAPI-G IG extension library provides a set of interfaces to implement a custom Signer to address custom signature cases.
+
+To create a custom signer must implement a set of interfaces:
+- `SapiJwsSigner`
+- `SapiJwsSignerResponse`
+
+> The `DefaultSapiJwsSigner` implementation is a nice how to example to implement a custom signer
+
+Creating a custom Signer to be configured as Object in the IG Heap:
+```
+public class CustomSigner implements SapiJwsSigner {
+
+    private final SigningManager signingManager;
+    private final Purpose<SigningKey> signingKeyPurpose;
+    private final String algorithm;
+    private final String kid;
+    
+    // custom attribute
+    private final String customAttribute
+
+    public CustomSigner(
+            SecretsProvider secretsProvider,
+            String signingKeyId,
+            String kid,
+            String algorithm,
+            String customAttribute
+    ) {
+        this.signingManager = new SigningManager(secretsProvider);
+        this.kid = kid;
+        this.algorithm = algorithm;
+        this.signingKeyPurpose = Purpose.purpose(signingKeyId, SigningKey.class);
+        this.customAttribute = customAttribute;
+
+    }
+    @Override
+    public Promise<SapiJwsSignerResult, NeverThrowsException> sign(
+            final Map<String, Object> payload,
+            final Map<String, Object> criticalHeaderClaims
+    ) {
+      // compute signature
+    }
+    
+    // Heaplet used to create myCustomSigner object in the Heap
+    public static class Heaplet extends GenericHeaplet {
+        @Override
+        public Object create() throws HeapException {
+            final SecretsProvider secretsProvider = config.get("secretsProvider").required()
+                    .as(secretsProvider(heap));
+            final String signingKeyId = config.get("signingKeyId").required().asString();
+            final String kid = config.get("kid").as(evaluatedWithHeapProperties()).required().asString();
+            final String algorithm = config.get("algorithm").required().asString();
+            
+            // custom attribute
+            final String customAttribute = config.get("customAttributeName").required().asString();
+            
+            return new MyCustomSigner(secretsProvider, signingKeyId, kid, algorithm, customAttribute);
+        }
+    }
+}
+```
+**Heap Configuration**
+```
+{
+    "comment": "Custom signer",
+    "name": "CustomSigner-Name",
+    "type": "org.example.custom.signer.CustomSigner",
+    "config": {
+        "algorithm": string,
+        "signingKeyId": string,
+        "kid": string,
+        "secretsProvider": string (Heap secrets provider object name),
+        "customAttributeName": string
+    }
+}
+```
+Now the CustomSigner is an object instantiated by IG that provides signing functionality for use by the filters and/or the IG scripts.
+
+- IG heap reference: https://backstage.forgerock.com/docs/ig/7.2/reference/heap-objects.html
 
 ## Data Models
 ### ApiClient
