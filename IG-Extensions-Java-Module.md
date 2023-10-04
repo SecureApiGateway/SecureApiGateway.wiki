@@ -417,8 +417,8 @@ This example is for a validator of Open Banking Transport Certificates.
 It is a default signing functionality for use by the filters and/or the IG scripts.
 
 Provides a default implementation of SapiJwsSigner to sign messages as JSON Web Signature (JWS), 
-using RSA `PS256` algorithm to compute the signature, 
-is an object instantiated by IG that provides signing functionality for use by the filters and/or the IG scripts.
+using RSA `PS256` algorithm to compute the signature.
+
 - JWS spec: https://datatracker.ietf.org/doc/html/rfc7515
 - RSA algorithm spec: https://datatracker.ietf.org/doc/html/rfc3447
 
@@ -430,10 +430,9 @@ is an object instantiated by IG that provides signing functionality for use by t
   "type": "ScriptableFilter",
   "config": {
     "type": "application/x-groovy",
-    "file": "SignEventsResponse.groovy",
+    "file": "CustomSignerScript.groovy",
     "args": {
-      "signer": "${heap['DefaultSapiJwsSigner-RSASSA-PSS']}",
-      "aspspOrgId": string
+      "signer": "${heap['DefaultSapiJwsSigner-RSASSA-PSS']}"
     }
   }
 }
@@ -441,24 +440,22 @@ is an object instantiated by IG that provides signing functionality for use by t
 **Script sample**
 ```
 // script sample
-Map<String, Object> critClaims = Map.of("key", "value")
-
 def payloadMap = [
   "example": "value",
   "key": "value",
   "key2": "value"
 ]
 
-signer.sign(payloadMap, critClaims).then(result -> {
-            if (result.hasErrors()) {
-                response.status = Status.INTERNAL_SERVER_ERROR
-                var message = "Causes: " + result.getErrors().join(",")
-                response.entity = "{ \"error\":\"" + message + "\"}"
-                return response
-            }
-            String jws = result.getSignedJwt()
-            .......
-        })
+signer.sign(payloadMap, [Collections.EMPTY_LIST, null])
+                .then(signedJwt -> {
+                    logger.debug("result {}", signedJwt)
+                    // process the signed JWT (string)
+                }, sapiJwsSignerException -> { // SapiJwsSignerException handler
+                    logger.error("Signature fails: {}", sapiJwsSignerException.getMessage())
+                    response.status = Status.INTERNAL_SERVER_ERROR
+                    response.entity = "{ \"error\":\"" + sapiJwsSignerException.getMessage() + "\"}"
+                    return newResultPromise(response)
+                })
 ```
 
 **Signed JWT Validation**
@@ -467,9 +464,8 @@ signer.sign(payloadMap, critClaims).then(result -> {
 #### Extending SapiJwsSigner
 SAPI-G IG extension library provides a set of interfaces to implement a custom Signer to address custom signature cases.
 
-To create a custom signer must implement a set of interfaces:
+To create a custom signer must implement the interface:
 - `SapiJwsSigner`
-- `SapiJwsSignerResult`([data model](#defaultsapijwssignerresult))
 
 DefaultSapiJwsSignerResult
 
@@ -502,14 +498,14 @@ public class CustomSigner implements SapiJwsSigner {
 
     }
     @Override
-    public Promise<SapiJwsSignerResult, NeverThrowsException> sign(
+    public Promise<String, SapiJwsSignerException> sign(
             final Map<String, Object> payload,
             final Map<String, Object> criticalHeaderClaims
     ) {
-      // compute signature
+      // compute signature (see as example: DefaultSapiJwsSigner)
     }
     
-    // Heaplet used to create myCustomSigner object in the Heap
+    // Heaplet used to create CustomSigner object in the Heap
     public static class Heaplet extends GenericHeaplet {
         @Override
         public Object create() throws HeapException {
@@ -522,12 +518,13 @@ public class CustomSigner implements SapiJwsSigner {
             // custom attribute
             final String customAttribute = config.get("customAttributeName").required().asString();
             
-            return new MyCustomSigner(secretsProvider, signingKeyId, kid, algorithm, customAttribute);
+            return new CustomSigner(secretsProvider, signingKeyId, kid, algorithm, customAttribute);
         }
     }
 }
 ```
 **Heap Configuration**
+> The heap configuration is included as an object in admin.json and config.json.
 ```
 {
     "comment": "Custom signer",
@@ -595,16 +592,3 @@ The software statement claim that contains the embedded JWKS object that can be 
 The software statement claim that contains the Organisation Id of the Organisation which owns the software.
 ##### softwareStatementSoftwareIdClaimName: String
 The software statement claim that contains the unique Id of the software.
-
-### DefaultSapiJwsSignerResult
-The `DefaultSapiJwsSignerResult` is the implementation of `SapiJwsSignerResult`, the object returned after compute a signature calling the `DefaultSapiJwsSigner#sign(..)`.
-Where the caller can get the signedJwt as String or can check the error event messages produced by the signing process if it has failures.
-
-#### Fields 
-| name        | type         | description                            provides                             |
-|-------------|--------------|-----------------------------------------------------------------------------|
-| `signedJwt` | String       | Attribute to store the signed JWT                                           |
-| `errors`    | List<String> | Attribute to store the list of error events messages when the process fails |
-
-- When the process finish successfully the value of _signedJwt_ must be used to store the signed JWT, and the _error list_ is `empty`
-- When the process fails, the result object must provide a list of these error messages, and the _signedJwt_ is `null`
