@@ -19,7 +19,6 @@ The following filters, services and data models are included:
 - [Data Models](#data-models)
   - [ApiClient](#apiclient)
   - [TrustedDirectory](#trusteddirectory)
-  - [DefaultSapiJwsSignerResult](#defaultsapijwssignerresult)
 
 ## Filters
 ### FAPIAdvancedDCRValidationFilter
