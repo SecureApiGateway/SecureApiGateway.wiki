@@ -421,6 +421,9 @@ using RSA `PS256` algorithm to compute the signature.
 - JWS spec: https://datatracker.ietf.org/doc/html/rfc7515
 - RSA algorithm spec: https://datatracker.ietf.org/doc/html/rfc3447
 
+Reading recommendations
+- [Identity Gateway async programming](https://community.forgerock.com/t/identity-gateway-7-0-async-programming-101/29)
+- [Identity Gateway highway to async programming](https://community.forgerock.com/t/identity-gateway-7-1-highway-to-async-programming/28)
 
 #### Usage
 ```
