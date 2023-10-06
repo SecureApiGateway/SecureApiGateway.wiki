@@ -466,7 +466,7 @@ signer.sign(payloadMap, [Collections.EMPTY_LIST, null])
 - JWKs URL endpoint to validate the signature: `https://keystore.openbankingtest.org.uk/[aspspOrgId]/[aspspOrgId].jwks`
 
 #### Extending SapiJwsSigner
-SAPI-G IG extension library provides a set of interfaces to implement a custom Signer to address custom signature cases.
+SAPI-G IG extension library provides an interface to implement a custom Signer to address custom signature cases.
 
 To create a custom signer must implement the interface:
 - `SapiJwsSigner`
