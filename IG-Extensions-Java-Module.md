@@ -528,7 +528,7 @@ public class CustomSigner implements SapiJwsSigner {
 }
 ```
 **Heap Configuration**
-> The heap configuration is included as an object in admin.json and config.json.
+> The heap configuration is included as an object in config.json.
 ```
 {
     "comment": "Custom signer",
