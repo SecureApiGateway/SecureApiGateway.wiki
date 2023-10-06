@@ -439,6 +439,7 @@ Reading recommendations
   }
 }
 ```
+
 **Script sample**
 ```
 // script sample
@@ -452,6 +453,7 @@ signer.sign(payloadMap, [Collections.EMPTY_LIST, null])
                 .then(signedJwt -> {
                     logger.debug("result {}", signedJwt)
                     // process the signed JWT (string)
+                    return response
                 }, sapiJwsSignerException -> { // SapiJwsSignerException handler
                     logger.error("Signature fails: {}", sapiJwsSignerException.getMessage())
                     response.status = Status.INTERNAL_SERVER_ERROR
