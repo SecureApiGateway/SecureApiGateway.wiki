@@ -1,5 +1,5 @@
 ## Release 2.0.x
-- Blur
+
 ### Components
 
 **Last versions**

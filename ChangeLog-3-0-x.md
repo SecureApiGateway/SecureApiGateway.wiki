@@ -1,5 +1,4 @@
 ## Release 3.0.x
-- Catatonia
 
 > NO RELEASED YET
 

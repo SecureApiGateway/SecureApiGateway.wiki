@@ -1,5 +1,4 @@
 ## Release 1.0.x
-- Aerosmith
 
 ### Components
 
