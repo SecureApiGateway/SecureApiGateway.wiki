@@ -15,7 +15,7 @@ The following filters, services and data models are included:
   - [RsaJwtSignatureValidator](#rsajwtsignaturevalidator)
   - [TrustedDirectoryService](#trusteddirectoryservice)
   - [DefaultTransportCertValidator](#defaulttransportcertvalidator)
-  - [DefaultSapiJwsSigner](#defaultsapijwssigner)
+  - [CompactSerializationJwsSigner](#compactserializationjwssigner)
 - [Data Models](#data-models)
   - [ApiClient](#apiclient)
   - [TrustedDirectory](#trusteddirectory)
@@ -412,14 +412,16 @@ This example is for a validator of Open Banking Transport Certificates.
 }
 ```
 
-### DefaultSapiJwsSigner
-It is a default signing functionality for use by the filters and/or the IG scripts.
+### CompactSerializationJwsSigner
+Implementation of {@link JwsSigner} which produces signed Jws values in compact serialization form,
+as per [JWS Compact Serialization](https://datatracker.ietf.org/doc/html/rfc7515#section-3.1)
 
-Provides a default implementation of SapiJwsSigner to sign messages as JSON Web Signature (JWS), 
-using RSA `PS256` algorithm to compute the signature.
+Includes a Static class Heaplet definition used by IG. 
+
+Compute the signature with the properties provided by configuration and produce a base64url encoded UTF-8 parts of the JWS,
+in accordance with [JWS compact serialization](https://datatracker.ietf.org/doc/html/rfc7515#section-7.1)
 
 - JWS spec: https://datatracker.ietf.org/doc/html/rfc7515
-- RSA algorithm spec: https://datatracker.ietf.org/doc/html/rfc3447
 
 Reading recommendations
 - [Identity Gateway async programming](https://community.forgerock.com/t/identity-gateway-7-0-async-programming-101/29)
@@ -465,19 +467,15 @@ signer.sign(payloadMap, [Collections.EMPTY_LIST, null])
 **Signed JWT Validation**
 - JWKs URL endpoint to validate the signature: `https://keystore.openbankingtest.org.uk/[aspspOrgId]/[aspspOrgId].jwks`
 
-#### Extending SapiJwsSigner
+#### Extending JwsSigner
 SAPI-G IG extension library provides an interface to implement a custom Signer to address custom signature cases.
 
 To create a custom signer must implement the interface:
-- `SapiJwsSigner`
-
-DefaultSapiJwsSignerResult
-
-> The `DefaultSapiJwsSigner` implementation is a nice how to example to implement a custom signer
+- `JwsSigner`
 
 Creating a custom Signer to be configured as Object in the IG Heap:
 ```
-public class CustomSigner implements SapiJwsSigner {
+public class CustomJwsSigner implements JwsSigner {
 
     private final SigningManager signingManager;
     private final Purpose<SigningKey> signingKeyPurpose;
@@ -487,7 +485,7 @@ public class CustomSigner implements SapiJwsSigner {
     // custom attribute
     private final String customAttribute
 
-    public CustomSigner(
+    public CustomJwsSigner(
             SecretsProvider secretsProvider,
             String signingKeyId,
             String kid,
@@ -522,7 +520,7 @@ public class CustomSigner implements SapiJwsSigner {
             // custom attribute
             final String customAttribute = config.get("customAttributeName").required().asString();
             
-            return new CustomSigner(secretsProvider, signingKeyId, kid, algorithm, customAttribute);
+            return new CustomJwsSigner(secretsProvider, signingKeyId, kid, algorithm, customAttribute);
         }
     }
 }
@@ -532,8 +530,8 @@ public class CustomSigner implements SapiJwsSigner {
 ```
 {
     "comment": "Custom signer",
-    "name": "CustomSigner-Name",
-    "type": "org.example.custom.signer.CustomSigner",
+    "name": "CustomJwsSigner-Name",
+    "type": "org.example.custom.signer.CustomJwsSigner",
     "config": {
         "algorithm": string,
         "signingKeyId": string,
@@ -543,7 +541,7 @@ public class CustomSigner implements SapiJwsSigner {
     }
 }
 ```
-Now the CustomSigner is an object instantiated by IG that provides signing functionality for use by the filters and/or the IG scripts.
+Now the CustomJwsSigner is an object instantiated by IG that provides signing functionality for use by the filters and/or the IG scripts.
 
 - IG heap reference: https://backstage.forgerock.com/docs/ig/7.2/reference/heap-objects.html
 
