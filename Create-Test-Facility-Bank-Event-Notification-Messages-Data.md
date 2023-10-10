@@ -29,9 +29,6 @@ rs:
 An Event Notification message needs to be structured as JWT aligned with Security Event Token standard (SET) (https://datatracker.ietf.org/doc/html/rfc8417)
 and must be signed for non-repudiation.
 
-IG have the responsibility of:
-* Sign each event from the request payload to be import through Event Admin API as Signed JWT SET
-
 ### Events Admin API
 
 All events operations are filtered by api client, so that each api client only can manage his owned events.
@@ -49,6 +46,11 @@ All events operations are filtered by api client, so that each api client only c
 An `Event Notification messages` consists of a collection of `Event messages` data representing the bank events to be received by the api client (TPP).
 
 #### JSON payload specification
+
+| Name      | Occurrence | Description                                                                                                           |
+|-----------|------------|-----------------------------------------------------------------------------------------------------------------------|
+| client_id | 1..1       | The identification value assigned a tpp application after registration (api client Id)                                |
+| events    | 1..n       | Collection of Security Event Token (SET) claims, [rfc8417](https://datatracker.ietf.org/doc/html/rfc8417#section-2.2) |
 
 <details>
 <summary>JSON payload schema</summary>
@@ -211,21 +213,20 @@ An `Event Notification messages` consists of a collection of `Event messages` da
 ```
 
 #### Responses
-The Events admin API always response with a json, except when is a delete request, that represents the events in plain json.
-**Export**
-Http code: `200`
-> Returns a json with all events stored in the system for the client id
-
 **Import and update**
 Http code: `200`
-> Returns a json with the events updated
+> Returns a json with the events imported or updated
+
+**Export**
+Http code: `200`
+> Returns a json with all events stored in the system for that client id
 
 **Delete**
 Http code: `204`
 `No body`
 
 #### Validate the signature
-As the event messages (SET) are signed you can validate the signature, for example, following the below steps:
+As the event messages (SET) are signed, the signature can be validated following the below steps:
 - You can validate the signature of the SET (JWT) in: https://jwt.davetonge.co.uk/
 - Copy a 'set' value and paste in the web page.
 - JWKs URL endpoint: https://keystore.openbankingtest.org.uk/0015800001041REAAY/0015800001041REAAY.jwks
