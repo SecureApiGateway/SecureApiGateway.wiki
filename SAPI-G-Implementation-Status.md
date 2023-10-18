@@ -26,48 +26,48 @@ As can be seen, each journey will involve most of the repositories that make up 
 
 ### Dynamic Client Registration
 
-| Version | Tag                       | Tag                       | Tag                       | Tag                       | Tag                       |
-|---------|---------------------------|---------------------------|---------------------------|---------------------------|---------------------------|
-| 3.2     | Alpha1                    | Alpha2                    | 1.0.0                     | 2.0.0                     | 2.1.0                     |
-| 3.3     | Not Implemented (No CIBA) | Not Implemented (No CIBA) | Not Implemented (No CIBA) | Not Implemented (No CIBA) | Not Implemented (No CIBA) |
+| Version | Tag                       | Tag                       | Tag                       |
+|---------|---------------------------|---------------------------|---------------------------|
+| 3.2     | 1.0.0                     | 2.0.0                     | 2.1.0                     |
+| 3.3     | Not Implemented (No CIBA) | Not Implemented (No CIBA) | Not Implemented (No CIBA) |
 
 ### Open Banking APIs 
 
 #### Accounts and Transactions APIs
 
-| Open Banking API   | Tag    | Tag    | Tag    | Tag    | Tag    |
-|--------------------|--------|--------|--------|--------|--------|
-| Account Consents   | Alpha1 | Alpha2 | v1.0.0 | v2.0.0 | v2.1.0 |
-| Accounts           | Alpha1 | Alpha2 | v1.0.0 | v2.0.0 | v2.1.0 |
-| Balances           | Alpha1 | Alpha2 | v1.0.0 | v2.0.0 | v2.1.0 |
-| Transactions       | Alpha1 | Alpha2 | v1.0.0 | v2.0.0 | v2.1.0 |
-| Beneficiaries      | Alpha1 | Alpha2 | v1.0.0 | v2.0.0 | v2.1.0 |
-| Direct Debits      | Alpha1 | Alpha2 | v1.0.0 | v2.0.0 | v2.1.0 |
-| Standing Orders    | Alpha1 | Alpha2 | v1.0.0 | v2.0.0 | v2.1.0 |
-| Products           | Alpha1 | Alpha2 | v1.0.0 | v2.0.0 | v2.1.0 |
-| Offers             | Alpha1 | Alpha2 | v1.0.0 | v2.0.0 | v2.1.0 |
-| Parties            | Alpha1 | Alpha2 | v1.0.0 | v2.0.0 | v2.1.0 |
-| Scheduled Payments | Alpha1 | Alpha2 | v1.0.0 | v2.0.0 | v2.1.0 |
-| Statements         | Alpha1 | Alpha2 | v1.0.0 | v2.0.0 | v2.1.0 |
+| Open Banking API   | Tag    | Tag    | Tag    |
+|--------------------|--------|--------|--------|
+| Account Consents   | v1.0.0 | v2.0.0 | v2.1.0 |
+| Accounts           | v1.0.0 | v2.0.0 | v2.1.0 |
+| Balances           | v1.0.0 | v2.0.0 | v2.1.0 |
+| Transactions       | v1.0.0 | v2.0.0 | v2.1.0 |
+| Beneficiaries      | v1.0.0 | v2.0.0 | v2.1.0 |
+| Direct Debits      | v1.0.0 | v2.0.0 | v2.1.0 |
+| Standing Orders    | v1.0.0 | v2.0.0 | v2.1.0 |
+| Products           | v1.0.0 | v2.0.0 | v2.1.0 |
+| Offers             | v1.0.0 | v2.0.0 | v2.1.0 |
+| Parties            | v1.0.0 | v2.0.0 | v2.1.0 |
+| Scheduled Payments | v1.0.0 | v2.0.0 | v2.1.0 |
+| Statements         | v1.0.0 | v2.0.0 | v2.1.0 |
 
 #### Payments Initiation APIs
 
-| Open Banking API                         | Tag             | Tag    | Tag    | Tag    | Tag    |
-|------------------------------------------|-----------------|--------|--------|--------|--------|
-| Domestic Payment Consents                | Alpha1          | Alpha2 | v1.0.0 | v2.0.0 | v2.1.0 |
-| Domestic Payments                        | Alpha1          | Alpha2 | v1.0.0 | v2.0.0 | v2.1.0 |
-| Domestic Scheduled Payment Consents      | Alpha1          | Alpha2 | v1.0.0 | v2.0.0 | v2.1.0 |
-| Domestic Scheduled Payment               | Alpha1          | Alpha2 | v1.0.0 | v2.0.0 | v2.1.0 |
-| Domestic Standing Order Consents         | Alpha1          | Alpha2 | v1.0.0 | v2.0.0 | v2.1.0 |
-| Domestic Standing Order                  | Alpha1          | Alpha2 | v1.0.0 | v2.0.0 | v2.1.0 |
-| International Payment Consents           | Not Implemented | Alpha2 | v1.0.0 | v2.0.0 | v2.1.0 |
-| International Payment                    | Not Implemented | Alpha2 | v1.0.0 | v2.0.0 | v2.1.0 |
-| International Scheduled Payment Consents | Not Implemented | Alpha2 | v1.0.0 | v2.0.0 | v2.1.0 |
-| International Scheduled Payment          | Not Implemented | Alpha2 | v1.0.0 | v2.0.0 | v2.1.0 |
-| International Standing Order Consents    | Not Implemented | Alpha2 | v1.0.0 | v2.0.0 | v2.1.0 |
-| International Standing Order             | Not Implemented | Alpha2 | v1.0.0 | v2.0.0 | v2.1.0 |
-| File Payment Consents                    | Not Implemented | Alpha2 | v1.0.0 | v2.0.0 | v2.1.0 |
-| File Payments                            | Not Implemented | Alpha2 | v1.0.0 | v2.0.0 | v2.1.0 |
+| Open Banking API                         | Tag    | Tag    | Tag    |
+|------------------------------------------|--------|--------|--------|
+| Domestic Payment Consents                | v1.0.0 | v2.0.0 | v2.1.0 |
+| Domestic Payments                        | v1.0.0 | v2.0.0 | v2.1.0 |
+| Domestic Scheduled Payment Consents      | v1.0.0 | v2.0.0 | v2.1.0 |
+| Domestic Scheduled Payment               | v1.0.0 | v2.0.0 | v2.1.0 |
+| Domestic Standing Order Consents         | v1.0.0 | v2.0.0 | v2.1.0 |
+| Domestic Standing Order                  | v1.0.0 | v2.0.0 | v2.1.0 |
+| International Payment Consents           | v1.0.0 | v2.0.0 | v2.1.0 |
+| International Payment                    | v1.0.0 | v2.0.0 | v2.1.0 |
+| International Scheduled Payment Consents | v1.0.0 | v2.0.0 | v2.1.0 |
+| International Scheduled Payment          | v1.0.0 | v2.0.0 | v2.1.0 |
+| International Standing Order Consents    | v1.0.0 | v2.0.0 | v2.1.0 |
+| International Standing Order             | v1.0.0 | v2.0.0 | v2.1.0 |
+| File Payment Consents                    | v1.0.0 | v2.0.0 | v2.1.0 |
+| File Payments                            | v1.0.0 | v2.0.0 | v2.1.0 |
 
 #### Variable Recurring Payments
 
@@ -85,12 +85,12 @@ As can be seen, each journey will involve most of the repositories that make up 
 
 #### Event Notification API
 
-| Open Banking API                | Tag             | Tag             |
-|---------------------------------|-----------------|-----------------|
-| Event Notification Subscription | Not Implemented | Not Implemented |
-| Callback URL API                | Not Implemented | Not Implemented |
-| Realtime Event Notifications    | Not Implemented | Not Implemented |
-| Aggregated Polling API          | Not Implemented | v2.1.0          |
+| Open Banking API                | Tag             |
+|---------------------------------|-----------------|
+| Aggregated Polling API          | v2.1.0          |
+| Event Notification Subscription | Not Implemented |
+| Callback URL API                | Not Implemented |
+| Realtime Event Notifications    | Not Implemented |
 
 ### Security Profiles
 
