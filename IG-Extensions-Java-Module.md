@@ -19,6 +19,8 @@ The following filters, services and data models are included:
   - [TrustedDirectoryService](#trusteddirectoryservice)
   - [DefaultTransportCertValidator](#defaulttransportcertvalidator)
   - [CompactSerializationJwsSigner](#compactserializationjwssigner)
+  - [HeaderCertificateRetriever](#headercertificateretriever)
+  - [ContextCertificateRetriever](#contextcertificateretriever)
 - [Data Models](#data-models)
   - [ApiClient](#apiclient)
   - [TrustedDirectory](#trusteddirectory)
@@ -355,6 +357,46 @@ Defaults to: "uid"
 }
 ```
 
+### AddCertificateToAttributesContextFilter
+Filter that uses `com.forgerock.sapi.gateway.mtls.CertificateRetriever` to retrieve a client's mTLS certificate and 
+dds it to the [AttributesContext](https://backstage.forgerock.com/docs/ig/2023.6/reference/AttributesContext.html) 
+so that downstream filters can use it.
+
+Downstream filters can then use the [ContextCertificateRetriever](#contextcertificateretriever) to retrieve the
+certificate from the context
+
+#### Usage
+```
+{
+          "name": string,   
+          "type": "AddCertificateToAttributesContextFilter",
+          "config": {
+            "certificateRetriever": CertificateRetriever reference,
+            "certificateAttributeName": string
+          }
+}
+```
+#### Configuration
+##### "certificateRetriever": CertificateRetriever reference, required
+Reference to a `com.forgerock.sapi.gateway.mtls.CertificateRetriever` object, typically this will be a 
+[HeaderCertificateRetriever](#headercertificateretriever)
+
+##### "certificateAttributeName": string, optional
+The name of the attribute to store the certificate in.
+
+Defaults to: "clientCertificate"
+
+#### Example
+```
+{
+          "name": "AddCertificateToAttributesContextFilter",
+          "type": "AddCertificateToAttributesContextFilter",
+          "config": {
+            "certificateRetriever": "HeaderCertificateRetriever"
+          }
+}
+```
+
 ## Services
 These are classes that provide functionality for use by the filters above and/or the IG scripts.
 ### RestJwkSetService
@@ -668,6 +710,65 @@ public class CustomJwsSigner implements JwsSigner {
 Now the CustomJwsSigner is an object instantiated by IG that provides signing functionality for use by the filters and/or the IG scripts.
 
 - IG heap reference: https://backstage.forgerock.com/docs/ig/7.2/reference/heap-objects.html
+
+### HeaderCertificateRetriever
+Retrieves a certificate from a HTTP Header
+Implements the `com.forgerock.sapi.gateway.mtls.CertificateRetriever` interface, which can be used whenever an instance of this interface is required.
+
+#### Usage
+```
+{
+      "name": string,
+      "type": "HeaderCertificateRetriever",
+      "config": {
+        "certificateHeaderName": string
+      }
+}
+```
+#### Configuration
+##### "certificateHeaderName": string, required
+The name of the header that contains the certificate
+
+#### Example
+```
+{
+      "name": "HeaderCertificateRetriever",
+      "type": "HeaderCertificateRetriever",
+      "config": {
+        "certificateHeaderName": "ssl-client-cert"
+      }
+}
+```
+### ContextCertificateRetriever
+Retrieves a certificate from the [AttributesContext](https://backstage.forgerock.com/docs/ig/2023.6/reference/AttributesContext.html)
+Implements the `com.forgerock.sapi.gateway.mtls.CertificateRetriever` interface, which can be used whenever an instance of this interface is required.
+
+#### Usage
+```
+{
+      "name": string,
+      "type": "ContextCertificateRetriever",
+      "config": {
+        "certificateAttributeName": string
+      }
+}
+```
+#### Configuration
+##### "certificateAttributeName": optional, required
+The name of the attribute that contains the certificate
+
+Defaults to "clientCertificate"
+
+#### Example
+```
+{
+      "name": "HeaderCertificateRetriever",
+      "type": "HeaderCertificateRetriever",
+      "config": {
+        "certificateHeaderName": "ssl-client-cert"
+      }
+}
+```
 
 ## Data Models
 ### ApiClient
