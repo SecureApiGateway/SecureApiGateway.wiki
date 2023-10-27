@@ -10,6 +10,7 @@ The following filters, services and data models are included:
   - [FetchApiClientJwksFilter](#fetchapiclientjwksfilter)
   - [TransportCertValidationFilter](#transportcertvalidationfilter)
   - [TokenEndpointTransportCertValidationFilter](#tokenendpointtransportcertvalidationfilter)
+  - [ConsentRequestAccessAuthorisationFilter](#consentrequestaccessauthorisationfilter)
 - [Services](#services)
   - [RestJwkSetService](#restjwksetservice)
   - [CaffeineCachingJwkSetService](#caffeinecachingjwksetservice)
@@ -208,6 +209,31 @@ This filter depends on the ApiClient's JWKSet being available in the AttributesC
           }
 }
 ```
+#### Configuration
+##### "clientTlsCertHeader": string, required
+
+The name of the header in which the client's TLS certificate can be found. The certificate should be a x509 certificate which is PEM encoded then URL encoded.
+The `ssl-client-cert` value used in the example below, is the header that nginx will add the client cert to
+
+##### "transportCertValidator": TransportCerValidator reference, required
+Reference to a TransportCertValidator instance.
+This validator implements the logic to determine if a certificate is valid for use as a transport certificate for a JWKSet. The JWKSet passed to the validator will be the one belonging to the ApiClient.
+
+See [DefaultTransportCertValidator](#DefaultTransportCertValidator).
+
+#### Example
+```
+{
+            "name": "TransportCertValidationFilter",
+            "type": "TransportCertValidationFilter",
+            "config": {
+              "clientTlsCertHeader": "ssl-client-cert",
+              "transportCertValidator": "TransportCertValidator"
+            }
+}
+```
+
+
 ### TokenEndpointTransportCertValidationFilter
 Specialised version of [TransportCertValidationFilter](#transportcertvalidationfilter) that is designed to work with
 routes that reverse proxy an AS /access_token endpoint. The key difference here, is that validation is carried out on
@@ -265,10 +291,14 @@ See [DefaultTransportCertValidator](#DefaultTransportCertValidator).
 #### Example
 ```
 {
-            "name": "TransportCertValidationFilter",
-            "type": "TransportCertValidationFilter",
+            "name": "TokenEndpointTransportCertValidationFilter",
+            "type": "TokenEndpointTransportCertValidationFilter",
             "config": {
               "clientTlsCertHeader": "ssl-client-cert",
+              "idmGetApiClientBaseUri": "https://&{tenant_env_fqdn}/openidm/managed/apiClient",
+              "idmClientHandler": "IDMClientHandler",
+              "trustedDirectoryService": "TrustedDirectoriesService",
+              "jwkSetService": "OBJwkSetService",
               "transportCertValidator": "TransportCertValidator"
             }
 }
