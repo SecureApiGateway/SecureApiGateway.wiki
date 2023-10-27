@@ -24,9 +24,11 @@ The following filters, services and data models are included:
   - [CompactSerializationJwsSigner](#compactserializationjwssigner)
   - [HeaderCertificateRetriever](#headercertificateretriever)
   - [ContextCertificateRetriever](#contextcertificateretriever)
+  - [TokenEndpointMetricsContextSupplier](#tokenendpointmetricscontextsupplier)
 - [Data Models](#data-models)
   - [ApiClient](#apiclient)
   - [TrustedDirectory](#trusteddirectory)
+  - [RouteMetricsEvent](#routemetricsevent)
 
 ## Filters
 ### FAPIAdvancedDCRValidationFilter
