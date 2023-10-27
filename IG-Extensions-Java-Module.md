@@ -420,7 +420,7 @@ it is then signed using a key that must be configured to match the expected key 
             "verificationSecretsProvider": SecretsProvider reference,
             "verificationSecretId": string,
             "signingKeyId": string,
-            "signingSecretsProvider": string,
+            "signingSecretsProvider": SecretsProvider reference,
             "signingKeySecretId": string,
             "endpointType": string
           }
