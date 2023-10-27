@@ -304,6 +304,55 @@ See [DefaultTransportCertValidator](#DefaultTransportCertValidator).
 }
 ```
 
+### ConsentRequestAccessAuthorisationFilter
+Filter that protects access to a consent request by validating that an end user browser session belongs to the
+same user that is specified in the signed consent request JWT (sent from AM). This can be used in filter chains
+which protect Remote Consent flows.
+
+This filter depends on the SsoTokenContext and JwtValidationContext, therefore it must be installed
+after filters which add these contexts.
+
+The SsoTokenContext is used to determine the user that is logged in, by inspecting the session "uid".
+
+The JwtValidationContext is used to determine the user that owns the consent request, by inspecting the
+"username" claim. It is assumed that consent request JWT has been fully validated, that the signature has been verified and that
+the "exp", "iat", "iss" and "aud" claims have all been validated.
+
+If the SSO user matches the consent user then this filter passes the request on to the next handler in the chain.
+Otherwise, this filter responds with HTTP 401.
+
+If any exceptions are raised when extracting the user data from the contexts then this filter responds with HTTP 500.
+This is because an exception indicates either an error in the IG configuration or AM configuration; there is no action
+that an end user can take to resolve the issue.
+#### Usage
+```
+{
+          "name": string,   
+          "type": "ConsentRequestAccessAuthorisationFilter",
+          "config": {
+            "consentRequestUserIdClaim": string,
+            "ssoTokenUserIdKey": string
+          }
+}
+```
+#### Configuration
+##### "consentRequestUserIdClaim": string, optional
+Name of the claim in the consent request JWT which contains the userId
+
+Defaults to: "username"
+##### "ssoTokenUserIdKey": string, optional
+Key within SsoTokenContext.info which contains the userId
+
+Defaults to: "uid"
+
+#### Example
+```
+{
+            "name": "ConsentRequestAccessAuthorisationFilter",
+            "type": "ConsentRequestAccessAuthorisationFilter",
+}
+```
+
 ## Services
 These are classes that provide functionality for use by the filters above and/or the IG scripts.
 ### RestJwkSetService
