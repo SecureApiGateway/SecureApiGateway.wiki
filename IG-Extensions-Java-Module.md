@@ -11,6 +11,7 @@ The following filters, services and data models are included:
   - [TransportCertValidationFilter](#transportcertvalidationfilter)
   - [TokenEndpointTransportCertValidationFilter](#tokenendpointtransportcertvalidationfilter)
   - [ConsentRequestAccessAuthorisationFilter](#consentrequestaccessauthorisationfilter)
+  - [AddCertificateToAttributesContextFilter](#addcertificatetoattributescontextfilter)
 - [Services](#services)
   - [RestJwkSetService](#restjwksetservice)
   - [CaffeineCachingJwkSetService](#caffeinecachingjwksetservice)
@@ -309,8 +310,9 @@ Filter that protects access to a consent request by validating that an end user 
 same user that is specified in the signed consent request JWT (sent from AM). This can be used in filter chains
 which protect Remote Consent flows.
 
-This filter depends on the SsoTokenContext and JwtValidationContext, therefore it must be installed
-after filters which add these contexts.
+This filter depends on the [SsoTokenContext](https://backstage.forgerock.com/docs/ig/2023.6/reference/SsoTokenContext.html) 
+and [JwtValidationContext](https://backstage.forgerock.com/docs/ig/2023.6/reference/JwtValidationContext.html), 
+therefore it must be installed after filters which add these contexts.
 
 The SsoTokenContext is used to determine the user that is logged in, by inspecting the session "uid".
 
