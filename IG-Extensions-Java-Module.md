@@ -9,6 +9,7 @@ The following filters, services and data models are included:
   - [FetchTrustedDirectoryFilter](#fetchtrusteddirectoryfilter)
   - [FetchApiClientJwksFilter](#fetchapiclientjwksfilter)
   - [TransportCertValidationFilter](#transportcertvalidationfilter)
+  - [TokenEndpointTransportCertValidationFilter](#tokenendpointtransportcertvalidationfilter)
 - [Services](#services)
   - [RestJwkSetService](#restjwksetservice)
   - [CaffeineCachingJwkSetService](#caffeinecachingjwksetservice)
@@ -207,11 +208,53 @@ This filter depends on the ApiClient's JWKSet being available in the AttributesC
           }
 }
 ```
+### TokenEndpointTransportCertValidationFilter
+Specialised version of [TransportCertValidationFilter](#transportcertvalidationfilter) that is designed to work with
+routes that reverse proxy an AS /access_token endpoint. The key difference here, is that validation is carried out on
+the response path instead of the request path. This change ensures that the AS has authenticated the client.
+
+Validates that the client's TLS certificate is valid for use by this client.
+
+This filter will return a HTTP error response if one of the following conditions is true:
+* No client TLS certificate is found or the value is malformed.
+* The client TLS certificate has expired (or it is not yet valid).
+* The certificate does not match a certificate in the ApiClient's JWKS or a matching certificate is not valid for use as a transport certificate.
+
+#### Usage
+```
+{
+          "name": string,   
+          "type": "TokenEndpointTransportCertValidationFilter",
+          "config": {
+            "clientTlsCertHeader": string,
+            "idmGetApiClientBaseUri": string,
+            "idmClientHandler": Handler reference,
+            "trustedDirectoryService": TrustedDirectoryService reference,
+            "jwkSetService": JwkSetService reference,
+            "transportCertValidator": TransportCertValidator reference
+          }
+}
+```
 #### Configuration
 ##### "clientTlsCertHeader": string, required
 
 The name of the header in which the client's TLS certificate can be found. The certificate should be a x509 certificate which is PEM encoded then URL encoded. 
 The `ssl-client-cert` value used in the example below, is the header that nginx will add the client cert to
+
+##### "idmGetApiClientBaseUri": string, required
+Base URI of the apiClient managed object REST operation, for example: `https://idm/openidm/managed/apiClient`.
+
+The client_id will then be appended to this URI to produce the GET request.
+
+##### "idmClientHandler": Handler reference, required
+Reference of the handler to use to call Identity Cloud or IDM; this handler must be configured to provide the correct credentials to Identity Cloud or IDM to get the apiClient managed objects.
+
+##### "trustedDirectoryService": TrustedDirectoryService reference, required
+Reference to a [TrustedDirectoryService](#TrustedDirectoryService) instance. This service will be used to query the [TrustedDirectory](#TrustedDirectory) configuration based on the issuer of the software statement of the ApiClient.
+
+##### "jwkSetService": JwkSetService reference, required
+Reference to a JwkSetService instance. This service will be used to fetch remote JWKS by URI, that is, when the software statement defines a jwks_uri claim.
+See [RestJwkSetService](#RestJwkSetService) and [CaffeineCachingJwkSetService](#CaffeineCachingJwkSetService).
 
 ##### "transportCertValidator": TransportCerValidator reference, required
 Reference to a TransportCertValidator instance.
