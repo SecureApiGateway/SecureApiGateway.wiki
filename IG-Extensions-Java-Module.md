@@ -358,8 +358,8 @@ Defaults to: "uid"
 ```
 
 ### AddCertificateToAttributesContextFilter
-Filter that uses `com.forgerock.sapi.gateway.mtls.CertificateRetriever` to retrieve a client's mTLS certificate and 
-dds it to the [AttributesContext](https://backstage.forgerock.com/docs/ig/2023.6/reference/AttributesContext.html) 
+Filter that uses a `com.forgerock.sapi.gateway.mtls.CertificateRetriever` to retrieve a client's mTLS certificate and 
+adds it to the [AttributesContext](https://backstage.forgerock.com/docs/ig/2023.6/reference/AttributesContext.html) 
 so that downstream filters can use it.
 
 Downstream filters can then use the [ContextCertificateRetriever](#contextcertificateretriever) to retrieve the
