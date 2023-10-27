@@ -6,6 +6,7 @@ The following filters, services and data models are included:
 - [Filters](#filters)
   - [FAPIAdvancedDCRValidationFilter](#fapiadvanceddcrvalidationfilter)
   - [FetchApiClientFilter](#fetchapiclientfilter)
+  - [AuthorizeResponseFetchApiClientFilter](#authorizeresponsefetchapiclientfilter)
   - [FetchTrustedDirectoryFilter](#fetchtrusteddirectoryfilter)
   - [FetchApiClientJwksFilter](#fetchapiclientjwksfilter)
   - [TransportCertValidationFilter](#transportcertvalidationfilter)
@@ -131,6 +132,50 @@ Reference of the handler to use to call Identity Cloud or IDM; this handler must
            }
 }
 ```
+
+### AuthorizeResponseFetchApiClientFilter
+Specialised implementation of [FetchApiClientFilter](#fetchapiclientfilter) for use in routes which reverse proxy an
+AS OAuth2 authorization endpoint implemented as per [RFC 6749](https://www.rfc-editor.org/info/rfc6749). This 
+implementation runs on the response path instead of the request path, this ensures that the AS has successfully 
+authenticated the client before fetching the ApiClient data.
+
+This filter retrieves [ApiClient](#ApiClient) data from Identity Cloud or IDM using the `client_id` request URI query
+parameter.
+
+The [ApiClient](#ApiClient) object is then made accessible to subsequent filters in the chain via [AttributesContext](https://backstage.forgerock.com/docs/ig/2023.6/reference/AttributesContext.html) as key: `"apiClient"`
+
+#### Usage
+```
+{
+          "name": string,   
+          "type": "AuthorizeResponseFetchApiClientFilter",
+          "config": {
+            "idmGetApiClientBaseUri": string,
+            "clientHandler": Handler reference
+          }
+}
+```
+#### Configuration
+##### "idmGetApiClientBaseUri": string, required
+Base URI of the apiClient managed object REST operation, for example: `https://idm/openidm/managed/apiClient`.
+
+The client_id will then be appended to this URI to produce the GET request.
+
+##### "clientHandler": Handler reference, required
+Reference of the handler to use to call Identity Cloud or IDM; this handler must be configured to provide the correct credentials to Identity Cloud or IDM to get the apiClient managed objects.
+
+#### Example
+```
+{
+           "name": "FetchApiClientFilter",
+           "type": "FetchApiClientFilter",
+           "config": {
+             "idmGetApiClientBaseUri": "https://&{tenant_env_fqdn}/openidm/managed/apiClient",
+             "clientHandler": "IDMClientHandler"
+           }
+}
+```
+
 ### FetchTrustedDirectoryFilter
 This filter retrieves [TrustedDirectory](#TrustedDirectory) configuration from a [TrustedDirectoryService](#TrustedDirectoryService) and adds it to the [AttributesContext](https://backstage.forgerock.com/docs/ig/2023.6/reference/AttributesContext.html) so that it can be used by subsequent filters. The configuration is available via the `"trustedDirectory"` key of the AttributesContext.
 
