@@ -349,7 +349,7 @@ Defaults to: "uid"
 ```
 {
             "name": "ConsentRequestAccessAuthorisationFilter",
-            "type": "ConsentRequestAccessAuthorisationFilter",
+            "type": "ConsentRequestAccessAuthorisationFilter"
 }
 ```
 
