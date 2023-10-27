@@ -14,6 +14,7 @@ The following filters, services and data models are included:
   - [ConsentRequestAccessAuthorisationFilter](#consentrequestaccessauthorisationfilter)
   - [AddCertificateToAttributesContextFilter](#addcertificatetoattributescontextfilter)
   - [ReSignIdTokenFilter](#resignidtokenfilter)
+  - [RouteMetricsFilter](#routemetricsfilter)
 - [Services](#services)
   - [RestJwkSetService](#restjwksetservice)
   - [CaffeineCachingJwkSetService](#caffeinecachingjwksetservice)
@@ -509,6 +510,44 @@ The type of endpoint that is this filter being used with, valid values: "access_
 }
 ```
 
+### RouteMetricsFilter
+This filter is responsible for reporting metrics for the route that it is configured in. The metrics are published as 
+[RouteMetricsEvent](#routemetricsevent) objects, with one event being published per request processed by the route.
+
+The filter should be installed as the first filter in the chain in order to get the most accurate response time data.
+
+RouteMetricsEvent objects contain [ApiClient](#apiclient) metadata, this filter expects to find the ApiClient in
+the attributes context in the response path. This means that the attributes context needs to be populated correctly
+prior to this filter processing the response.
+
+#### Usage
+```
+{
+          "name": string,   
+          "type": "RouteMetricsFilter",
+          "config": {
+            "metricsContextSupplier": MetricsContextSupplier reference
+          }
+}
+```
+#### Configuration
+##### "metricsContextSupplier": MetricsContextSupplier reference, optional
+Reference to a `com.forgerock.sapi.gateway.metrics.MetricsContextSupplier` object that extracts contextual information
+from the request being processed and stores it in the RouteEventMetrics.context field.
+
+Default is to not supply contextual information.
+
+Example implementations:
+- [TokenEndpointMetricsContextSupplier](#tokenendpointmetricscontextsupplier)
+
+#### Example
+```
+{
+          "name": "RouteMetricsFilter",
+          "type": "RouteMetricsFilter"
+}
+```
+
 ## Services
 These are classes that provide functionality for use by the filters above and/or the IG scripts.
 ### RestJwkSetService
@@ -882,6 +921,24 @@ Defaults to "clientCertificate"
 }
 ```
 
+### TokenEndpointMetricsContextSupplier
+Supplies Context information for the Token Endpoint route (/access_token).
+
+The context contains a single field: "grant_type" which is extracted from the Request's form parameter of the same name.
+This represents the OAuth2.0 grant_type of the token that is being requested.
+
+Implements the `com.forgerock.sapi.gateway.metrics.MetricsContextSupplier` interface, which can be used whenever an instance of this interface is required.
+
+There is no configuration for this class.
+
+#### Example
+```
+{
+      "name": "TokenEndpointMetricsContextSupplier",
+      "type": "TokenEndpointMetricsContextSupplier"
+}
+```
+
 ## Data Models
 ### ApiClient
 ApiClient represents a registered OAuth2 client of SAPI-G.
@@ -931,3 +988,46 @@ The software statement claim that contains the embedded JWKS object that can be 
 The software statement claim that contains the Organisation Id of the Organisation which owns the software.
 ##### softwareStatementSoftwareIdClaimName: String
 The software statement claim that contains the unique Id of the software.
+
+### RouteMetricsEvent
+RouteMetricsEvent represents the metrics data gathered when a request has been processed by a particular route
+
+#### Fields
+##### timestamp: long
+Unix epoch timestamp in milliseconds representing the time at which the event was created
+
+##### eventType: String
+Description of the type of this event e.g. route-metrics
+
+##### routeId: String
+IG routeId of the route which produced the event
+
+##### requestPath: String
+Path portion of the request URI
+
+##### httpMethod: String
+HTTP method of the request
+
+##### responseTimeMillis: long
+Time to process the request and produce a response
+
+##### httpStatusCode: int
+HTTP Status Code of the response
+
+##### successResponse: boolean
+Flag indicating if the httpStatusCode represents a success or not.
+
+##### apiClientId: String
+The id of the [ApiClient](#apiclient) making the request
+
+##### apiClientOrgId: String
+The id of the ApiClientOrganisation that the ApiClient belongs to
+
+##### trustedDirectory: String
+Name of the [TrustedDirectory](#trusteddirectory) that the ApiClient is registered with
+
+##### context: Map<String, Object>
+Custom contextual information which may be supplied on a per-request basis.
+
+Supplied by a `com.forgerock.sapi.gateway.metrics.MetricsContextSupplier` implementation, see
+[TokenEndpointMetricsContextSupplier](#tokenendpointmetricscontextsupplier) for an example.
