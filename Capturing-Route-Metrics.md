@@ -106,3 +106,6 @@ particular request. Data can be extracted from either, or both, of the HTTP Requ
 
 As metrics are serialised to JSON, then the result must be a Map that can be serialized using the Jackson library. If
 this is not the case, then the publisher will fail to publish the metrics event.
+
+The new implementation needs to define a Heaplet so that it can be created using IG config, then it can be configured 
+using the `metricsContextSupplier` configuration option for the RouteMetricsFilter that wishes to use the impl.
