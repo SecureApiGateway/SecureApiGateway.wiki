@@ -522,7 +522,7 @@ RouteMetricsEvent objects contain [ApiClient](#apiclient) metadata, this filter 
 the attributes context in the response path. This means that the attributes context needs to be populated correctly
 prior to this filter processing the response.
 
-For further documentation see: [Capturing Route Metrics](#Capturing-Route-Metrics)
+For further documentation see: [Capturing Route Metrics](Capturing-Route-Metrics)
 
 #### Usage
 ```

@@ -1,6 +1,6 @@
 # Overview
 
-The [RouteMetricsFilter](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Extensions-Java-Module#routemetricsfilter)
+The [RouteMetricsFilter](IG-Extensions-Java-Module#routemetricsfilter)
 can be used to capture metrics relating to route usage and performance.
 
 A metrics event is produced each time the filter processes a request, the event is then published. 
