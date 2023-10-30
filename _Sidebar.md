@@ -35,6 +35,7 @@
                 * [RCS](RCS-Routes)
             * [IG Scripts](IG-Scripts)
             * [IG Extensions Java Module](IG-Extensions-Java-Module)
+            * [Capturing Route Metrics](Capturing-Route-Metrics)
             * [Test Certificate Authority](Test-Certificate-Authority)
     * [Deployment](Deployment)
         * [Create the Kubernetes Cluster](Create-the-Kubernetes-Cluster)
