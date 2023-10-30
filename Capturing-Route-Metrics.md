@@ -1,0 +1,1 @@
+The [RouteMetricsFilter](https://github.com/SecureApiGateway/SecureApiGateway/wiki/IG-Extensions-Java-Module#routemetricsfilter) can be used to capture metrics relating to route usage and performance.
