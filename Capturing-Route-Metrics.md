@@ -22,6 +22,7 @@ third party tool such as Google Cloud Log router or Logstash.
 | responseTimeMillis | 	long	      |                                                                                                                                                                                                                                                                                                                                         |
 | apiClientId | 	String	    | The id of the ApiClient making the request                                                                                                                                                                                                                                                                                              |
 | apiClientOrgId | 	String	    | The organisation that the ApiClient belongs to                                                                                                                                                                                                                                                                                          |
+| softwareId | String | The id of the Software Statement that the ApiClient used to register (via DCR) |
 | trustedDirectory	| String	     | The trusted directory that the ApiClient is registered with                                                                                                                                                                                                                                                                             |
 | context | Json object	 | Additional contextual data can be added here <br/><br/> An example field that we will include here is "grant_type", this will be specified when the access_token endpoint is called and will indicate which grant_type has been requested (client_credentials / authorization_code) as these code paths have very different behaviours. |
 
@@ -59,7 +60,8 @@ context.grant_type field.
     "routeId": "05-ob-as-token-endpoint",
     "timestamp": 1698672400918,
     "context": {
-      "grant_type": "client_credentials"
+      "grant_type": "client_credentials",
+      "scopes": ["payment", "openid"]
     },
     "requestPath": "/am/oauth2/realms/root/realms/alpha/access_token",
     "successResponse": true,

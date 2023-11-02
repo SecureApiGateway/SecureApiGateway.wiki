@@ -928,8 +928,10 @@ Defaults to "clientCertificate"
 ### TokenEndpointMetricsContextSupplier
 Supplies Context information for the Token Endpoint route (/access_token).
 
-The context contains a single field: "grant_type" which is extracted from the Request's form parameter of the same name.
-This represents the OAuth2.0 grant_type of the token that is being requested.
+The following fields are extracted from the Token Endpoint Request HTTP form:
+- "grant_type" String which represents the OAuth2.0 grant_type of the token being requested
+- "scopes" List<String> which represents the OAuth2.0 scopes being requested, the scope String from the request is 
+being split on whitespace to produce a List
 
 Implements the `com.forgerock.sapi.gateway.metrics.MetricsContextSupplier` interface, which can be used whenever an instance of this interface is required.
 
