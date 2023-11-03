@@ -9,6 +9,7 @@
             * [Standards](Standards)
             * [Technical Overviews](Technical-Overviews)
                 * [Dynamic Client Registration](Dynamic-Client-Registration)
+                    * [Using Pairwise Pseudonymous Identifiers](Using-Pairwise-Pseudonymous-Identifiers) 
                 * [SAPI-G's Trusted Directory](SAPI-G's-Trusted-Directory)
                 * [FAPI Security Profiles](FAPI-Security-Profiles)
                 * [Certificates and Trusted CA Certificates](Certificates-and-Trusted-CA-Certificates)
