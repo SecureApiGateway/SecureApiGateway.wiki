@@ -14,7 +14,7 @@ Support for pairwise identifiers can be determined by looking at the `subject_ty
 ]
 ```
 
-# Registering a Client with pairwise subject_types
+# Registering a Client with pairwise subject_type
 When a client does Dynamic Client Registration (DCR) they can choose to use pairwise by setting the `subject_type` field in the request.
 
 ## Pairwise with multiple redirect_uris values
