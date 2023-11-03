@@ -18,9 +18,12 @@ Support for pairwise identifiers can be determined by looking at the `subject_ty
 When a client does Dynamic Client Registration (DCR) they can choose to use pairwise by setting the `subject_type` field in the request.
 
 ## Pairwise with multiple redirect_uris values
-As per the spec: https://openid.net/specs/openid-connect-core-1_0.html#PairwiseAlg pairwise identifiers may be computed using the redirect_uri. As SAPI-G is FAPI compliant, then at least 1 redirect_uri must be registered. In this case, pairwise works with no additional configuration.
+As per the spec: https://openid.net/specs/openid-connect-core-1_0.html#PairwiseAlg pairwise identifiers may be computed using the redirect_uri. 
 
-If there are multiple `redirect_uris` but all have the same host, then this also works with no additional configuration.
+As SAPI-G is FAPI compliant, then at least 1 redirect_uri must be registered. When there is a single redirect_uri, then the host of this URI is used to compute the pairwise identifier.
+
+### Multiple redirect_uris with the same host
+If there are multiple `redirect_uris` but all have the same host, then this works with no additional configuration. The host is used as mentioned above.
 
 ### Multiple redirect_uris with different hosts
 In this situation, the `sector_identifier_uri` must be configured as part of the DCR request. If this is not configured, then the Client will be unable to get `id_token` values from AM. In which case, they will see the following error:
