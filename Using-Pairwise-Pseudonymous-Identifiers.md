@@ -31,3 +31,7 @@ In this situation, the `sector_identifier_uri` must be configured as part of the
 }
 ```
 
+Configuring the `sector_identifier_uri` is documented here: https://openid.net/specs/openid-connect-registration-1_0.html#SectorIdentifierValidation
+
+In short, the Client needs to host a json document which contains an array of their redirect_uris. The URI to this document must be provided in the `sector_identifier_uri` field in the registration. This URI needs to be accessible to AM which will fetch the document to validate the registration request.
+
