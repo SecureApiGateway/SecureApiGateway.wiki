@@ -45,6 +45,7 @@ Example:
 ```
 
 ## Metrics Context information
+The data contained in the `context` field of the event can be customised.
 
 The following example is from a route protecting the AS OAuth2.0 token endpoint (/access_token).
 
@@ -73,7 +74,7 @@ context.grant_type field.
 Context data is supplied using a `com.forgerock.sapi.gateway.metrics.MetricsContextSupplier` instance configured on
 the RouteMetricsFilter. By default, no supplier is configured and a default implementation which returns no data is used.
 
-OOTB [TokenEndpointMetricsContextSupplier](IG-Extensions-Java-Module#tokenendpointmetricscontextsupplier) is availble
+OOTB [TokenEndpointMetricsContextSupplier](IG-Extensions-Java-Module#tokenendpointmetricscontextsupplier) is available
 for use in token endpoint routes.
 
 ### Writing a custom MetricsContextSupplier
