@@ -1,7 +1,7 @@
 # Overview
 
 The [RouteMetricsFilter](IG-Extensions-Java-Module#routemetricsfilter)
-can be used to capture metrics relating to route usage and performance.
+can be used to capture metrics relating to route usage and performance. To capture metrics for a route, this filter needs to be installed as the first filter in the route's chain, see documentation for configuration options: [RouteMetricsFilter](IG-Extensions-Java-Module#routemetricsfilter)
 
 A metrics event is produced each time the filter processes a request, the event is then published. 
 
