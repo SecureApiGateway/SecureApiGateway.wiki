@@ -8,7 +8,7 @@
 |--------------------|--------|----------|--------|------------|--------------------------------------------------------------------------------------------------|
 | Parent             | v2.0.0 | 2.0.0    |        |            | [2.0.0](https://github.com/SecureApiGateway/secure-api-gateway-parent/releases/tag/v2.0.0)       |
 | Commons            | v2.2.0 | 2.2.0    |        |            | [2.2.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-common/releases/tag/v2.2.0) |
-| IG                 | v2.2.1 | 2.2.1    | 2.2.1  |            | [2.2.1](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/releases/tag/v2.2.1)[2.2.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/releases/tag/v2.2.0)        |
+| IG                 | v2.2.1 | 2.2.1    | 2.2.1  |            | [2.2.1](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/releases/tag/v2.2.1) [2.2.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/releases/tag/v2.2.0)        |
 | RCS                | v2.2.0 | 2.2.0    | 2.2.0  | 2.2.0      | [2.2.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-rcs/releases/tag/v2.2.0)    |
 | RS                 | v2.2.0 | 2.2.0    | 2.2.0  | 2.2.0      | [2.2.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-rs/releases/tag/v2.2.0)     |
 | RCS-UI             | v2.2.0 | 2.2.0    | 2.2.0  | 2.2.0      | [2.2.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-ui/releases/tag/v2.2.0)     |
