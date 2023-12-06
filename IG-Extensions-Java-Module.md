@@ -7,6 +7,7 @@ The following filters, services and data models are included:
   - [FAPIAdvancedDCRValidationFilter](#fapiadvanceddcrvalidationfilter)
   - [FetchApiClientFilter](#fetchapiclientfilter)
   - [AuthorizeResponseFetchApiClientFilter](#authorizeresponsefetchapiclientfilter)
+  - [ParResponseFetchApiClientFilter](#parresponsefetchapiclientfilter)
   - [FetchTrustedDirectoryFilter](#fetchtrusteddirectoryfilter)
   - [FetchApiClientJwksFilter](#fetchapiclientjwksfilter)
   - [TransportCertValidationFilter](#transportcertvalidationfilter)
@@ -15,6 +16,8 @@ The following filters, services and data models are included:
   - [AddCertificateToAttributesContextFilter](#addcertificatetoattributescontextfilter)
   - [ReSignIdTokenFilter](#resignidtokenfilter)
   - [RouteMetricsFilter](#routemetricsfilter)
+  - [FapiAuthorizeRequestValidationFilter](#fapiauthorizerequestvalidationfilter)
+  - [FapiParRequestValidationFilter](#fapiparrequestvalidationfilter)
 - [Services](#services)
   - [RestJwkSetService](#restjwksetservice)
   - [CaffeineCachingJwkSetService](#caffeinecachingjwksetservice)
@@ -170,8 +173,27 @@ Reference of the handler to use to call Identity Cloud or IDM; this handler must
 #### Example
 ```
 {
-           "name": "FetchApiClientFilter",
-           "type": "FetchApiClientFilter",
+           "name": "AuthorizeResponseFetchApiClientFilter",
+           "type": "AuthorizeResponseFetchApiClientFilter",
+           "config": {
+             "idmGetApiClientBaseUri": "https://&{tenant_env_fqdn}/openidm/managed/apiClient",
+             "clientHandler": "IDMClientHandler"
+           }
+}
+```
+
+### ParResponseFetchApiClientFilter
+
+Alias of [AuthorizeResponseFetchApiClientFilter](#authorizeresponsefetchapiclientfilter) for use in routes which reverse proxy an
+AS OAuth 2.0 Pushed Authorization Requests endpoint implemented as per [RFC 9126](https://datatracker.ietf.org/doc/html/rfc9126). 
+
+Configuration options are the same as [AuthorizeResponseFetchApiClientFilter](#authorizeresponsefetchapiclientfilter)
+
+#### Example
+```
+{
+           "name": "ParResponseFetchApiClientFilter",
+           "type": "ParResponseFetchApiClientFilter",
            "config": {
              "idmGetApiClientBaseUri": "https://&{tenant_env_fqdn}/openidm/managed/apiClient",
              "clientHandler": "IDMClientHandler"
@@ -549,6 +571,52 @@ Example implementations:
 {
           "name": "RouteMetricsFilter",
           "type": "RouteMetricsFilter"
+}
+```
+
+### FapiAuthorizeRequestValidationFilter
+This filter validates that requests made to an AS OAuth 2.0 /authorize endpoint ([RFC 6749](https://www.rfc-editor.org/info/rfc6749)) are FAPI compliant.
+
+This involves checking that fields which are mandatory for FAPI compliance are provided in the request JWT param.
+
+#### Usage
+```
+{
+          "name": string,   
+          "type": "FapiAuthorizeRequestValidationFilter"
+}
+```
+#### Configuration
+None
+
+#### Example
+```
+{
+          "name": "FapiAuthorizeRequestValidationFilter",
+          "type": "FapiAuthorizeRequestValidationFilter"
+}
+```
+
+### FapiParRequestValidationFilter
+This filter validates that requests made to an AS OAuth 2.0 /par endpoint ([RFC 9126](https://datatracker.ietf.org/doc/html/rfc9126)) are FAPI compliant.
+
+This involves checking that fields which are mandatory for FAPI compliance are provided in the request JWT param.
+
+#### Usage
+```
+{
+          "name": string,   
+          "type": "FapiParRequestValidationFilter"
+}
+```
+#### Configuration
+None
+
+#### Example
+```
+{
+          "name": "FapiParRequestValidationFilter",
+          "type": "FapiParRequestValidationFilter"
 }
 ```
 

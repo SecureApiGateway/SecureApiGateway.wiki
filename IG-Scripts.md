@@ -67,12 +67,6 @@ This filter registers the TPP organisation and OAuth 2.0 client in Identity Clou
     * Reads the OIDC dynamic registration response and creates the **apiClientOrg** managed object in Identity Cloud or IDM.
         * If there isn't any registration data in the response, a `Bad Request` response is returned.
 
-### FapiAuthorizeRequestFilter
-
-This filter ensures the authorize request object is FAPI compliant.
-* Filter source: [FapiCompliantAuthorizeRequestFilter.groovy](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/blob/master/config/7.2.0/securebanking/ig/scripts/groovy/FapiCompliantAuthorizeRequestFilter.groovy)
-* Process type: **REQUEST**
-
 ### Grant Type Verifier
 
 The filter verifies that the current access token's grant type is allowed in the **allowedGrantType** field.
