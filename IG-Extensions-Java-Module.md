@@ -14,7 +14,8 @@ The following filters, services and data models are included:
   - [TokenEndpointTransportCertValidationFilter](#tokenendpointtransportcertvalidationfilter)
   - [ConsentRequestAccessAuthorisationFilter](#consentrequestaccessauthorisationfilter)
   - [AddCertificateToAttributesContextFilter](#addcertificatetoattributescontextfilter)
-  - [ReSignIdTokenFilter](#resignidtokenfilter)
+  - [AccessTokenResponseIdTokenReSignFilter](#accesstokenresponseidtokenresignfilter)
+  - [AuthorizeResponseJwtReSignFilter](#authorizeresponsejwtresignfilter)
   - [RouteMetricsFilter](#routemetricsfilter)
   - [FapiAuthorizeRequestValidationFilter](#fapiauthorizerequestvalidationfilter)
   - [FapiParRequestValidationFilter](#fapiparrequestvalidationfilter)
@@ -468,68 +469,62 @@ Defaults to: "clientCertificate"
 }
 ```
 
-### ReSignIdTokenFilter
-This filter aims to fix an issue in AM relating to signing of the id_token JWTs.
-
-Certain use cases, such as OpenBanking UK, require keys from an external (to AM) jwks_uri be used to sign JWTs.
-AM can be configured to use these private keys via secret mappings, but there is an issue with how AM determines
-the kid value to use in the JWS header.
-
-For the OpenBanking UK case, the kid value does not match what is expected which means that clients will not trust
-id_token values return by AM.
-
-To resolve this issue, this filter decodes the id_token returned by AM and creates a new one with the correct kid,
-it is then signed using a key that must be configured to match the expected key in the external jwks_uri
+### AccessTokenResponseIdTokenReSignFilter
+This filter aims to fix an issue in AM relating to signing of the id_token JWTs returned by the /access_token
+endpoint. The issue is that the wrong kid is used by AM, see [JwtReSigner](#jwtresigner) for further details.
 
 #### Usage
 ```
 {
           "name": string,   
-          "type": "ReSignIdTokenFilter",
+          "type": "AccessTokenResponseIdTokenReSignFilter",
           "config": {
-            "verificationSecretsProvider": SecretsProvider reference,
-            "verificationSecretId": string,
-            "signingKeyId": string,
-            "signingSecretsProvider": SecretsProvider reference,
-            "signingKeySecretId": string,
-            "endpointType": string
+            "jwtReSigner": JwtReSigner reference
           }
 }
 ```
 #### Configuration
-##### "verificationSecretsProvider": SecretsProvider reference, required
-Reference to a [SecretsProvider](https://backstage.forgerock.com/docs/ig/2023.6/reference/SecretsProvider.html) that 
-contains the AM secrets used to verify the id_token was signed by AM before re-signing it.
-
-##### "verificationSecretId": string, required
-The secretId of the verification key in the verificationSecretsProvider.
-
-##### "signingKeyId": string, required
-The kid value to specify in the re-signed JWS header
-
-##### "signingSecretsProvider": SecretsProvider reference, required
-Reference to a [SecretsProvider](https://backstage.forgerock.com/docs/ig/2023.6/reference/SecretsProvider.html) that
-contains the signing private key for the signingKeyId used to sign the JWT produced by this filter.
-
-##### "signingKeySecretId": string, required
-The secretId of the signing private key in the signingSecretsProvider.
-
-##### "endpointType": string, required
-The type of endpoint that is this filter being used with, valid values: "access_token" or "authorize"
-
+##### "jwtReSigner": JwtReSigner reference, required
+Reference to a [JwtReSigner](#jwtresigner) that 
+contains the AM secrets used to verify the JWT was signed by AM before re-signing it with the correct key.
 
 #### Example
 ```
 {
-          "name": "ReSignIdTokenFilter",
-          "type": "ReSignIdTokenFilter",
+          "name": "AccessTokenResponseIdTokenReSignFilter",
+          "type": "AccessTokenResponseIdTokenReSignFilter",
           "config": {
-            "verificationSecretsProvider": "SecretsProvider-AmJWK",
-            "verificationSecretId": "any.valid.regex.value",
-            "signingKeyId": "&{ig.ob.aspsp.signing.kid}",
-            "signingSecretsProvider": "SecretsProvider-ASPSP"
-            "signingKeySecretId": "jwt.signer",
-            "endpointType": "access_token"
+            "jwtReSigner": "jwtReSigner"
+          }
+}
+```
+
+### AuthorizeResponseJwtReSignFilter
+This filter aims to fix an issue in AM relating to signing of the JWTs returned by the /authorize endpoint.
+The issue is that the wrong kid is used by AM, see [JwtReSigner](#jwtresigner) for further details.
+
+#### Usage
+```
+{
+          "name": string,   
+          "type": "AuthorizeResponseJwtReSignFilter",
+          "config": {
+            "jwtReSigner": JwtReSigner reference
+          }
+}
+```
+#### Configuration
+##### "jwtReSigner": JwtReSigner reference, required
+Reference to a [JwtReSigner](#jwtresigner) that
+contains the AM secrets used to verify the JWT was signed by AM before re-signing it with the correct key.
+
+#### Example
+```
+{
+          "name": "AuthorizeResponseJwtReSignFilter",
+          "type": "AuthorizeResponseJwtReSignFilter",
+          "config": {
+            "jwtReSigner": "jwtReSigner"
           }
 }
 ```
@@ -1012,6 +1007,51 @@ There is no configuration for this class.
       "type": "TokenEndpointMetricsContextSupplier"
 }
 ```
+
+### JwtReSigner
+This aims to fix an issue in AM relating to signing of JWTs.
+
+Certain use cases, such as OpenBanking UK, require keys from an external (to AM) jwks_uri be used to sign JWTs.
+AM can be configured to use these private keys via secret mappings, but there is an issue with how AM determines
+the kid value to use in the JWS header.
+
+For the OpenBanking UK case, the kid value does not match what is expected which means that clients will not trust
+JWT values return by AM.
+
+To resolve this issue, this class decodes the JWT returned by AM and creates a new one with the correct kid,
+it is then signed using a key that must be configured to match the expected key in the external jwks_uri
+
+#### Usage
+```
+{
+          "name": string,   
+          "type": "JwtReSigner",
+          "config": {
+            "verificationSecretsProvider": SecretsProvider reference,
+            "verificationSecretId": string,
+            "signingKeyId": string,
+            "signingSecretsProvider": SecretsProvider reference,
+            "signingKeySecretId": string
+          }
+}
+```
+#### Configuration
+##### "verificationSecretsProvider": SecretsProvider reference, required
+Reference to a [SecretsProvider](https://backstage.forgerock.com/docs/ig/2023.6/reference/SecretsProvider.html) that
+contains the AM secrets used to verify the id_token was signed by AM before re-signing it.
+
+##### "verificationSecretId": string, required
+The secretId of the verification key in the verificationSecretsProvider.
+
+##### "signingKeyId": string, required
+The kid value to specify in the re-signed JWS header
+
+##### "signingSecretsProvider": SecretsProvider reference, required
+Reference to a [SecretsProvider](https://backstage.forgerock.com/docs/ig/2023.6/reference/SecretsProvider.html) that
+contains the signing private key for the signingKeyId used to sign the JWT produced by this filter.
+
+##### "signingKeySecretId": string, required
+The secretId of the signing private key in the signingSecretsProvider.
 
 ## Data Models
 ### ApiClient
