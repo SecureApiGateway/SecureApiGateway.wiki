@@ -1,6 +1,28 @@
 # Release 2.3.x
+<!-- TOC -->
+* [Components](#components)
+* [Release Themes](#release-themes)
+  * [Technology Updates](#technology-updates)
+    * [Java 17](#java-17)
+    * [Java Dependency Updates](#java-dependency-updates)
+    * [Spring Boot 3.2.1](#spring-boot-321)
+    * [OB data model classes re-generated using lastest openapi-generator-maven-plugin version](#ob-data-model-classes-re-generated-using-lastest-openapi-generator-maven-plugin-version)
+    * [Infrastructure Updates](#infrastructure-updates)
+  * [FAPI Functionality](#fapi-functionality)
+    * [Support for PAR](#support-for-par)
+    * [Support for JARM](#support-for-jarm)
+  * [Minor enhancements and bug fixes](#minor-enhancements-and-bug-fixes)
+    * [Gateway Component](#gateway-component)
+      * [Converting FapiCompliantAuthorizeRequestFilter.groovy to Java](#converting-fapicompliantauthorizerequestfiltergroovy-to-java)
+      * [Use correct base files in kustomize](#use-correct-base-files-in-kustomize)
+    * [Test Facility Bank Changes](#test-facility-bank-changes)
+      * [Increase Tomcat max header size to 16k](#increase-tomcat-max-header-size-to-16k)
+    * [Remote Consent Service](#remote-consent-service)
+      * [Increase Tomcat max header size to 16k](#increase-tomcat-max-header-size-to-16k-1)
+<!-- TOC -->
 
-## Components
+
+## Released Versions
 
 | Component          | tag    | artifact | docker | helm chart | GitHub Release                                                                                   |
 |--------------------|--------|----------|--------|------------|--------------------------------------------------------------------------------------------------|
