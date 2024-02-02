@@ -1,6 +1,4 @@
-# Release 2.3.x
-
-## Component Versions
+# Component Versions
 
 | Component          | tag    | artifact | docker | helm chart | GitHub Release                                                                                   |
 |--------------------|--------|----------|--------|------------|--------------------------------------------------------------------------------------------------|
@@ -12,14 +10,14 @@
 | RCS-UI             | v2.3.0 | 2.3.0    | 2.3.0  | 2.3.0      | [2.3.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-ui/releases/tag/v2.3.0)     |
 | Functional Tests   | v2.3.0 |          | 2.3.0  |            |                                                                                                  |
 
-## Release Themes
-### Technology Updates
-#### Java 17
+# Release Themes
+## Technology Updates
+### Java 17
 Issue: https://github.com/SecureApiGateway/SecureApiGateway/issues/1139
 
 All Java components now build & run using Java 17.
 
-#### Java Dependency Updates
+### Java Dependency Updates
 Dependencies have been updated across the Java components to bring them to up the latest versions, this resolves some security issues and brings our stack up to date which will make future upgrades easier.
 
 Highlights:
@@ -30,7 +28,7 @@ Highlights:
 * nimbus-jose-jwt 9.37.3
 
 
-#### Spring Boot 3.2.1
+### Spring Boot 3.2.1
 
 Issue: https://github.com/SecureApiGateway/SecureApiGateway/issues/992
 
@@ -48,7 +46,7 @@ Key changes:
 * Updating openapi-generator-maven-plugin (further details below)
 
 
-#### OB data model classes re-generated using lastest openapi-generator-maven-plugin version
+### OB data model classes re-generated using lastest openapi-generator-maven-plugin version
 Issue: https://github.com/SecureApiGateway/SecureApiGateway/issues/1243
 
 openapi-generator-maven-plugin needed to be upgraded in order for it to output Spring Boot 3 compatible code.
@@ -59,7 +57,7 @@ The changes relate to how the generator names classes and methods.
 
 Whilst re-generating, we took the opportunity to make use of code generator configuration to reduce manual changes that need to be applied to the generated code, as part of this work some types were moved in/out of the common package.
 
-#### Infrastructure Updates
+### Infrastructure Updates
 Issues: 
 * https://github.com/SecureApiGateway/SecureApiGateway/issues/1197
 * https://github.com/SecureApiGateway/SecureApiGateway/issues/1196
@@ -75,8 +73,8 @@ The following versions of the 3rd party software have been tested and are suppor
 
 Note: Newer versions may be compatible
 
-### FAPI Functionality
-#### Support for PAR
+## FAPI Functionality
+### Support for PAR
 Issue: https://github.com/SecureApiGateway/SecureApiGateway/issues/964
 
 SAPIG now supports: OAuth 2.0 Pushed Authorization Requests (PAR), as per standard: https://datatracker.ietf.org/doc/html/rfc9126
@@ -102,7 +100,7 @@ Key Changes:
 * Postman collection updated to include authorization flows for the OB Accounts API using PAR.
 
 
-#### Support for JARM
+### Support for JARM
 Issue: https://github.com/SecureApiGateway/SecureApiGateway/issues/972
 
 SAPIG now supports: JWT Secured Authorization Response Mode for OAuth 2.0 (JARM), as per standard:  https://bitbucket.org/openid/fapi/src/master/oauth-v2-jarm.md
@@ -121,9 +119,9 @@ Key Changes:
 * Postman collection updated to include authorization flows for the OB Accounts API using JARM.
 
 
-### Minor enhancements and bug fixes
-#### Gateway Component
-##### Converting FapiCompliantAuthorizeRequestFilter.groovy to Java
+## Minor enhancements and bug fixes
+### Gateway Component
+#### Converting FapiCompliantAuthorizeRequestFilter.groovy to Java
 Issue: https://github.com/SecureApiGateway/SecureApiGateway/issues/1118
 
 Adding new filter: FapiAuthorizeRequestValidationFilter, and supporting class OAuthErrorResponseFactory, both ported from groovy.
@@ -132,23 +130,23 @@ Updating /authorize route to use the new filter.
 
 Removing groovy filter and supporting groovy classes which are no longer used.
 
-##### Use correct base files in kustomize
+#### Use correct base files in kustomize
 Issue: https://github.com/SecureApiGateway/SecureApiGateway/issues/1256
 
 The base docker image we use is pointing at version 7.3+
 
 However the base files used for the templates was still pointing at 7.2, these have now been updated to match the correct version
 
-#### Test Facility Bank Changes
-##### Increase Tomcat max header size to 16k
+### Test Facility Bank Changes
+#### Increase Tomcat max header size to 16k
 Issue: https://github.com/SecureApiGateway/SecureApiGateway/issues/1237
 
 Intermittent failures were observed when running Postman and the OIDF conformance suite due to headers exceeding the previous max size of 8k.
 
 AM running in CDK and FIDC are configured to support 16k headers, this change brings this component inline with the AM settings.
 
-#### Remote Consent Service
-##### Increase Tomcat max header size to 16k
+### Remote Consent Service
+#### Increase Tomcat max header size to 16k
 Issue: https://github.com/SecureApiGateway/SecureApiGateway/issues/1237
 
 Intermittent failures were observed when running Postman and the OIDF conformance suite due to headers exceeding the previous max size of 8k.
