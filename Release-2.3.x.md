@@ -6,9 +6,18 @@
 | Commons            | v2.3.0 | 2.3.0    |        |            | [2.3.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-common/releases/tag/v2.3.0) |
 | IG                 | v2.3.0 | 2.3.0    | 2.3.0  |            | [2.3.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/releases/tag/v2.3.0)        |
 | RCS                | v2.3.0 | 2.3.0    | 2.3.0  | 2.3.0      | [2.3.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-rcs/releases/tag/v2.3.0)    |
-| RS                 | v2.3.0 | 2.3.0    | 2.3.0  | 2.3.0      | [2.3.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-rs/releases/tag/v2.3.0)     |
+| RS                 | v2.3.1 | 2.3.1    | 2.3.1  | 2.3.1      | [2.3.1](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-rs/releases/tag/v2.3.1)     |
 | RCS-UI             | v2.3.0 | 2.3.0    | 2.3.0  | 2.3.0      | [2.3.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-ui/releases/tag/v2.3.0)     |
 | Functional Tests   | v2.3.0 |          | 2.3.0  |            |                                                                                                  |
+
+# Patch Releases
+## RS v2.3.1
+### Bug Fix: RS failing to decode Joda DateTime used in Request Headers and Parameters
+Issue: https://github.com/SecureApiGateway/SecureApiGateway/issues/1271
+
+Spring Web MVC has dropped support for Joda Time, convert Joda types used to bind HTTP request headers and query parameters to java.time types.
+
+Note: Joda Time types are still supported in JSON sent in request / response body, as Jackson is being configured to handle these types
 
 # Release Themes
 ## Technology Updates
