@@ -10,15 +10,6 @@
 | RCS-UI             | v2.3.0 | 2.3.0    | 2.3.0  | 2.3.0      | [2.3.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-ui/releases/tag/v2.3.0)     |
 | Functional Tests   | v2.3.0 |          | 2.3.0  |            |                                                                                                  |
 
-# Patch Releases
-## RS v2.3.1
-### Bug Fix: RS failing to decode Joda DateTime used in Request Headers and Parameters
-Issue: https://github.com/SecureApiGateway/SecureApiGateway/issues/1271
-
-Spring Web MVC has dropped support for Joda Time, convert Joda types used to bind HTTP request headers and query parameters to java.time types.
-
-Note: Joda Time types are still supported in JSON sent in request / response body, as Jackson is being configured to handle these types
-
 # Release Themes
 ## Technology Updates
 ### Java 17
@@ -161,3 +152,13 @@ Issue: https://github.com/SecureApiGateway/SecureApiGateway/issues/1237
 Intermittent failures were observed when running Postman and the OIDF conformance suite due to headers exceeding the previous max size of 8k.
 
 AM running in CDK and FIDC are configured to support 16k headers, this change brings this component inline with the AM settings.
+
+# Patch Releases
+This section contains details for patch releases made to fix bugs present in the v2.3.0 release.
+## RS v2.3.1
+### Bug Fix: RS failing to decode Joda DateTime used in Request Headers and Parameters
+Issue: https://github.com/SecureApiGateway/SecureApiGateway/issues/1271
+
+Spring Web MVC has dropped support for Joda Time, convert Joda types used to bind HTTP request headers and query parameters to java.time types.
+
+Note: Joda Time types are still supported in JSON sent in request / response body, as Jackson is being configured to handle these types
