@@ -1143,5 +1143,8 @@ Name of the [TrustedDirectory](#trusteddirectory) that the ApiClient is register
 ##### context: Map<String, Object>
 Custom contextual information which may be supplied on a per-request basis.
 
+#### fapiInteractionId: String
+The x-fapi-interaction-id value returned in the response header, used to trace the request through the platform.
+
 Supplied by a `com.forgerock.sapi.gateway.metrics.MetricsContextSupplier` implementation, see
 [TokenEndpointMetricsContextSupplier](#tokenendpointmetricscontextsupplier) for an example.
