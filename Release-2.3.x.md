@@ -4,7 +4,7 @@
 |--------------------|--------|----------|--------|------------|--------------------------------------------------------------------------------------------------|
 | Parent             | v2.3.0 | 2.3.0    |        |            | [2.3.0](https://github.com/SecureApiGateway/secure-api-gateway-parent/releases/tag/v2.3.0)       |
 | Commons            | v2.3.0 | 2.3.0    |        |            | [2.3.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-common/releases/tag/v2.3.0) |
-| IG                 | v2.3.0 | 2.3.0    | 2.3.0  |            | [2.3.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/releases/tag/v2.3.0)        |
+| IG                 | v2.3.1 | 2.3.1    | 2.3.1  |            | [2.3.1](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/releases/tag/v2.3.1)        |
 | RCS                | v2.3.0 | 2.3.0    | 2.3.0  | 2.3.0      | [2.3.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-rcs/releases/tag/v2.3.0)    |
 | RS                 | v2.3.1 | 2.3.1    | 2.3.1  | 2.3.1      | [2.3.1](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-rs/releases/tag/v2.3.1)     |
 | RCS-UI             | v2.3.0 | 2.3.0    | 2.3.0  | 2.3.0      | [2.3.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-ui/releases/tag/v2.3.0)     |
@@ -82,7 +82,7 @@ SAPIG now supports: OAuth 2.0 Pushed Authorization Requests (PAR), as per standa
 When using PAR for confidential clients, then PKCE (Proof Key for Code Exchange) must be used also. No changes in SAPIG were required to achieve this, AM will reject /par requests which do not supply the PKCE params.
 
 PAR is an optional requirement of FAPI 1.0 Advanced security profile, the benefits of using PAR are as follows:
-
+TIMESTAMP_TRUNC(timestamp, DAY) = TIMESTAMP("2024-02-08") LIMIT 1000
 * PAR improves the security of OAuth 2.0 code flow
   * As we only support confidential clients, then PKCE must always be used
     * PKCE improves security of code flow by preventing the authorization code returned by the AS from being used without the Proof Key, which should only be known by the client
@@ -162,3 +162,11 @@ Issue: https://github.com/SecureApiGateway/SecureApiGateway/issues/1271
 Spring Web MVC has dropped support for Joda Time, convert Joda types used to bind HTTP request headers and query parameters to java.time types.
 
 Note: Joda Time types are still supported in JSON sent in request / response body, as Jackson is being configured to handle these types
+
+## IG v2.3.1
+### Add x-fapi-interaction-id to metric logs
+Issue: https://github.com/SecureApiGateway/SecureApiGateway/issues/1273
+
+New field RouteMetricsEvent.fapiInteractionId has been added, which is set to the value of the x-fapi-interaction-id header.
+
+This allows requests to be traced through the system based on metrics event data. This can be useful for investigating errors or high request latencies.
