@@ -20,6 +20,7 @@ third party tool such as Google Cloud Log router or Logstash.
 | httpStatusCode | 	int	       | Status Code of the HTTP Response                                                                                                                                                                                                                                                                                                        |
 | successResponse | 	boolean	   | Indicates if the httpStatusCode represents a successful response <br/> This makes querying the data easier                                                                                                                                                                                                                              |
 | responseTimeMillis | 	long	      |                                                                                                                                                                                                                                                                                                                                         |
+| fapiInteractionId | String | The x-fapi-interaction-id returned in the response header, which allows us to trace this request through the platform |
 | apiClientId | 	String	    | The id of the ApiClient making the request                                                                                                                                                                                                                                                                                              |
 | apiClientOrgId | 	String	    | The organisation that the ApiClient belongs to                                                                                                                                                                                                                                                                                          |
 | softwareId | String | The id of the Software Statement that the ApiClient used to register (via DCR) |
@@ -34,6 +35,7 @@ Example:
   "routeId": "10-ob-account-consent",
   "httpMethod": "POST",
   "eventType": "route-metrics",
+  "fapiInteractionId":"3298f823-e804-4fba-bdb7-c13649091f1a",
   "trustedDirectory": "OpenBankingUK",
   "context": {},
   "timestamp": 1697459580700,
@@ -58,6 +60,7 @@ context.grant_type field.
     "httpMethod": "POST",
     "httpStatusCode": 200,
     "eventType": "route-metrics",
+    "fapiInteractionId":"3298f823-e804-4fba-bdb7-c13649091f1a",
     "routeId": "05-ob-as-token-endpoint",
     "timestamp": 1698672400918,
     "context": {
