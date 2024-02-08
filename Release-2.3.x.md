@@ -154,7 +154,7 @@ Intermittent failures were observed when running Postman and the OIDF conformanc
 AM running in CDK and FIDC are configured to support 16k headers, this change brings this component inline with the AM settings.
 
 # Patch Releases
-This section contains details for patch releases made to fix bugs present in the v2.3.0 release.
+This section contains details for patch releases made containing minor enhancements and bug fixes for v2.3.0 components.
 ## RS v2.3.1
 ### Bug Fix: RS failing to decode Joda DateTime used in Request Headers and Parameters
 Issue: https://github.com/SecureApiGateway/SecureApiGateway/issues/1271
