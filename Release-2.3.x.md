@@ -160,7 +160,7 @@ This section contains details for patch releases made containing minor enhanceme
 
 This bug was causing issues when attempting to import user data using: DataApiController, this process was failing as it could not find the user identity due to the URI being invalid.
 
-Issue: https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-rs/pull/305
+Issue: https://github.com/SecureApiGateway/SecureApiGateway/issues/1296
 ## RS v2.3.1
 ### Bug Fix: RS failing to decode Joda DateTime used in Request Headers and Parameters
 Issue: https://github.com/SecureApiGateway/SecureApiGateway/issues/1271
