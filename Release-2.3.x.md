@@ -157,6 +157,9 @@ AM running in CDK and FIDC are configured to support 16k headers, this change br
 This section contains details for patch releases made containing minor enhancements and bug fixes for v2.3.0 components.
 ## RS v2.3.2
 ### Bug Fix: UserClientService query by username URI invalid
+
+This bug was causing issues when attempting to import user data using: DataApiController, this process was failing as it could not find the user identity due to the URI being invalid.
+
 Issue: https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-rs/pull/305
 ## RS v2.3.1
 ### Bug Fix: RS failing to decode Joda DateTime used in Request Headers and Parameters
