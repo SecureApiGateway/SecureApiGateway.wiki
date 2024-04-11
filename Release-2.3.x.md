@@ -4,7 +4,7 @@
 |--------------------|--------|----------|--------|------------|--------------------------------------------------------------------------------------------------|
 | Parent             | v2.3.0 | 2.3.0    |        |            | [2.3.0](https://github.com/SecureApiGateway/secure-api-gateway-parent/releases/tag/v2.3.0)       |
 | Commons            | v2.3.0 | 2.3.0    |        |            | [2.3.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-common/releases/tag/v2.3.0) |
-| IG                 | v2.3.1 | 2.3.1    | 2.3.1  |            | [2.3.1](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/releases/tag/v2.3.1)        |
+| IG                 | v2.3.1.1 | 2.3.1.1    | 2.3.1.1  |            | [2.3.1.1](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/releases/tag/v2.3.1.1)        |
 | RCS                | v2.3.0 | 2.3.0    | 2.3.0  | 2.3.0      | [2.3.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-rcs/releases/tag/v2.3.0)    |
 | RS                 | v2.3.2 | 2.3.2    | 2.3.2  | 2.3.2      | [2.3.2](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-rs/releases/tag/v2.3.2)     |
 | RCS-UI             | v2.3.0 | 2.3.0    | 2.3.0  | 2.3.0      | [2.3.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-ui/releases/tag/v2.3.0)     |
