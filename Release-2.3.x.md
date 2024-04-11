@@ -188,4 +188,4 @@ New config added to IG deployment: jwtValidation.clockSkewAllowanceDuration (typ
 
 This can be used to control the amount of clock skew allowed in `iat` in JWTs processed by the system. This affects the OB validation of detached signatures for payments and the validation of consent_request JWTs used as part of the RCS (remote consent) flow.
 
-The value has been configured as `5s` (5 seconds) by default.
+The value has been configured as `5s` (5 seconds) by default. This means that the system will tolerate clients sending `iat` values up to 5 seconds in the future (compared to the servers clock).
