@@ -176,3 +176,16 @@ Issue: https://github.com/SecureApiGateway/SecureApiGateway/issues/1273
 New field RouteMetricsEvent.fapiInteractionId has been added, which is set to the value of the x-fapi-interaction-id header.
 
 This allows requests to be traced through the system based on metrics event data. This can be useful for investigating errors or high request latencies.
+
+# Hotfix Releases
+## IG v2.3.1.1
+Hotfix for v2.3.1
+
+### Tolerate clock skew when validating jwt iat claim
+Issue: https://github.com/SecureApiGateway/SecureApiGateway/issues/1358
+
+New config added to IG deployment: jwtValidation.clockSkewAllowanceDuration (type [duration](https://backstage.forgerock.com/docs/ig/2024.3/reference/preface.html#definition-duration))
+
+This can be used to control the amount of clock skew allowed in `iat` in JWTs processed by the system. This affects the OB validation of detached signatures for payments and the validation of consent_request JWTs used as part of the RCS (remote consent) flow.
+
+The value has been configured as `5s` (5 seconds) by default.
