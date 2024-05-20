@@ -23,7 +23,7 @@ The following filters, services and data models are included:
   - [RestJwkSetService](#restjwksetservice)
   - [CaffeineCachingJwkSetService](#caffeinecachingjwksetservice)
   - [RsaJwtSignatureValidator](#rsajwtsignaturevalidator)
-  - [TrustedDirectoryService](#trusteddirectoryservice)
+  - [StaticTrustedDirectoryService](#StaticTrustedDirectoryService)
   - [DefaultTransportCertValidator](#defaulttransportcertvalidator)
   - [CompactSerializationJwsSigner](#compactserializationjwssigner)
   - [HeaderCertificateRetriever](#headercertificateretriever)
@@ -721,41 +721,67 @@ The validator has no configuration options, it can be created as per the below e
 }
 ```
 
-### TrustedDirectoryService
-Retrieves [TrustedDirectory](#TrustedDirectory) configuration for an issuer name.
-
-This implementation supports configuration for the `Open Banking Test Trusted Directory` and (optionally) `IG Test Trusted Directory`. The IG Test directory is hosted by the IG instance and can be used for testing purposes.
+### StaticTrustedDirectoryService
+Implementation of the TrustedDirectoryService interface.
+Retrieves [TrustedDirectory](#TrustedDirectory) configuration for an issuer by name, directories to support are configured in config.
 
 #### Usage
 ```
  {
       "name": string,
-      "type": "TrustedDirectoriesService",
+      "type": "StaticTrustedDirectoryService",
       "config": {
-        "enableIGTestTrustedDirectory": boolean,
-        "SecureApiGatewayJwksUri": string
+        "trustedDirectories": [ TrustedDirectory reference, ... ]
       }
 }
 ```
 #### Configuration
-##### "enableIGTestTrustedDirectory": boolean, optional
-Indicates if configuration for the IG Test Trusted Directory should be enabled.
-Defaults to false
-
-##### "SecureApiGatewayJwksUri": string, optional
-URI of the JWKS against which SSAs issued by the IG Test Trusted Directory can be validated.
-Defaults to null.
+##### "trustedDirectories": array of [TrustedDirectory](#TrustedDirectory), required
+The TrustedDirectory objects to support.
 
 #### Example
+This example configures the Open Banking Test Directory and the SAPI-G Test Directory.
 ```
 {
-      "name": "TrustedDirectoriesService",
-      "type": "TrustedDirectoriesService",
-      "config": {
-        "enableIGTestTrustedDirectory": true,
-        "SecureApiGatewayJwksUri": "https://&{ig.fqdn}/jwkms/apiclient/jwks"
+  "name": "TrustedDirectoryService",
+  "type": "StaticTrustedDirectoryService",
+  "comment": "Used to obtain meta information about a trusted directory by look up using the 'iss' field value",
+  "config": {
+    "trustedDirectories": [
+      {
+        "name": "Open Banking Test Directory",
+        "type": "TrustedDirectory",
+        "config": {
+          "directoryJwksUri": "https://keystore.openbankingtest.org.uk/keystore/openbanking.jwks",
+          "issuer": "OpenBanking Ltd",
+          "softwareStatementJwksUriClaimName": "software_jwks_endpoint",
+          "softwareStatementOrgIdClaimName": "org_id",
+          "softwareStatementOrgNameClaimName": "org_name",
+          "softwareStatementSoftwareIdClaimName": "software_id",
+          "softwareStatementRedirectUrisClaimName": "software_redirect_uris",
+          "softwareStatementRolesClaimName": "software_roles",
+          "softwareStatementClientNameClaimName": "software_client_name"
+        }
+      },
+      {
+        "name": "Secure API Gateway Test Directory",
+        "type": "TrustedDirectory",
+        "config": {
+          "directoryJwksUri": "https://&{ig.fqdn}/jwkms/testdirectory/jwks",
+          "issuer": "test-publisher",
+          "softwareStatementJwksClaimName": "software_jwks",
+          "softwareStatementOrgIdClaimName": "org_id",
+          "softwareStatementOrgNameClaimName": "org_name",
+          "softwareStatementSoftwareIdClaimName": "software_id",
+          "softwareStatementRedirectUrisClaimName": "software_redirect_uris",
+          "softwareStatementRolesClaimName": "software_roles",
+          "softwareStatementClientNameClaimName": "software_client_name",
+          "disabled": "${!security.enableTestTrustedDirectory}"
+        }
       }
-    }
+    ]
+  }
+}
 ```
 
 ### DefaultTransportCertValidator
@@ -1102,6 +1128,26 @@ The software statement claim that contains the embedded JWKS object that can be 
 The software statement claim that contains the Organisation Id of the Organisation which owns the software.
 ##### softwareStatementSoftwareIdClaimName: String
 The software statement claim that contains the unique Id of the software.
+
+### Example config
+Open Banking Test Directory:
+```json
+{
+        "name": "Open Banking Test Directory",
+        "type": "TrustedDirectory",
+        "config": {
+          "directoryJwksUri": "https://keystore.openbankingtest.org.uk/keystore/openbanking.jwks",
+          "issuer": "OpenBanking Ltd",
+          "softwareStatementJwksUriClaimName": "software_jwks_endpoint",
+          "softwareStatementOrgIdClaimName": "org_id",
+          "softwareStatementOrgNameClaimName": "org_name",
+          "softwareStatementSoftwareIdClaimName": "software_id",
+          "softwareStatementRedirectUrisClaimName": "software_redirect_uris",
+          "softwareStatementRolesClaimName": "software_roles",
+          "softwareStatementClientNameClaimName": "software_client_name"
+        }
+}
+```
 
 ### RouteMetricsEvent
 RouteMetricsEvent represents the metrics data gathered when a request has been processed by a particular route
