@@ -313,9 +313,7 @@ This filter will return a HTTP error response if one of the following conditions
           "name": string,   
           "type": "TokenEndpointTransportCertValidationFilter",
           "config": {
-            "clientTlsCertHeader": string,
-            "idmGetApiClientBaseUri": string,
-            "idmClientHandler": Handler reference,
+            "certificateRetriever": CertificateRetriever reference 
             "trustedDirectoryService": TrustedDirectoryService reference,
             "jwkSetService": JwkSetService reference,
             "transportCertValidator": TransportCertValidator reference
@@ -323,18 +321,10 @@ This filter will return a HTTP error response if one of the following conditions
 }
 ```
 #### Configuration
-##### "clientTlsCertHeader": string, required
+##### "certificateRetriever": CertificateRetriever reference, required
+Reference to a CertificateRetriever, which is used to fetch the client's mTLS certificate from the Request / Context.
 
-The name of the header in which the client's TLS certificate can be found. The certificate should be a x509 certificate which is PEM encoded then URL encoded. 
-The `ssl-client-cert` value used in the example below, is the header that nginx will add the client cert to
-
-##### "idmGetApiClientBaseUri": string, required
-Base URI of the apiClient managed object REST operation, for example: `https://idm/openidm/managed/apiClient`.
-
-The client_id will then be appended to this URI to produce the GET request.
-
-##### "idmClientHandler": Handler reference, required
-Reference of the handler to use to call Identity Cloud or IDM; this handler must be configured to provide the correct credentials to Identity Cloud or IDM to get the apiClient managed objects.
+See [HeaderCertificateRetriever](#headercertificateretriever) and [ContextCertificateRetriever](#contextcertificateretriever).
 
 ##### "trustedDirectoryService": TrustedDirectoryService reference, required
 Reference to a [TrustedDirectoryService](#TrustedDirectoryService) instance. This service will be used to query the [TrustedDirectory](#TrustedDirectory) configuration based on the issuer of the software statement of the ApiClient.
@@ -355,9 +345,7 @@ See [DefaultTransportCertValidator](#DefaultTransportCertValidator).
             "name": "TokenEndpointTransportCertValidationFilter",
             "type": "TokenEndpointTransportCertValidationFilter",
             "config": {
-              "clientTlsCertHeader": "ssl-client-cert",
-              "idmGetApiClientBaseUri": "https://&{tenant_env_fqdn}/openidm/managed/apiClient",
-              "idmClientHandler": "IDMClientHandler",
+              "certificateRetriever": "HeaderCertificateRetriever",
               "trustedDirectoryService": "TrustedDirectoriesService",
               "jwkSetService": "OBJwkSetService",
               "transportCertValidator": "TransportCertValidator"
