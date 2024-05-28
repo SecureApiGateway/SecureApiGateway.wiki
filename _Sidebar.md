@@ -1,5 +1,6 @@
 * [The Secure API Gateway (SAPI-G) Documentation](Home)
     * [SAPI-G Implementation Status](SAPI-G-Implementation-Status)
+        * [Release 3.0.x](Release-3.0.x)
         * [Release 2.3.x](Release-2.3.x)
         * [Release 2.2.x](Release-2.2.x)
         * [Release 2.1.x](Release-2.1.x)
