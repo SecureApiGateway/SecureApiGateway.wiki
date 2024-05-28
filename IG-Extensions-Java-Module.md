@@ -35,7 +35,7 @@ The following filters, services and data models are included:
   - [RouteMetricsEvent](#routemetricsevent)
 
 ## Filters
-### FAPIAdvancedDCRValidationFilter
+### FapiAdvancedDCRValidationFilter
 This filter can be used in a route that implements OAuth2 DCR (Dynamic Client Registration) to validate that the request will produce a FAPI compliant OAuth2 client. 
 Specifically, the filter applies  validation rules per the [FAPI1 Advanced spec](https://openid.net/specs/openid-financial-api-part-2-1_0.html).
 
