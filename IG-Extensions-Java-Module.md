@@ -19,6 +19,7 @@ The following filters, services and data models are included:
   - [RouteMetricsFilter](#routemetricsfilter)
   - [FapiAuthorizeRequestValidationFilter](#fapiauthorizerequestvalidationfilter)
   - [FapiParRequestValidationFilter](#fapiparrequestvalidationfilter)
+  - [ManageApiClientFilter](#manageapiclientfilter)
 - [Services](#services)
   - [RestJwkSetService](#restjwksetservice)
   - [CaffeineCachingJwkSetService](#caffeinecachingjwksetservice)
@@ -597,6 +598,61 @@ None
 {
           "name": "FapiParRequestValidationFilter",
           "type": "FapiParRequestValidationFilter"
+}
+```
+
+### ManageApiClientFilter
+Filter to manage [ApiClient](#apiclient) in a datastore as part of protecting an OAuth2.0 /register (DCR) endpoint.
+
+Supports CRUD operations for ApiClients as part of DCR calls, the following operations are supported:
+- POST requests create a new ApiClient and ApiClientOrganisation (if the organisation does not already exist) in the data store.
+- GET requests fetch the ApiClient from the data store.
+- PUT requests update the ApiClient in the data store.
+- DELETE requests delete the ApiClient from the data store.
+  
+All operations add the ApiClient object to the AttributesContext, making the ApiClient available to other filters.
+
+These operations occur on the response path and only take place if the response from the upstream is a success,
+this ensures that the Authorization Server has validated and processed the request first.
+
+#### Usage
+```
+{
+          "name": string,   
+          "type": "ManageApiClientFilter",
+          "config": {
+            "apiClientService": ApiClientService reference,
+            "apiClientOrgService": ApiClientOrganisationService reference,
+            "clientIdRequestParameterLocator": ClientIdRequestParameterLocator reference
+          }
+}
+```
+#### Configuration
+##### "apiClientService": ApiClientService reference, required
+Reference to an ApiClientService implementation, this handles retrieving the ApiClient data from the datastore.
+
+
+##### "apiClientOrganisationService": ApiClientOrganisationService reference, required
+Reference to an ApiClientOrganisationService implementation, this handles retrieving the ApiClient data from the datastore.
+
+#### "clientIdRequestParameterLocator": ClientIdRequestParameterLocator reference, required
+Reference to an ClientIdRequestParameterLocator implementation.
+
+When the Authorisation Server is AM, then the QueryParamClientIdRequestParameterLocator should be used.
+
+#### Example
+```
+{
+          "name": "ManageApiClientFilter",
+          "type": "ManageApiClientFilter",
+          "config": {
+            "apiClientService": "IdmApiClientService",
+            "apiClientOrgService": "IdmApiClientOrgService",
+            "clientIdRequestParameterLocator": {
+              "name": "QueryParamClientIdRequestParameterLocator",
+              "type": "QueryParamClientIdRequestParameterLocator"
+            }
+          }
 }
 ```
 
