@@ -4,7 +4,7 @@ This module extends IG to provide functionality required by the Secure API Gatew
 
 The following filters, services and data models are included:
 - [Filters](#filters)
-  - [FAPIAdvancedDCRValidationFilter](#fapiadvanceddcrvalidationfilter)
+  - [FapiAdvancedDCRValidationFilter](#fapiadvanceddcrvalidationfilter)
   - [FetchApiClientFilter](#fetchapiclientfilter)
   - [AuthorizeResponseFetchApiClientFilter](#authorizeresponsefetchapiclientfilter)
   - [ParResponseFetchApiClientFilter](#parresponsefetchapiclientfilter)
