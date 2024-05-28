@@ -1106,7 +1106,7 @@ Defaults to: "apiClient".
 ```
 
 ### IdmApiClientOrganisationService
-Service that handles CRUD operations for [ApiClientOrg](#apiclientorg) data stored in IDM.
+Service that handles CRUD operations for [ApiClientOrganisation](#apiclientorganisation) data stored in IDM.
 
 Implements the ApiClientOrganisationService interface.
 #### Usage
@@ -1129,7 +1129,7 @@ Reference of the handler to use to call Identity Cloud or IDM; this handler must
 The base URI to the IDM managed objects REST API.
 
 ##### "apiClientOrgManagedObjName" string
-The name of the managed object in IDM that contains ApiClientOrg data.
+The name of the managed object in IDM that contains ApiClientOrganisation data.
 
 Defaults to: "apiClientOrg".
 
@@ -1172,7 +1172,14 @@ The Software Statement Assertions (SSA), which is a signed JWT containing the So
 The `iss` claim of the SSA will match the TrustedDirectory.issuer value
 
 ##### organisation: ApiClientOrganisation
-The organisation that owns this ApiClient (and the registered SSA).
+The [ApiClientOrganisation](#apiclientorganisation) that owns this ApiClient (and the registered SSA).
+
+### ApiClientOrganisation
+#### Fields
+##### id: String
+The organisation id as issued by a trusted directory
+##### name: String
+The name of the organisation.
 
 ### TrustedDirectory
 A Trusted Directory is an external 'trust anchor' that SAPI-G should trust to be the issuer of software statements and the certificates associated with those statements. These directories are trusted by both the ApiClient and ApiProvider.
