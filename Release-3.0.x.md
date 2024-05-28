@@ -32,7 +32,45 @@ First release of the new SAPI-G core functional test framework: https://github.c
 
 ## Breaking Changes
 ### Gateway Component
+#### Manage Trusted Directory configuration in IG config
 
+TrustedDirectoriesService has been removed and replaced with StaticTrustedDirectoryService, this new implementation loads TrustedDirectory configuration from IG config. StaticTrustedDirectoryService implements the TrustedDirectoryService and can be used as a drop in replacement for the previous impl.
+
+The following config reproduces a StaticTrustedDirectoryService that supports the same trusted directories as the previous impl:
+
+https://github.com/SecureApiGateway/secure-api-gateway-core/blob/ace64f876667f03ff8fd478d0baf395280e13801/config/7.3.0/fapi1part2adv/ig/config/dev/config/config.json#L324-L363
+
+Issue: https://github.com/SecureApiGateway/SecureApiGateway/issues/1413
+
+#### Renaming filters and extension module classes
+
+Filters and classes in the extension module have been renamed to either make them consistent with naming conventions used elsewhere in the module or to better capture the purpose of the class.
+
+The following classes have been renamed, classes can be created in the IG heap and therefore may require config / route definition json to be updated:
+
+- **FAPIAdvancedDCRValidationFilter** -> FapiAdvancedDCRValidationFilter
+- **RegistrationRequestEntityValidatorFilter** -> RegistrationRequestBuilderFilter
+- **FAPIUtils** -> FapiUtils
+
+Issues:
+- https://github.com/SecureApiGateway/SecureApiGateway/issues/1116
+- https://github.com/SecureApiGateway/SecureApiGateway/issues/1117
+
+#### Renaming filter chain used to do client mTLS validation
+
+**FetchApiClientResourcesChain** renamed to: ValidateApiClientMtlsCertChain
+
+This filter is commonly referenced in routes that require the client to provide an mTLS certificate. The chain has been renamed to make its purpose clearer.
+
+There are no changes in behaviour, simply update references to use the new name.
+
+#### Migrate CreateApiClient.groovy to Java
+
+CreateApiClient.groovy has been removed, and replaced by ManageApiClientFilter Java implementation.
+
+The following PR demonstrates the config and route definitions changes required to use the new filter (and supporting services): https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/pull/509
+
+Notes on the config: the clientIdRequestParameterLocator parameter should always be configured as QueryParamClientIdRequestParameterLocator when SAPI-G is using AM as the authorisation server.
 
 ## Minor enhancements and bug fixes
 ### Gateway Component
