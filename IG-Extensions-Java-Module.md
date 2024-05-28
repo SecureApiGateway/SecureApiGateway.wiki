@@ -114,19 +114,13 @@ This filter relies on the OAuth2Context being present, as this ensures that the 
           "name": string,   
           "type": "FetchApiClientFilter",
           "config": {
-            "idmGetApiClientBaseUri": string,
-            "clientHandler": Handler reference
+            "apiClientService": ApiClientService reference
           }
 }
 ```
 #### Configuration
-##### "idmGetApiClientBaseUri": string, required
-Base URI of the apiClient managed object REST operation, for example: `https://idm/openidm/managed/apiClient`.
-
-The client_id will then be appended to this URI to produce the GET request.
-
-##### "clientHandler": Handler reference, required
-Reference of the handler to use to call Identity Cloud or IDM; this handler must be configured to provide the correct credentials to Identity Cloud or IDM to get the apiClient managed objects.
+##### "apiClientService": ApiClientService reference, required
+Reference to an ApiClientService implementation, this handles retrieving the ApiClient data from the datastore.
 
 #### Example
 ```
@@ -134,8 +128,7 @@ Reference of the handler to use to call Identity Cloud or IDM; this handler must
            "name": "FetchApiClientFilter",
            "type": "FetchApiClientFilter",
            "config": {
-             "idmGetApiClientBaseUri": "https://&{tenant_env_fqdn}/openidm/managed/apiClient",
-             "clientHandler": "IDMClientHandler"
+             "apiClientService": "IdmApiClientService"
            }
 }
 ```
@@ -157,19 +150,13 @@ The [ApiClient](#ApiClient) object is then made accessible to subsequent filters
           "name": string,   
           "type": "AuthorizeResponseFetchApiClientFilter",
           "config": {
-            "idmGetApiClientBaseUri": string,
-            "clientHandler": Handler reference
+             "apiClientService": ApiClientService reference
           }
 }
 ```
 #### Configuration
-##### "idmGetApiClientBaseUri": string, required
-Base URI of the apiClient managed object REST operation, for example: `https://idm/openidm/managed/apiClient`.
-
-The client_id will then be appended to this URI to produce the GET request.
-
-##### "clientHandler": Handler reference, required
-Reference of the handler to use to call Identity Cloud or IDM; this handler must be configured to provide the correct credentials to Identity Cloud or IDM to get the apiClient managed objects.
+##### "apiClientService": ApiClientService reference, required
+Reference to an ApiClientService implementation, this handles retrieving the ApiClient data from the datastore.
 
 #### Example
 ```
@@ -177,8 +164,7 @@ Reference of the handler to use to call Identity Cloud or IDM; this handler must
            "name": "AuthorizeResponseFetchApiClientFilter",
            "type": "AuthorizeResponseFetchApiClientFilter",
            "config": {
-             "idmGetApiClientBaseUri": "https://&{tenant_env_fqdn}/openidm/managed/apiClient",
-             "clientHandler": "IDMClientHandler"
+             "apiClientService": "IdmApiClientService"
            }
 }
 ```
@@ -196,8 +182,7 @@ Configuration options are the same as [AuthorizeResponseFetchApiClientFilter](#a
            "name": "ParResponseFetchApiClientFilter",
            "type": "ParResponseFetchApiClientFilter",
            "config": {
-             "idmGetApiClientBaseUri": "https://&{tenant_env_fqdn}/openidm/managed/apiClient",
-             "clientHandler": "IDMClientHandler"
+             "apiClientService": "IdmApiClientService"
            }
 }
 ```
@@ -1078,6 +1063,87 @@ contains the signing private key for the signingKeyId used to sign the JWT produ
 
 ##### "signingKeySecretId": string, required
 The secretId of the signing private key in the signingSecretsProvider.
+
+### IdmApiClientService
+Service that handles CRUD operations for [ApiClient](#apiclient) data stored in IDM.
+
+Implements the ApiClientService interface.
+
+#### Usage
+```
+{
+          "name": string,   
+          "type": "IdmApiClientService",
+          "config": {
+            "clientHandler": Handler reference,
+            "idmManagedObjectsBaseUri": string,
+            "apiClientManagedObjName": string
+          }
+}
+```
+#### Configuration
+##### "clientHandler": Handler reference, required
+Reference of the handler to use to call Identity Cloud or IDM; this handler must be configured to provide the correct credentials to Identity Cloud or IDM to get the apiClient managed objects.
+
+##### "idmManagedObjectsBaseUri" string, required
+The base URI to the IDM managed objects REST API.
+
+##### "apiClientManagedObjName" string
+The name of the managed object in IDM that contains ApiClients.
+
+Defaults to: "apiClient".
+
+#### Example
+```json
+{
+      "name": "IdmApiClientService",
+      "type": "IdmApiClientService",
+      "config": {
+        "clientHandler": "IDMClientHandler",
+        "idmManagedObjectsBaseUri": "https://&{identity.platform.fqdn}/openidm/managed"
+      }
+    }
+```
+
+### IdmApiClientOrganisationService
+Service that handles CRUD operations for [ApiClientOrg](#apiclientorg) data stored in IDM.
+
+Implements the ApiClientOrganisationService interface.
+#### Usage
+```
+{
+          "name": string,   
+          "type": "IdmApiClientOrganisationService",
+          "config": {
+            "clientHandler": Handler reference,
+            "idmManagedObjectsBaseUri": string,
+            "apiClientOrgManagedObjName": string
+          }
+}
+```
+#### Configuration
+##### "clientHandler": Handler reference, required
+Reference of the handler to use to call Identity Cloud or IDM; this handler must be configured to provide the correct credentials to Identity Cloud or IDM to get the apiClient managed objects.
+
+##### "idmManagedObjectsBaseUri" string, required
+The base URI to the IDM managed objects REST API.
+
+##### "apiClientOrgManagedObjName" string
+The name of the managed object in IDM that contains ApiClientOrg data.
+
+Defaults to: "apiClientOrg".
+
+#### Example
+```json
+{
+      "name": "IdmApiClientService",
+      "type": "IdmApiClientService",
+      "config": {
+        "clientHandler": "IDMClientHandler",
+        "idmManagedObjectsBaseUri": "https://&{identity.platform.fqdn}/openidm/managed"
+      }
+    }
+```
 
 ## Data Models
 ### ApiClient
