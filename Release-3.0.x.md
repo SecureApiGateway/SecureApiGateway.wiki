@@ -7,7 +7,7 @@
 | Core Gateway                   | v3.0.0 | 3.0.0    | 3.0.0  |            | [3.0.0](https://github.com/SecureApiGateway/secure-api-gateway-core/releases/tag/v3.0.0)                      |
 | OB Gateway                     | v3.0.0 | 3.0.0    | 3.0.0  |            | [3.0.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk/releases/tag/v3.0.0)                     |
 | RCS                            | v3.0.0 | 3.0.0    | 3.0.0  | 3.0.0      | [3.0.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-rcs/releases/tag/v3.0.0)                 |
-| RS                             | v3.0.0 | 3.0.0    | 3.0.0  | 3.0.0      | [3.0.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-rs/releases/tag/v3.0.0)                  |
+| Test Facility Bank (RS)        | v3.0.1 | 3.0.1    | 3.0.1  | 3.0.1      | [3.0.1](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-rs/releases/tag/v3.0.1)                  |
 | RCS-UI                         | v3.0.0 | 3.0.0    | 3.0.0  | 3.0.0      | [3.0.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-ui/releases/tag/v3.0.0)                  |
 | Core Functional Test Framework | v3.0.0 |          | 3.0.0  |            | [3.0.0](https://github.com/SecureApiGateway/secure-api-gateway-functional-test-framework/releases/tag/v3.0.0) |
 | OB Functional Tests            | v3.0.0 |          | 3.0.0  |            | [3.0.0](https://github.com/SecureApiGateway/secure-api-gateway-ob-uk-functional-tests/releases/tag/v3.0.0)    |
@@ -169,3 +169,41 @@ This change allows AM to talk directly to the Open Banking directory by adding t
 This enables AM to access jwks_uris hosted by the directory which are used to validate SSAs are signed by the directory and to validate JWTs signed by the client.
 
 Issue: https://github.com/SecureApiGateway/SecureApiGateway/issues/1345
+
+# Patch Releases
+This section contains details for patch releases made containing minor enhancements and bug fixes for v3.0.0 components.
+## Test Facility Bank (RS) v3.0.1
+### Bug Fix: Permissions priority incorrect for accounts access consents 
+
+Prior to this release, if the user provided the following permissions for the account management consent:
+`ReadAccountsBasic` and `ReadAccountsDetail` then the response to an account request was incorrect.
+
+The Open Banking Specification states:
+
+> The resource differs depending on the permissions (ReadAccountsBasic and ReadAccountsDetail) used to access the resource. In the event that the resource is accessed with both ReadAccountsBasic and ReadAccountsDetail, the most detailed level (ReadAccountsDetail) must be used.
+> 
+> These objects must not be returned without the ReadAccountsDetail permission:
+> OBReadAccount6/Data/Account/Account
+> OBReadAccount6/Data/Account/Servicer
+> If the ReadAccountsDetail is granted by the PSU:
+> OBReadAccount6/Data/Account/Account must be returned (1..n)
+> OBReadAccount6/Data/Account/Servicer may be returned if applicable to the account and ASPSP (0..1)
+> If the ReadPAN permission is granted by the PSU, the ASPSP may choose to populate the OBReadAccount6/Data/Account/Account/Identification with the unmasked PAN (if the PAN is being populated in the response).
+
+Now, if both permissions are requested, then ReadAccountsDetail takes precedence.
+
+Issue: https://github.com/SecureApiGateway/SecureApiGateway/issues/1431
+
+### Bug Fix: Data Management API unable to update user data
+
+Data Management API is an internal admin API used by the ASPSP to manage their test facility user data. The data includes
+user accounts, transactions, direct debits etc.
+
+A bug in the API was causing data updates to fail due to ids not matching up as expected.
+
+With this fix in place, the following workflow can be used to update a user's data:
+1. Export the user's data by calling GET /admin/data/user?userId=$userId
+2. Edit the exported JSON
+3. Import the data by calling PUT /admin/data/user , providing the data as a json body
+
+Issue: https://github.com/SecureApiGateway/SecureApiGateway/issues/1430
