@@ -1,8 +1,7 @@
 ## Deployment Architecture
 
 The deployment architecture of an Open Banking system is shown below:
-
-![Secure Banking Software Toolkit (1)](https://user-images.githubusercontent.com/1516395/160407288-9365e905-47f9-484d-9c21-40a42cb16ad6.jpeg)
+![Secure Banking Software Toolkit](https://github.com/user-attachments/assets/99c81df8-e679-40eb-86e9-15296cd63e3d)
 
 The three main elements shown in this deployment architecture diagram are:
 
